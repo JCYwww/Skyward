@@ -1,0 +1,71 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+[RequireComponent(typeof(Rigidbody))]
+public class FlightController : MonoBehaviour
+{
+    [Header("飛行與滑翔手感")]
+    public float flapForwardImpulse = 6.5f; // 拍翅向前推力
+    public float flapUpImpulse = 3.0f;      // 拍翅向上升力
+    public float glideCruiseSpeed = 7.5f;   // 滑翔前進速度
+    public float glideSinkSpeed = -1.0f;    // 滑翔自然下沉速度
+    public float turnSpeedDegPerSec = 70f;  // 轉向速度（度/秒，先設溫和防暈眩）
+    public float maxFlightSpeed = 14f;      // 最高速度上限
+    public float horizontalResponsiveness = 2.0f;
+    public float verticalResponsiveness = 2.5f;
+
+    private Rigidbody _rb;
+
+    private void Awake()
+    {
+        _rb = GetComponent<Rigidbody>();
+        _rb.useGravity = false;
+    }
+
+    public void ApplyFlapImpulse(float strength)
+    {
+        float p = Mathf.Clamp(strength, 0.2f, 1.2f);
+        Vector3 flatForward = GetFlatForward();
+        Vector3 impulse = flatForward * (flapForwardImpulse * p) + Vector3.up * (flapUpImpulse * p);
+        _rb.AddForce(impulse, ForceMode.Impulse);
+        ClampSpeed();
+    }
+
+    public void StepFlightPhysics(float rollInput)
+    {
+        if (Mathf.Abs(rollInput) > 0.001f)
+        {
+            float yawStep = rollInput * turnSpeedDegPerSec * Time.fixedDeltaTime;
+            _rb.MoveRotation(_rb.rotation * Quaternion.Euler(0f, yawStep, 0f));
+        }
+
+        Vector3 flatForward = GetFlatForward();
+        Vector3 vel = _rb.velocity;
+        Vector3 flatVel = new Vector3(vel.x, 0f, vel.z);
+        Vector3 targetFlatVel = flatForward * glideCruiseSpeed;
+
+        Vector3 nextFlatVel = Vector3.Lerp(flatVel, targetFlatVel, horizontalResponsiveness * Time.fixedDeltaTime);
+        float nextYVel = Mathf.Lerp(vel.y, glideSinkSpeed, verticalResponsiveness * Time.fixedDeltaTime);
+
+        _rb.velocity = new Vector3(nextFlatVel.x, nextYVel, nextFlatVel.z);
+        ClampSpeed();
+
+        _rb.angularVelocity = new Vector3(0f, _rb.angularVelocity.y, 0f);
+    }
+
+    private Vector3 GetFlatForward()
+    {
+        Vector3 f = transform.forward;
+        f.y = 0f;
+        return f.sqrMagnitude > 0.0001f ? f.normalized : Vector3.forward;
+    }
+
+    private void ClampSpeed()
+    {
+        if (_rb.velocity.magnitude > maxFlightSpeed)
+        {
+            _rb.velocity = _rb.velocity.normalized * maxFlightSpeed;
+        }
+    }
+}

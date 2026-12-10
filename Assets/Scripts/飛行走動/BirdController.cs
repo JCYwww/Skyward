@@ -131,6 +131,8 @@ public class BirdController : MonoBehaviour
         {
             StepFallbackGroundMovement(groundMoveInput, turnInput);
         }
+
+        // Debug.Log($"air={_isAirborne}, pos={transform.position}, vel={_rb.velocity}, yaw={transform.eulerAngles.y:F1}");
     }
 
     private void StepFallbackGroundMovement(Vector2 moveInput, float turnInput)

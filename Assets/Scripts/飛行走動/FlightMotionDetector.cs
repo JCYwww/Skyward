@@ -59,6 +59,12 @@ public class FlightMotionDetector : MonoBehaviour
         float leftDownSpeed = (_prevLeftPos.y - leftHand.localPosition.y) / dt;
         float rightDownSpeed = (_prevRightPos.y - rightHand.localPosition.y) / dt;
 
+        // 暫時除錯用：雙手只要有一點往下動就印出來
+        if (leftDownSpeed > 0.2f || rightDownSpeed > 0.2f)
+        {
+            Debug.Log($"[Flap] L={leftDownSpeed:F2}, R={rightDownSpeed:F2}, Threshold={flapDownSpeedThreshold}");
+        }
+
         bool bothDown = leftDownSpeed >= flapDownSpeedThreshold && rightDownSpeed >= flapDownSpeedThreshold;
         if (bothDown && Time.time - _lastFlapTime >= flapCooldown)
         {

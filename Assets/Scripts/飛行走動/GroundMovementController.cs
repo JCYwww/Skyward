@@ -50,12 +50,14 @@ public class GroundMovementController : MonoBehaviour
             _rb.MoveRotation(_rb.rotation * Quaternion.Euler(0f, yawDelta, 0f));
         }
 
-        // 2. 依 Capsule 水平朝向計算地面移動方向
-        Vector3 forward = transform.forward;
+        // 2. 依 VR 頭顯（Main Camera）水平朝向計算地面移動方向
+        Transform refTransform = Camera.main != null ? Camera.main.transform : transform;
+
+        Vector3 forward = refTransform.forward;
         forward.y = 0f;
         if (forward.sqrMagnitude > 0.0001f) forward.Normalize();
 
-        Vector3 right = transform.right;
+        Vector3 right = refTransform.right;
         right.y = 0f;
         if (right.sqrMagnitude > 0.0001f) right.Normalize();
 

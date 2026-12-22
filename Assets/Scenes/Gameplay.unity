@@ -54874,8 +54874,8 @@ MonoBehaviour:
   birdEat: {fileID: 141630498}
   promptPanel: {fileID: 1302882443}
   promptText: {fileID: 818326391}
-  foodFormat: Press [E] to eat {0} (+{1} Hunger)
-  waterFormat: Press [E] to drink (+{0} Hydration)
+  foodFormat: 'Press [E] to eat '
+  waterFormat: Press [E] to drink
 --- !u!1 &773868824 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1952001466851510, guid: bfb7e193cf41736499d65d79aff148fb, type: 3}
@@ -84606,9 +84606,9 @@ Transform:
   m_GameObject: {fileID: 1218965203}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -54.47, y: 0.9790001, z: -35.92}
-  m_LocalScale: {x: 1.8697, y: 1.8697, z: 1.8697}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: -50.41, y: 0.53, z: -41.76}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -123800,6 +123800,79 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4141237277118282, guid: b397840dccff1eb4eb52954b9e41d3d2, type: 3}
   m_PrefabInstance: {fileID: 1776150547}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1776579829
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: d1aaa8bb67af6e2479ef1dc921407b62, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d1aaa8bb67af6e2479ef1dc921407b62, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d1aaa8bb67af6e2479ef1dc921407b62, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d1aaa8bb67af6e2479ef1dc921407b62, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -50.42
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d1aaa8bb67af6e2479ef1dc921407b62, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.146
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d1aaa8bb67af6e2479ef1dc921407b62, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -41.76
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d1aaa8bb67af6e2479ef1dc921407b62, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d1aaa8bb67af6e2479ef1dc921407b62, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d1aaa8bb67af6e2479ef1dc921407b62, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d1aaa8bb67af6e2479ef1dc921407b62, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d1aaa8bb67af6e2479ef1dc921407b62, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d1aaa8bb67af6e2479ef1dc921407b62, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d1aaa8bb67af6e2479ef1dc921407b62, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d1aaa8bb67af6e2479ef1dc921407b62, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d1aaa8bb67af6e2479ef1dc921407b62, type: 3}
+      propertyPath: m_Name
+      value: medal-icon
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d1aaa8bb67af6e2479ef1dc921407b62, type: 3}
 --- !u!1001 &1780354447
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -149445,5 +149518,6 @@ SceneRoots:
   - {fileID: 334677852}
   - {fileID: 1039475247}
   - {fileID: 1218965206}
+  - {fileID: 1776579829}
   - {fileID: 514927646}
   - {fileID: 205609822}

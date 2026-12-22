@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 720f6f63563ff4345bb7b114de8b46cb, type: 3}
+  m_Name: SparrowData
+  m_EditorClassIdentifier: 
+  speciesId: sparrow
+  displayName: "\u9EBB\u96C0"
+  maxHunger: 90
+  hungerDrainPerSecond: 1.6
+  eatRestoreMultiplier: 1
+  missionCountMultiplier: 1
+  groundMoveSpeed: 2
+  flightSpeed: 7.5
+  flapImpulse: 6.2
+  turnSpeed: 175
+  hopImpulseMultiplier: 1.35
+  glideDrainMultiplier: 1.15
+  airDrag: 0.55

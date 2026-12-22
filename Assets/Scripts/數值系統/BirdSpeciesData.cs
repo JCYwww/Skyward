@@ -19,4 +19,10 @@ public class BirdSpeciesData : ScriptableObject
     [Min(0.1f)] public float groundMoveSpeed = 4f;
     [Min(0.1f)] public float flightSpeed = 8f;
     [Min(0.1f)] public float flapImpulse = 5f;
+
+    [Header("操控與手感差異")]
+    [Min(0.1f)] public float turnSpeed = 120f;           // 轉向速度（度/秒）：Sparrow 可設較高
+    [Range(0.1f, 2f)] public float hopImpulseMultiplier = 1f; // 地面跳躍/彈跳感：Sparrow 可較高
+    [Range(0.2f, 2f)] public float glideDrainMultiplier = 1f; // 滑翔耗能倍率：Pigeon 可較省力
+    [Range(0.1f, 1f)] public float airDrag = 0.4f;            // 空中減速/煞車感
 }

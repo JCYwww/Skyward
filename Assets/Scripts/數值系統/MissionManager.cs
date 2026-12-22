@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MissionManager : MonoBehaviour
 {
@@ -9,6 +10,12 @@ public class MissionManager : MonoBehaviour
     [SerializeField] private int targetFoodCount = 3;
     [SerializeField] private bool useTimeLimit = false;
     [SerializeField] private float timeLimitSeconds = 180f;
+    [SerializeField] private bool endGameOnFoodGoal = false; // 若要靠終點結算，建議保持 false
+
+    [Header("結算場景設定")]
+    [SerializeField] private bool loadResultSceneOnEnd = true;
+    [SerializeField] private string resultSceneName = "Result";
+    [SerializeField] private float loadSceneDelay = 0.2f;
 
     [Header("目前進度")]
     [SerializeField] private int currentFoodCount = 0;
@@ -21,6 +28,11 @@ public class MissionManager : MonoBehaviour
     [SerializeField] private SurvivalManager survivalManager;
     [SerializeField] private BirdEat birdEat;
 
+    public const string ResultReasonKey = "Skyward_ResultReason";
+    public const string ResultFoodCountKey = "Skyward_ResultFoodCount";
+    public const string ResultTargetFoodKey = "Skyward_ResultTargetFood";
+    public const string ResultStarsKey = "Skyward_ResultStars";
+
     public int CurrentFoodCount => currentFoodCount;
     public int TargetFoodCount => targetFoodCount;
     public int VisitedZoneCount => visitedZoneCount;
@@ -31,7 +43,7 @@ public class MissionManager : MonoBehaviour
     public event Action<int, int> OnFoodMissionUpdated;
     public event Action<int> OnZoneVisited;
     public event Action OnMissionCompleted;
-    public event Action<string> OnGameEnded; // 參數為結束原因，例如 "MissionComplete" 或 "Starved" / "TimeUp"
+    public event Action<string> OnGameEnded; // "MissionComplete" / "ReachGoal" / "Starved" / "TimeUp"
 
     private void Awake()
     {
@@ -53,6 +65,8 @@ public class MissionManager : MonoBehaviour
 
     private void OnDisable()
     {
+        CancelInvoke(nameof(LoadResultSceneNow));
+
         if (birdEat != null)
             birdEat.OnFoodEaten -= HandleFoodEaten;
 
@@ -80,24 +94,27 @@ public class MissionManager : MonoBehaviour
     private void HandleFoodEaten(Food food)
     {
         if (isGameEnded || food == null) return;
-    
-        // 若食物有飽食度回復值，且 survivalManager 存在，順便幫玩家加飽食度
-        // （假設 Food 腳本上有 HungerRestore 屬性或欄位；若暫時沒有，可先寫固定值例如 20f）
+
         if (survivalManager != null)
         {
-            survivalManager.RestoreHunger(20f);
+            float restore = food.HungerRestore > 0f ? food.HungerRestore : 20f;
+            survivalManager.RestoreHunger(restore);
         }
-    
+
         currentFoodCount += Mathf.Max(1, food.MissionCountValue);
         Debug.Log($"[任務進度] 收集食物: {currentFoodCount}/{targetFoodCount}");
         OnFoodMissionUpdated?.Invoke(currentFoodCount, targetFoodCount);
-    
+
         if (!isMissionCompleted && currentFoodCount >= targetFoodCount)
         {
             isMissionCompleted = true;
-            Debug.Log("[任務測試] 任務完成 -> 達成條件觸發！");
+            Debug.Log("[任務測試] 任務完成 -> 達成收集條件！");
             OnMissionCompleted?.Invoke();
-            EndGame("MissionComplete");
+
+            if (endGameOnFoodGoal)
+            {
+                EndGame("MissionComplete");
+            }
         }
     }
 
@@ -110,11 +127,24 @@ public class MissionManager : MonoBehaviour
         OnZoneVisited?.Invoke(visitedZoneCount);
     }
 
+    // 給終點 MissionTrigger 呼叫
+    public void CompleteAtGoal(string zoneId)
+    {
+        if (isGameEnded) return;
+
+        isMissionCompleted = true;
+        Debug.Log($"[任務結算] 抵達終點區域：{zoneId}");
+        OnMissionCompleted?.Invoke();
+        EndGame("ReachGoal");
+    }
+
     private void HandleStarved()
     {
         if (isGameEnded) return;
         EndGame("Starved");
     }
+
+    public int GetPreviewStars(string reason) => CalculateStars(reason);
 
     public void EndGame(string reason)
     {
@@ -122,6 +152,46 @@ public class MissionManager : MonoBehaviour
 
         isGameEnded = true;
         Debug.Log($"遊戲結束，原因：{reason}，收集食物：{currentFoodCount}/{targetFoodCount}");
+
+        // 先算星並寫入 PlayerPrefs，再通知 Overlay，避免讀到上一局舊值
+        SaveResultAndLoadScene(reason);
         OnGameEnded?.Invoke(reason);
+    }
+
+    private void SaveResultAndLoadScene(string reason)
+    {
+        int stars = CalculateStars(reason);
+        Debug.Log($"[StarDebug] reason={reason}, food={currentFoodCount}/{targetFoodCount}, stars={stars}, instance={GetInstanceID()}");
+
+        PlayerPrefs.SetString(ResultReasonKey, reason);
+        PlayerPrefs.SetInt(ResultFoodCountKey, currentFoodCount);
+        PlayerPrefs.SetInt(ResultTargetFoodKey, targetFoodCount);
+        PlayerPrefs.SetInt(ResultStarsKey, stars);
+        PlayerPrefs.Save();
+
+        if (!loadResultSceneOnEnd || string.IsNullOrEmpty(resultSceneName)) return;
+
+        Time.timeScale = 1f;
+        if (loadSceneDelay <= 0f)
+            SceneManager.LoadScene(resultSceneName);
+        else
+            Invoke(nameof(LoadResultSceneNow), loadSceneDelay);
+    }
+
+    private int CalculateStars(string reason)
+    {
+        bool isPass = reason == "MissionComplete" || reason == "ReachGoal";
+        if (!isPass) return 0;
+
+        if (targetFoodCount <= 0) return 3;
+        float ratio = (float)currentFoodCount / targetFoodCount;
+        if (ratio >= 1f) return 3;
+        if (ratio >= 0.66f) return 2;
+        return 1;
+    }
+
+    private void LoadResultSceneNow()
+    {
+        SceneManager.LoadScene(resultSceneName);
     }
 }

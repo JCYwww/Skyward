@@ -9,23 +9,30 @@ public class BirdSpeciesLoader : MonoBehaviour
 
     [Header("關聯元件（不填會自動抓）")]
     [SerializeField] private SurvivalManager survivalManager;
-    // 之後若要把速度/轉向也寫進 BirdSpeciesData，這裡也可以再接 FlightController / GroundMovementController
 
     private void Awake()
     {
+        if (allSpeciesData == null || allSpeciesData.Length == 0) return;
+
+        int selectedIndex = PlayerPrefs.GetInt("SelectedBird", 0);
+        selectedIndex = Mathf.Clamp(selectedIndex, 0, allSpeciesData.Length - 1);
+        BirdSpeciesData data = allSpeciesData[selectedIndex];
+        if (data == null) return;
+
         if (survivalManager == null)
             survivalManager = GetComponent<SurvivalManager>();
 
-        int selectedIndex = PlayerPrefs.GetInt("SelectedBird", 0);
-        if (allSpeciesData == null || allSpeciesData.Length == 0) return;
+        var ground = GetComponent<GroundMovementController>();
+        if (ground != null) ground.ApplySpeciesTuning(data);
 
-        selectedIndex = Mathf.Clamp(selectedIndex, 0, allSpeciesData.Length - 1);
-        BirdSpeciesData data = allSpeciesData[selectedIndex];
+        var flight = GetComponent<FlightController>();
+        if (flight != null) flight.ApplySpeciesTuning(data);
 
-        if (survivalManager != null && data != null)
+        if (survivalManager != null)
         {
             survivalManager.ApplySpeciesData(data, true);
-            Debug.Log($"[鳥種套用] 已載入：{data.displayName} (index={selectedIndex})");
         }
+
+        Debug.Log($"[鳥種套用] 已載入：{data.displayName} (index={selectedIndex})");
     }
 }

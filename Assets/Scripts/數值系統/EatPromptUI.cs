@@ -12,8 +12,8 @@ public class EatPromptUI : MonoBehaviour
     [SerializeField] private TMP_Text promptText;
 
     [Header("文字設定")]
-    [SerializeField] private string foodFormat = "Press [E] to eat {0} (+{1} Hunger)";
-    [SerializeField] private string waterFormat = "Press [E] to drink (+{0} Hydration)";
+    [SerializeField] private string foodFormat = "Press [E] to eat";
+    [SerializeField] private string waterFormat = "Press [E] to drink";
 
     private void Awake()
     {

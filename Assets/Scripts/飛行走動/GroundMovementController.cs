@@ -24,6 +24,16 @@ public class GroundMovementController : MonoBehaviour
         _rb = GetComponent<Rigidbody>();
     }
 
+    public void ApplySpeciesTuning(BirdSpeciesData data)
+    {
+        if (data == null) return;
+
+        walkSpeed = data.groundMoveSpeed;
+        groundTurnSpeed = Mathf.Clamp(data.turnSpeed * 0.45f, 35f, 95f); // 地面轉向別太快，防 VR 暈
+        moveAcceleration = Mathf.Lerp(8f, 14f, Mathf.Clamp01(data.hopImpulseMultiplier - 0.5f));
+        stopDeceleration = Mathf.Lerp(10f, 18f, Mathf.Clamp01(data.hopImpulseMultiplier - 0.5f));
+    }
+
     public void CheckGround()
     {
         // 稍微往上抬一點再往下打射線，避免貼地太緊時漏判

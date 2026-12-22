@@ -23,6 +23,18 @@ public class FlightController : MonoBehaviour
         _rb.useGravity = false;
     }
 
+    public void ApplySpeciesTuning(BirdSpeciesData data)
+    {
+        if (data == null) return;
+
+        glideCruiseSpeed = data.flightSpeed;
+        flapForwardImpulse = data.flapImpulse * 1.1f;
+        flapUpImpulse = data.flapImpulse * 0.5f;
+        turnSpeedDegPerSec = Mathf.Clamp(data.turnSpeed * 0.55f, 45f, 110f);
+        glideSinkSpeed = -Mathf.Lerp(0.8f, 1.5f, Mathf.Clamp01(data.glideDrainMultiplier - 0.6f));
+        maxFlightSpeed = Mathf.Max(glideCruiseSpeed * 1.5f, 10f);
+    }
+
     public void ApplyFlapImpulse(float strength)
     {
         float p = Mathf.Clamp(strength, 0.2f, 1.2f);

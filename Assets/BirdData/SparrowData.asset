@@ -19,9 +19,9 @@ MonoBehaviour:
   eatRestoreMultiplier: 1
   missionCountMultiplier: 1
   groundMoveSpeed: 2
-  flightSpeed: 7.5
-  flapImpulse: 6.2
-  turnSpeed: 175
-  hopImpulseMultiplier: 1.35
+  flightSpeed: 5
+  flapImpulse: 5.4
+  turnSpeed: 135
+  hopImpulseMultiplier: 1.15
   glideDrainMultiplier: 1.15
   airDrag: 0.55

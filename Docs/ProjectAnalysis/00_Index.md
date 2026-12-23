@@ -1,3 +1,9 @@
+> **動態小地圖與任務完成標示**：[20_Dynamic_Map_and_Missions.md](20_Dynamic_Map_and_Missions.md)：玩家／可用食物／終點標記、任務刪除線、完成規則與驗收步驟。第 18 份文件的靜態小地圖描述已被本次功能取代。
+
+> **食物位置光圈**：[19_Food_Location_Halo.md](19_Food_Location_Halo.md)。
+
+> **最新HUD調整與檢查**：[18_HUD_Indicator_and_Map_Review.md](18_HUD_Indicator_and_Map_Review.md)：Inspector距離、永遠頂層、飛行方向、食物數量及靜態小地圖。
+
 > **最新Gameplay修改**：[17_Gameplay_HUD_and_Grip_Fix.md](17_Gameplay_HUD_and_Grip_Fix.md)：HUD頭顯顯示與雙Grip手勢門檻；先前左Grip緩降規格已移除。
 
 > **最新選角VR修正**：[16_CharacterSelect_VR_Fix.md](16_CharacterSelect_VR_Fix.md)。已補處理原本就是World Space的Canvas與選角／結算控制器空綁定；先前「跟隨Camera」的描述已被本次固定場景面板取代。

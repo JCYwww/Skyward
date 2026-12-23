@@ -11,6 +11,11 @@ using UnityEngine.XR.Interaction.Toolkit.UI;
 public class VRMenuCanvas : MonoBehaviour
 {
     private bool _headLocked;
+    private float _hudDistance = 1.2f, _hudWidth = 1.8f;
+    private Camera _viewCamera, _overlayCamera;
+    private Vector2 _layoutSize;
+    private int _originalMask;
+    private const int HUDLayer = 30;
     public static void Prepare(Canvas canvas)
     {
         if (canvas != null && canvas.GetComponent<VRMenuCanvas>() == null)
@@ -18,10 +23,16 @@ public class VRMenuCanvas : MonoBehaviour
     }
 
     // Gameplay HUD follows the head; full-page menus remain fixed in the scene.
-    public static void PrepareHUD(Canvas canvas)
+    public static void PrepareHUD(Canvas canvas, float distance = 1.2f, float width = 1.8f)
     {
         Prepare(canvas);
-        if (canvas != null) canvas.GetComponent<VRMenuCanvas>()._headLocked = true;
+        if (canvas != null)
+        {
+            var presenter = canvas.GetComponent<VRMenuCanvas>();
+            presenter._headLocked = true;
+            presenter._hudDistance = Mathf.Max(0.3f, distance);
+            presenter._hudWidth = Mathf.Max(0.3f, width);
+        }
     }
 
     private IEnumerator Start()
@@ -52,12 +63,23 @@ public class VRMenuCanvas : MonoBehaviour
         float worldScale = 2.4f / layoutSize.x;
         if (_headLocked)
         {
-            Vector3 parentScale = camera.transform.lossyScale;
-            rect.localRotation = Quaternion.identity;
-            rect.localPosition = new Vector3(0f, 0f, 2f / Mathf.Max(Mathf.Abs(parentScale.z), 0.0001f));
-            rect.localScale = new Vector3(worldScale / Mathf.Max(Mathf.Abs(parentScale.x), 0.0001f),
-                worldScale / Mathf.Max(Mathf.Abs(parentScale.y), 0.0001f),
-                worldScale / Mathf.Max(Mathf.Abs(parentScale.z), 0.0001f));
+            _viewCamera = camera;
+            _layoutSize = layoutSize;
+            ApplyHUDPose();
+            _originalMask = camera.cullingMask;
+            camera.cullingMask &= ~(1 << HUDLayer);
+            var overlay = new GameObject("HUD Overlay Camera", typeof(Camera));
+            overlay.transform.SetParent(camera.transform, false);
+            _overlayCamera = overlay.GetComponent<Camera>();
+            _overlayCamera.CopyFrom(camera);
+            _overlayCamera.clearFlags = CameraClearFlags.Depth;
+            _overlayCamera.cullingMask = 1 << HUDLayer;
+            _overlayCamera.depth = camera.depth + 10f;
+            _overlayCamera.nearClipPlane = 0.01f;
+            _overlayCamera.farClipPlane = 10f;
+            _overlayCamera.useOcclusionCulling = false;
+            _overlayCamera.stereoTargetEye = StereoTargetEyeMask.Both;
+            SetHUDLayer(transform);
         }
         else
         {
@@ -68,7 +90,7 @@ public class VRMenuCanvas : MonoBehaviour
             rect.SetPositionAndRotation(camera.transform.position + forward * 2f,
                 Quaternion.LookRotation(forward, Vector3.up));
         }
-        canvas.worldCamera = camera;
+        canvas.worldCamera = _headLocked ? _overlayCamera : camera;
         if (canvas.GetComponent<TrackedDeviceGraphicRaycaster>() == null)
             canvas.gameObject.AddComponent<TrackedDeviceGraphicRaycaster>();
 
@@ -90,6 +112,38 @@ public class VRMenuCanvas : MonoBehaviour
         var xr = events.GetComponent<XRUIInputModule>();
         if (xr == null) xr = events.gameObject.AddComponent<XRUIInputModule>();
         xr.enabled = true;
-        Debug.Log($"[VRMenuCanvas] scene={gameObject.scene.name}, canvas={canvas.name}, headLocked={_headLocked}, layout={layoutSize}, width=2.4m, distance=2m, world-space UI ready");
+        Debug.Log($"[VRMenuCanvas] scene={gameObject.scene.name}, canvas={canvas.name}, headLocked={_headLocked}, layout={layoutSize}, width={(_headLocked ? _hudWidth : 2.4f)}, distance={(_headLocked ? _hudDistance : 2f)}, world-space UI ready");
     }
+    private static void SetHUDLayer(Transform root)
+    {
+        root.gameObject.layer = HUDLayer;
+        foreach (Transform child in root) SetHUDLayer(child);
+    }
+
+    private void ApplyHUDPose()
+    {
+        if (_viewCamera == null || _layoutSize.x <= 0f) return;
+        var rect = (RectTransform)transform;
+        Vector3 scale = _viewCamera.transform.lossyScale;
+        float pixelScale = _hudWidth / _layoutSize.x;
+        rect.localRotation = Quaternion.identity;
+        rect.localPosition = new Vector3(0f, 0f, _hudDistance / Mathf.Max(Mathf.Abs(scale.z), 0.0001f));
+        rect.localScale = new Vector3(pixelScale / Mathf.Max(Mathf.Abs(scale.x), 0.0001f),
+            pixelScale / Mathf.Max(Mathf.Abs(scale.y), 0.0001f), pixelScale / Mathf.Max(Mathf.Abs(scale.z), 0.0001f));
+    }
+
+    private void LateUpdate()
+    {
+        if (!_headLocked || _viewCamera == null) return;
+        ApplyHUDPose();
+        if (_overlayCamera != null) _overlayCamera.farClipPlane = Mathf.Max(10f, _hudDistance + 5f);
+        SetHUDLayer(transform); // Include indicator and UI created after initialization.
+    }
+
+    private void OnDestroy()
+    {
+        if (_viewCamera != null) _viewCamera.cullingMask = _originalMask;
+        if (_overlayCamera != null) Destroy(_overlayCamera.gameObject);
+    }
+
 }

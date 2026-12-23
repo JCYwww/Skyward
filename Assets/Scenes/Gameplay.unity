@@ -56523,6 +56523,7 @@ GameObject:
   - component: {fileID: 802484879}
   - component: {fileID: 802484881}
   - component: {fileID: 802484880}
+  - component: {fileID: 802484882}
   m_Layer: 5
   m_Name: map
   m_TagString: Untagged
@@ -56537,7 +56538,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 802484878}
-  m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -114}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 1
@@ -56547,11 +56548,11 @@ RectTransform:
   - {fileID: 518292930}
   - {fileID: 1093303930}
   m_Father: {fileID: 944097939}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -755, y: 54}
-  m_SizeDelta: {x: 216.5118, y: 194.33}
+  m_SizeDelta: {x: 194.33, y: 216.5118}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &802484880
 MonoBehaviour:
@@ -72835,6 +72836,7 @@ GameObject:
   - component: {fileID: 1039475245}
   - component: {fileID: 1039475244}
   - component: {fileID: 1039475248}
+  - component: {fileID: 1039475249}
   m_Layer: 5
   m_Name: HUD Canvas
   m_TagString: Untagged
@@ -72956,6 +72958,8 @@ MonoBehaviour:
   uiRootsToToggle:
   - {fileID: 944097938}
   behavioursToDisableWhenHidden: []
+  hudDistance: 1.2
+  hudWorldWidth: 1.8
   startVisible: 1
 --- !u!1001 &1041853790
 PrefabInstance:
@@ -149183,6 +149187,54 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 78d0969892873a5478f0224e454ae7ac, type: 3}
+--- !u!114 &802484882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 802484878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0318e8f298fa47d1a2d85cfc5ac08516, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  player: {fileID: 141630508}
+  goal: {fileID: 1218965204}
+  overviewAnchors:
+  - {fileID: 1445970762}
+  - {fileID: 820034537}
+  - {fileID: 884578179}
+  - {fileID: 1468087469}
+  - {fileID: 1005278773}
+  - {fileID: 1102420345}
+  - {fileID: 540719524}
+  - {fileID: 1671323374}
+  legacyMarkers:
+  - {fileID: 993445068}
+  - {fileID: 1051163443}
+  - {fileID: 518292929}
+  - {fileID: 1093303929}
+  worldPadding: 20
+  textureResolution: 512
+  foodDiscoveryInterval: 0.5
+  legendFontSource: {fileID: 868631306}
+--- !u!114 &1039475249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1039475243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2717fe99f6df4310877ef4ca77277ebc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  missionManager: {fileID: 1888256055}
+  foodTaskText: {fileID: 868631306}
+  avoidBuildingsTaskText: {fileID: 1968444346}
+  reachGoalTaskText: {fileID: 1623193874}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

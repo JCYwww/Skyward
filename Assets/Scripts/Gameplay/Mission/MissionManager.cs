@@ -40,6 +40,13 @@ public class MissionManager : MonoBehaviour
     public bool IsMissionCompleted => isMissionCompleted;
     public bool IsGameEnded => isGameEnded;
 
+    // Each line on the mission panel has its own completion condition.
+    public bool IsFoodTaskCompleted => currentFoodCount >= targetFoodCount;
+    public bool HasReachedGoal { get; private set; }
+    public bool HasBuildingCollisionDamage { get; private set; }
+    public bool IsAvoidBuildingsTaskCompleted => HasReachedGoal && !HasBuildingCollisionDamage;
+    public event Action OnTaskStatusChanged;
+
     public event Action<int, int> OnFoodMissionUpdated;
     public event Action<int> OnZoneVisited;
     public event Action OnMissionCompleted;
@@ -60,7 +67,10 @@ public class MissionManager : MonoBehaviour
             birdEat.OnFoodEaten += HandleFoodEaten;
 
         if (survivalManager != null)
+        {
             survivalManager.OnStarved += HandleStarved;
+            survivalManager.OnDamageTaken += HandleDamageTaken;
+        }
     }
 
     private void OnDisable()
@@ -71,12 +81,16 @@ public class MissionManager : MonoBehaviour
             birdEat.OnFoodEaten -= HandleFoodEaten;
 
         if (survivalManager != null)
+        {
             survivalManager.OnStarved -= HandleStarved;
+            survivalManager.OnDamageTaken -= HandleDamageTaken;
+        }
     }
 
     private void Start()
     {
         OnFoodMissionUpdated?.Invoke(currentFoodCount, targetFoodCount);
+        OnTaskStatusChanged?.Invoke();
     }
 
     private void Update()
@@ -99,6 +113,7 @@ public class MissionManager : MonoBehaviour
         currentFoodCount += Mathf.Max(1, food.MissionCountValue) * (survivalManager != null ? survivalManager.MissionCountMultiplier : 1);
         Debug.Log($"[任務進度] 收集食物: {currentFoodCount}/{targetFoodCount}");
         OnFoodMissionUpdated?.Invoke(currentFoodCount, targetFoodCount);
+        OnTaskStatusChanged?.Invoke();
 
         if (!isMissionCompleted && currentFoodCount >= targetFoodCount)
         {
@@ -127,10 +142,19 @@ public class MissionManager : MonoBehaviour
     {
         if (isGameEnded) return;
 
+        HasReachedGoal = true;
         isMissionCompleted = true;
+        OnTaskStatusChanged?.Invoke();
         Debug.Log($"[任務結算] 抵達終點區域：{zoneId}");
         OnMissionCompleted?.Invoke();
         EndGame("ReachGoal");
+    }
+
+    private void HandleDamageTaken(float amount, string reason)
+    {
+        if (isGameEnded || reason != "Collision" || amount <= 0f) return;
+        HasBuildingCollisionDamage = true;
+        OnTaskStatusChanged?.Invoke();
     }
 
     private void HandleStarved()

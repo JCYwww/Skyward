@@ -52,6 +52,7 @@ public class SurvivalManager : MonoBehaviour
     public event Action<float, float> OnHydrationChanged;
     public event Action<float, float> OnHungerChanged;
     public event Action OnStarved;
+    public event Action<float, string> OnDamageTaken;
 
     private void Start()
     {
@@ -91,7 +92,9 @@ public class SurvivalManager : MonoBehaviour
     {
         if (!isAlive || amount <= 0f) return;
 
+        float previousHealth = currentHealth;
         currentHealth = Mathf.Max(0f, currentHealth - amount);
+        OnDamageTaken?.Invoke(previousHealth - currentHealth, reason);
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
         if (currentHealth <= 0f)

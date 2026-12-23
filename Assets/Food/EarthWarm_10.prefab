@@ -100,6 +100,12 @@ MonoBehaviour:
   hungerRestore: 30
   missionCountValue: 1
   respawnDelay: 8
+  showLocationHalo: 1
+  haloRadius: 0.65
+  haloWidth: 0.05
+  haloHeight: 0.08
+  haloColor: {r: 1, g: 0.75, b: 0.15, a: 0.85}
+  haloPulseSpeed: 0.8
 --- !u!135 &-6412818436622002615
 SphereCollider:
   m_ObjectHideFlags: 0

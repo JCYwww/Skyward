@@ -9931,6 +9931,7 @@ GameObject:
   - component: {fileID: 141630507}
   - component: {fileID: 141630498}
   - component: {fileID: 141630509}
+  - component: {fileID: 141630510}
   m_Layer: 0
   m_Name: BirdPlayer
   m_TagString: Untagged
@@ -149240,6 +149241,34 @@ MonoBehaviour:
   foodTaskText: {fileID: 868631306}
   avoidBuildingsTaskText: {fileID: 1968444346}
   reachGoalTaskText: {fileID: 1623193874}
+--- !u!114 &141630510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 141630497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 701e41b0d73246739c12bf4efbbca19a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  flapClips:
+  - {fileID: 8300000, guid: 726cbf1ba1164c7e915a78fcd0d02bea, type: 3}
+  - {fileID: 8300000, guid: 9910481a46474d8baf5a6adb44516339, type: 3}
+  - {fileID: 8300000, guid: 16d26e73826a4b499fe000cb3092739e, type: 3}
+  eatClip: {fileID: 8300000, guid: 5438aae6056345e28c2d533569effc7d, type: 3}
+  drinkClip: {fileID: 8300000, guid: 7c226895309f414ebac951f1ee4ac6ad, type: 3}
+  hitBuildingClip: {fileID: 8300000, guid: 78d9ddca56c546f48a94b847e8273f80, type: 3}
+  landClip: {fileID: 8300000, guid: ee6a7cdc9be745e5bccb3a6e86b3a39a, type: 3}
+  windClip: {fileID: 8300000, guid: 36352feaf05c42878f027be230a096ac, type: 3}
+  masterVolume: 1
+  flapVolume: 0.7
+  eatVolume: 0.8
+  drinkVolume: 0.8
+  hitBuildingVolume: 0.8
+  landVolume: 0.7
+  windVolume: 0.35
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

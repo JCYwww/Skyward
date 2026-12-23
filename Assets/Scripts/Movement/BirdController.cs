@@ -22,10 +22,9 @@ public class BirdController : MonoBehaviour
     private GroundMovementController _ground;
 
     private bool _testFlapRequested;
-    private bool _previousTrigger;
     private Vector2 _moveStick, _turnStick;
     private bool _bothGripsHeld;
-    private bool _vrFlapRequested;
+    private bool _bothTriggersHeld;
     private bool _isAirborne;
     private bool _isGroundedFallback;
 
@@ -43,36 +42,41 @@ public class BirdController : MonoBehaviour
         var right = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
         left.TryGetFeatureValue(CommonUsages.primary2DAxis, out _moveStick);
         right.TryGetFeatureValue(CommonUsages.primary2DAxis, out _turnStick);
-        left.TryGetFeatureValue(CommonUsages.triggerButton, out bool trigger);
-        ReadGripState(left, right);
-        if (_bothGripsHeld && trigger && !_previousTrigger) _vrFlapRequested = true;
-        if (!_bothGripsHeld) _vrFlapRequested = false;
-        _previousTrigger = trigger;
+        ReadFlightButtons(left, right);
         if (enableKeyboardTest && Input.GetKeyDown(KeyCode.Space))
         {
             _testFlapRequested = true;
         }
     }
 
-    private void ReadGripState(InputDevice left, InputDevice right)
+    private static bool IsTriggerHeld(InputDevice device)
+    {
+        if (!device.isValid) return false;
+        if (device.TryGetFeatureValue(CommonUsages.triggerButton, out bool pressed)) return pressed;
+        return device.TryGetFeatureValue(CommonUsages.trigger, out float value) && value >= 0.75f;
+    }
+
+    private void ReadFlightButtons(InputDevice left, InputDevice right)
     {
         bool leftHeld = left.isValid && left.TryGetFeatureValue(CommonUsages.gripButton, out bool l) && l;
         bool rightHeld = right.isValid && right.TryGetFeatureValue(CommonUsages.gripButton, out bool r) && r;
         bool held = Application.isFocused && leftHeld && rightHeld;
-        if (held != _bothGripsHeld && _detector != null) _detector.ResetMotion();
+        bool triggersHeld = Application.isFocused && IsTriggerHeld(left) && IsTriggerHeld(right);
+        if ((held != _bothGripsHeld || triggersHeld != _bothTriggersHeld) && _detector != null)
+            _detector.ResetMotion();
         _bothGripsHeld = held;
-        if (!held) _vrFlapRequested = false;
+        _bothTriggersHeld = triggersHeld;
     }
 
     private void OnDisable()
     {
-        _bothGripsHeld = _vrFlapRequested = _testFlapRequested = _previousTrigger = false;
+        _bothGripsHeld = _bothTriggersHeld = _testFlapRequested = false;
         if (_detector != null) _detector.ResetMotion();
     }
 
     private void FixedUpdate()
     {
-        ReadGripState(InputDevices.GetDeviceAtXRNode(XRNode.LeftHand), InputDevices.GetDeviceAtXRNode(XRNode.RightHand));
+        ReadFlightButtons(InputDevices.GetDeviceAtXRNode(XRNode.LeftHand), InputDevices.GetDeviceAtXRNode(XRNode.RightHand));
         // 1. 地面偵測與手勢取樣
         bool isGrounded = false;
         if (_ground != null)
@@ -93,23 +97,23 @@ public class BirdController : MonoBehaviour
         }
 
         _detector.SampleMotion();
+        bool isDiving = !isGrounded && _bothTriggersHeld;
 
         // 2. 檢查拍翅觸發（手勢或 Space 測試鍵）
         bool hasFlap = false;
         float flapPower = 1f;
 
-        if (_bothGripsHeld && _detector.TryConsumeFlap(out float motionPower))
+        if (!isDiving && _bothGripsHeld && _detector.TryConsumeFlap(out float motionPower))
         {
             hasFlap = true;
             flapPower = motionPower;
         }
-        else if ((_testFlapRequested && (!XRSettings.isDeviceActive || _bothGripsHeld)) || (_bothGripsHeld && _vrFlapRequested))
+        else if (!isDiving && _testFlapRequested && (!XRSettings.isDeviceActive || _bothGripsHeld))
         {
             hasFlap = true;
             flapPower = 1f;
         }
         _testFlapRequested = false;
-        _vrFlapRequested = false;
 
         // 3. 取得轉向輸入（先讀手勢 Roll，沒傾斜則用 J / L 測試）
         float gestureTurn = _bothGripsHeld ? _detector.RollInput : 0f;
@@ -156,7 +160,7 @@ public class BirdController : MonoBehaviour
         // 7. 執行對應狀態的物理更新
         if (_isAirborne)
         {
-            _flight.StepFlightPhysics(turnInput);
+            _flight.StepFlightPhysics(turnInput, isDiving);
 
         }
         else if (_ground != null)

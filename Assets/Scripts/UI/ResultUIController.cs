@@ -19,7 +19,7 @@ public class ResultUIController : MonoBehaviour
 
     private void Start()
     {
-        VRMenuCanvas.Prepare(GetComponentInParent<Canvas>());
+        VRMenuCanvas.PrepareWorldMenu(GetComponentInParent<Canvas>());
         Time.timeScale = 1f;
 
         string reason = PlayerPrefs.GetString(MissionManager.ResultReasonKey, "Starved");

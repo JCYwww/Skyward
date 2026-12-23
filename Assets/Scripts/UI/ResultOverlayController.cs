@@ -10,6 +10,7 @@ public class ResultOverlayController : MonoBehaviour
 
     [Header("Overlay 根節點與面板")]
     [SerializeField] private GameObject overlayRoot;     // 預設關閉
+    [SerializeField] private GameObject gameplayHUD;
     [SerializeField] private GameObject backgroundObject;
     [SerializeField] private GameObject passObject;
     [SerializeField] private GameObject fallObject;
@@ -70,8 +71,10 @@ public class ResultOverlayController : MonoBehaviour
         // 3. 顯示 Overlay
         if (overlayRoot != null)
         {
+            VRMenuCanvas.PrepareWorldMenu(overlayRoot.GetComponent<Canvas>());
             overlayRoot.SetActive(true);
-            VRMenuCanvas.Prepare(overlayRoot.GetComponent<Canvas>() ?? overlayRoot.GetComponentInParent<Canvas>());
+            if (gameplayHUD != null && !overlayRoot.transform.IsChildOf(gameplayHUD.transform))
+                gameplayHUD.SetActive(false);
         }
 
         Debug.Log($"[Overlay] reason={reason}, stars={activeStars}, root={overlayRoot?.name}, bg={backgroundObject?.activeSelf}, pass={passObject?.activeSelf}, fall={fallObject?.activeSelf}");

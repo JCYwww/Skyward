@@ -1,3 +1,5 @@
+> **結算互動、三分鐘耗損、雙板機俯衝**：[21_Result_Interaction_Survival_and_Dive.md](21_Result_Interaction_Survival_and_Dive.md)：Pass／Fail 移出頂層 HUD、兩鳥種約 180 秒耗盡飽食度與水量，以及 VR 驗收步驟。
+
 > **動態小地圖與任務完成標示**：[20_Dynamic_Map_and_Missions.md](20_Dynamic_Map_and_Missions.md)：玩家／可用食物／終點標記、任務刪除線、完成規則與驗收步驟。第 18 份文件的靜態小地圖描述已被本次功能取代。
 
 > **食物位置光圈**：[19_Food_Location_Halo.md](19_Food_Location_Halo.md)。

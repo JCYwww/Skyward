@@ -22,6 +22,22 @@ public class VRMenuCanvas : MonoBehaviour
             canvas.gameObject.AddComponent<VRMenuCanvas>();
     }
 
+    // Interactive result menus must not inherit the head-locked HUD's overlay layer.
+    public static void PrepareWorldMenu(Canvas canvas)
+    {
+        if (canvas == null) return;
+        canvas.transform.SetParent(null, false);
+        SetLayer(canvas.transform, 5); // Unity's UI layer, rendered by the main camera.
+        canvas.overrideSorting = false;
+        canvas.sortingOrder = 0;
+        canvas.renderMode = XRSettings.isDeviceActive ? RenderMode.WorldSpace : RenderMode.ScreenSpaceOverlay;
+        var raycaster = canvas.GetComponent<TrackedDeviceGraphicRaycaster>();
+        if (raycaster == null) raycaster = canvas.gameObject.AddComponent<TrackedDeviceGraphicRaycaster>();
+        raycaster.checkFor2DOcclusion = false;
+        raycaster.checkFor3DOcclusion = false;
+        Prepare(canvas);
+    }
+
     // Gameplay HUD follows the head; full-page menus remain fixed in the scene.
     public static void PrepareHUD(Canvas canvas, float distance = 1.2f, float width = 1.8f)
     {
@@ -83,6 +99,8 @@ public class VRMenuCanvas : MonoBehaviour
         }
         else
         {
+            SetLayer(transform, 5);
+            camera.cullingMask |= 1 << 5;
             rect.localScale = Vector3.one * worldScale;
             Vector3 forward = Vector3.ProjectOnPlane(camera.transform.forward, Vector3.up);
             if (forward.sqrMagnitude < 0.001f) forward = Vector3.forward;
@@ -116,8 +134,13 @@ public class VRMenuCanvas : MonoBehaviour
     }
     private static void SetHUDLayer(Transform root)
     {
-        root.gameObject.layer = HUDLayer;
-        foreach (Transform child in root) SetHUDLayer(child);
+        SetLayer(root, HUDLayer);
+    }
+
+    private static void SetLayer(Transform root, int layer)
+    {
+        root.gameObject.layer = layer;
+        foreach (Transform child in root) SetLayer(child, layer);
     }
 
     private void ApplyHUDPose()
@@ -138,6 +161,16 @@ public class VRMenuCanvas : MonoBehaviour
         ApplyHUDPose();
         if (_overlayCamera != null) _overlayCamera.farClipPlane = Mathf.Max(10f, _hudDistance + 5f);
         SetHUDLayer(transform); // Include indicator and UI created after initialization.
+    }
+
+    private void OnEnable()
+    {
+        if (_overlayCamera != null) _overlayCamera.enabled = true;
+    }
+
+    private void OnDisable()
+    {
+        if (_overlayCamera != null) _overlayCamera.enabled = false;
     }
 
     private void OnDestroy()

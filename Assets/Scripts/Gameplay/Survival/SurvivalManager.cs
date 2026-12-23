@@ -10,12 +10,12 @@ public class SurvivalManager : MonoBehaviour
     [Header("缺水值（Well-fed）")]
     [SerializeField] private float maxHydration = 100f;
     [SerializeField] private float currentHydration = 100f;
-    [SerializeField] private float hydrationDrainPerSecond = 1.0f;
+    [SerializeField] private float hydrationDrainPerSecond = 100f / 180f;
 
     [Header("飢餓／飽食度（Physical strength）")]
     [SerializeField] private float maxHunger = 100f;
     [SerializeField] private float currentHunger = 100f;
-    [SerializeField] private float hungerDrainPerSecond = 1.5f;
+    [SerializeField] private float hungerDrainPerSecond = 100f / 180f;
 
     [Header("缺水／飢餓扣血速率")]
     [SerializeField] private float starvationDamagePerSecond = 5f;

@@ -11,7 +11,7 @@ public class BirdSpeciesData : ScriptableObject
 
     [Header("生存數值設定")]
     [Min(1f)] public float maxHunger = 100f;
-    [Min(0f)] public float hungerDrainPerSecond = 1.5f;
+    [Min(0f)] public float hungerDrainPerSecond = 100f / 180f;
     [Min(0.1f)] public float eatRestoreMultiplier = 1f;
     [Min(1)] public int missionCountMultiplier = 1;
 

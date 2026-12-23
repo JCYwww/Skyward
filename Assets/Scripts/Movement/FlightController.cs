@@ -15,6 +15,11 @@ public class FlightController : MonoBehaviour
     public float horizontalResponsiveness = 2.0f;
     public float verticalResponsiveness = 2.5f;
 
+    [Header("雙食指板機俯衝")]
+    [Min(1f)] public float diveForwardSpeedMultiplier = 1.35f;
+    public float diveSinkSpeed = -6f;
+    [Min(0.1f)] public float diveVerticalResponsiveness = 4f;
+
     private Rigidbody _rb;
     private float _airDrag;
     public float GlideDrainMultiplier { get; private set; } = 1f;
@@ -48,7 +53,7 @@ public class FlightController : MonoBehaviour
         ClampSpeed();
     }
 
-    public void StepFlightPhysics(float rollInput)
+    public void StepFlightPhysics(float rollInput, bool isDiving = false)
     {
         _rb.drag = _airDrag;
         if (Mathf.Abs(rollInput) > 0.001f)
@@ -60,10 +65,12 @@ public class FlightController : MonoBehaviour
         Vector3 flatForward = GetFlatForward();
         Vector3 vel = _rb.velocity;
         Vector3 flatVel = new Vector3(vel.x, 0f, vel.z);
-        Vector3 targetFlatVel = flatForward * glideCruiseSpeed;
+        Vector3 targetFlatVel = flatForward * glideCruiseSpeed * (isDiving ? Mathf.Max(1f, diveForwardSpeedMultiplier) : 1f);
 
         Vector3 nextFlatVel = Vector3.Lerp(flatVel, targetFlatVel, horizontalResponsiveness * Time.fixedDeltaTime);
-        float nextYVel = Mathf.Lerp(vel.y, glideSinkSpeed, verticalResponsiveness * Time.fixedDeltaTime);
+        float targetY = isDiving ? Mathf.Min(diveSinkSpeed, glideSinkSpeed) : glideSinkSpeed;
+        float response = isDiving ? diveVerticalResponsiveness : verticalResponsiveness;
+        float nextYVel = Mathf.Lerp(vel.y, targetY, response * Time.fixedDeltaTime);
 
         _rb.velocity = new Vector3(nextFlatVel.x, nextYVel, nextFlatVel.z);
         ClampSpeed();

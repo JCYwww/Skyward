@@ -10016,6 +10016,9 @@ MonoBehaviour:
   maxFlightSpeed: 14
   horizontalResponsiveness: 2
   verticalResponsiveness: 2.5
+  diveForwardSpeedMultiplier: 1.35
+  diveSinkSpeed: -6
+  diveVerticalResponsiveness: 4
 --- !u!114 &141630502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10152,10 +10155,10 @@ MonoBehaviour:
   currentHealth: 100
   maxHydration: 100
   currentHydration: 100
-  hydrationDrainPerSecond: 1
+  hydrationDrainPerSecond: 0.555555556
   maxHunger: 100
   currentHunger: 100
-  hungerDrainPerSecond: 2.5
+  hungerDrainPerSecond: 0.555555556
   starvationDamagePerSecond: 5
   dehydrationDamagePerSecond: 5
   speciesData: {fileID: 0}
@@ -37675,6 +37678,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   missionManager: {fileID: 1888256055}
   overlayRoot: {fileID: 670425001}
+  gameplayHUD: {fileID: 1039475243}
   backgroundObject: {fileID: 1903403135}
   passObject: {fileID: 2006480435}
   fallObject: {fileID: 844652714}
@@ -48136,8 +48140,8 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 670425001}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 15}
-  m_LocalScale: {x: 1.5181451, y: 1.5181451, z: 1.5181451}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1903403136}
@@ -48147,11 +48151,11 @@ RectTransform:
   - {fileID: 692446475}
   - {fileID: 955231562}
   - {fileID: 1240318111}
-  m_Father: {fileID: 1039475247}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 1005, y: 453}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 800, y: 600}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &670425003
@@ -72920,7 +72924,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 772487808}
-  - {fileID: 670425002}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -149247,3 +149250,4 @@ SceneRoots:
   - {fileID: 1776579829}
   - {fileID: 514927646}
   - {fileID: 205609822}
+  - {fileID: 670425002}

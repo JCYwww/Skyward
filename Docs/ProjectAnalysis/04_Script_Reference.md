@@ -1,0 +1,17 @@
+# 自訂 Script 完整索引
+
+自訂核心共 11 支，逐一說明放在 Scripts/。其他 45 支 C# 為匯入範例，見 [套件清單](Package_Inventory.md)。所有自訂類別未宣告 Interface，也沒有自訂繼承鏈；10 個繼承 MonoBehaviour，BirdSpeciesData 繼承 ScriptableObject。
+
+| Script 名稱 | 檔案路徑 | 所屬系統 | 主要功能 | 相依 Script / 類型 | 重要程度 |
+|---|---|---|---|---|---|
+| [BirdController](Scripts/BirdController.md) | [Assets/Scripts/飛行走動/BirdController.cs:1](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/BirdController.cs:1>) | 玩家控制 | 移動協調入口：集中讀取輸入、決定地面或空中，再請其他元件執行物理運動。它不是生存系統的管理者。 | FlightMotionDetector、FlightController、GroundMovementController；Unity Rigidbody、Input System | 核心 |
+| [FlightMotionDetector](Scripts/FlightMotionDetector.md) | [Assets/Scripts/飛行走動/FlightMotionDetector.cs:1](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/FlightMotionDetector.cs:1>) | 手勢輸入 | 把左右手 Transform 轉成 RollInput 與拍翅訊號；設計上是感測器，不直接移動玩家。 | Unity Transform；由 BirdController 呼叫 | 核心 |
+| [FlightController](Scripts/FlightController.md) | [Assets/Scripts/飛行走動/FlightController.cs:1](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/FlightController.cs:1>) | 飛行物理 | 實作拍翅推力、滑翔、轉向與速度上限，避免輸入判定散落在物理公式中。 | Unity Rigidbody；由 BirdController 呼叫 | 核心 |
+| [GroundMovementController](Scripts/GroundMovementController.md) | [Assets/Scripts/飛行走動/GroundMovementController.cs:1](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/GroundMovementController.cs:1>) | 地面物理 | 以頭顯水平視線方向走動，並以射線檢查地面。 | Unity Rigidbody、Camera；由 BirdController 呼叫 | 核心 |
+| [SurvivalManager](Scripts/SurvivalManager.md) | [Assets/Scripts/數值系統/SurvivalManager.cs:1](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/SurvivalManager.cs:1>) | 生存數值 | 保存玩家飽食度、存活時間與死亡旗標，透過事件通知其他系統。 | BirdSpeciesData；事件由 MissionManager 訂閱 | 核心 |
+| [BirdEat](Scripts/BirdEat.md) | [Assets/Scripts/數值系統/BirdEat.cs:1](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:1>) | 進食 | 將物理 Trigger 接觸變成進食行為，提供事件讓任務系統跟進。 | SurvivalManager、Food；MissionManager 訂閱事件 | 核心 |
+| [Food](Scripts/Food.md) | [Assets/Scripts/數值系統/Food.cs:1](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/Food.cs:1>) | 食物 | 封裝每顆食物的回復量、任務點數與再出現行為。 | Unity Renderer、Collider；BirdEat 呼叫 Consume | 核心 |
+| [FoodSpawner](Scripts/FoodSpawner.md) | [Assets/Scripts/數值系統/FoodSpawner.cs:1](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/FoodSpawner.cs:1>) | 食物生成 | 按間隔從指定 Prefab 與場景生成點隨機產生食物，控制已建立且尚未銷毀的物件數。 | Inspector `List<GameObject>`、`List<Transform>`；間接產生 Food | 核心 |
+| [MissionManager](Scripts/MissionManager.md) | [Assets/Scripts/數值系統/MissionManager.cs:1](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:1>) | 任務與結束狀態 | 聚合吃食物與餓死事件，管理任務計數、時間與結束原因。名稱為 Manager 但沒有 Singleton 實作。 | Inspector SurvivalManager、BirdEat；Food；被 MissionTrigger 呼叫 | 核心 |
+| [MissionTrigger](Scripts/MissionTrigger.md) | [Assets/Scripts/數值系統/MissionTrigger.cs:1](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionTrigger.cs:1>) | 探索觸發 | 讓進入區域的玩家增加探索計數；目前僅有程式，沒有查到場景或 Prefab 掛載。 | `FindFirstObjectByType<MissionManager>`；`GetComponentInParent<SurvivalManager>` | 擴充入口 |
+| [BirdSpeciesData](Scripts/BirdSpeciesData.md) | [Assets/Scripts/數值系統/BirdSpeciesData.cs:1](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdSpeciesData.cs:1>) | 鳥種資料 | 把可共用的鳥種設定保存為 .asset，讓數值資料與場景元件分開。 | ScriptableObject；SurvivalManager 讀取 | 核心 |

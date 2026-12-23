@@ -1,117 +1,128 @@
 # MissionManager
 
-來源：[Assets/Scripts/數值系統/MissionManager.cs:1](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:1>)。Class `MissionManager` 繼承 `MonoBehaviour`；未實作 Interface。
+[Assets/Scripts/Gameplay/Mission/MissionManager.cs:1](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:1>)
 
-## 目的與系統位置
+## 角色與配置
 
-所屬：任務與結束狀態。聚合吃食物與餓死事件，管理任務計數、時間與結束原因。名稱為 Manager 但沒有 Singleton 實作。
+Class `MissionManager` 繼承 `MonoBehaviour`；沒有 Interface。所屬：任務／結算。聚合進食與死亡事件、終點、計時、星數與結算摘要。
 
-相依：Inspector SurvivalManager、BirdEat；Food；被 MissionTrigger 呼叫。
+Awake取得參考，OnEnable/Disable對稱訂閱並取消延遲Invoke。吃滿目標只設完成，是否立即結束看endGameOnFoodGoal；EndGame先寫PlayerPrefs再通知Overlay，可選延遲載入Result。
 
-## 實際掛載／資料實例
+### 實際掛載／資產
 
-- `MissionManager`，fileID `853966585`，[Assets/Scenes/SampleScene.unity:55622](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:55622>)。
-
-完整序列化值見 [場景證據](../Evidence_Inventory.md)。
-
-## 資料如何使用
-
-目標、限時、目前進度與狀態都是 private SerializeField。SampleScene 目標 3、限時停用；RemainingTime 即使不限時也會計算倒數值。OnFoodMissionUpdated、OnZoneVisited、OnMissionCompleted、OnGameEnded 都是 C# event，不是 Inspector UnityEvent。
-
-### Field 宣告表
-
-Inspector 欄的「是」表示 public 或 [SerializeField] 的可序列化欄位；private 執行期快取不是 Inspector 設定。表格的來源行號可查看宣告；用途段與 Method 表說明讀寫者。
-
-| 名稱 | 型別 | 存取／修飾 | Inspector | 儲存內容與資料來源 | 宣告 |
-|---|---|---|---|---|---|
-| `targetFoodCount` | `int` | private  | 是 | 食物任務完成門檻 | [Assets/Scripts/數值系統/MissionManager.cs:9](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:9>) |
-| `useTimeLimit` | `bool` | private  | 是 | 是否檢查限時 | [Assets/Scripts/數值系統/MissionManager.cs:10](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:10>) |
-| `timeLimitSeconds` | `float` | private  | 是 | 時間上限秒數 | [Assets/Scripts/數值系統/MissionManager.cs:11](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:11>) |
-| `currentFoodCount` | `int` | private  | 是 | 目前累積任務點數 | [Assets/Scripts/數值系統/MissionManager.cs:14](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:14>) |
-| `visitedZoneCount` | `int` | private  | 是 | 區域登記次數，未去重 | [Assets/Scripts/數值系統/MissionManager.cs:15](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:15>) |
-| `elapsedTime` | `float` | private  | 是 | 任務尚未結束時累計秒數 | [Assets/Scripts/數值系統/MissionManager.cs:16](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:16>) |
-| `isMissionCompleted` | `bool` | private  | 是 | 食物任務達標旗標 | [Assets/Scripts/數值系統/MissionManager.cs:17](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:17>) |
-| `isGameEnded` | `bool` | private  | 是 | 任務層結束旗標 | [Assets/Scripts/數值系統/MissionManager.cs:18](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:18>) |
-| `survivalManager` | `SurvivalManager` | private  | 是 | Inspector 指定；缺失時全場搜尋 | [Assets/Scripts/數值系統/MissionManager.cs:21](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:21>) |
-| `birdEat` | `BirdEat` | private  | 是 | Inspector 指定；缺失時全場搜尋 | [Assets/Scripts/數值系統/MissionManager.cs:22](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:22>) |
-
-### Property 與事件
-
-Property 的 `=>` 是唯讀計算或讀值的簡寫；`{ get; private set; }` 讓外部讀取、內部修改。C# event 要由程式 `+=` 訂閱，不能直接在 Inspector 拖曳綁定。
-
-| 宣告 | 誰讀取／接收、作用 | 來源 |
+| 檔案 | 元件／實例數 | 第一筆 |
 |---|---|---|
-| `public int CurrentFoodCount => currentFoodCount;` | 提供外部查詢；實際呼叫者見本頁方法與相依關係文件。 | [Assets/Scripts/數值系統/MissionManager.cs:24](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:24>) |
-| `public int TargetFoodCount => targetFoodCount;` | 提供外部查詢；實際呼叫者見本頁方法與相依關係文件。 | [Assets/Scripts/數值系統/MissionManager.cs:25](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:25>) |
-| `public int VisitedZoneCount => visitedZoneCount;` | 提供外部查詢；實際呼叫者見本頁方法與相依關係文件。 | [Assets/Scripts/數值系統/MissionManager.cs:26](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:26>) |
-| `public float RemainingTime => Mathf.Max(0f, timeLimitSeconds - elapsedTime);` | 提供外部查詢；實際呼叫者見本頁方法與相依關係文件。 | [Assets/Scripts/數值系統/MissionManager.cs:27](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:27>) |
-| `public bool IsMissionCompleted => isMissionCompleted;` | 提供外部查詢；實際呼叫者見本頁方法與相依關係文件。 | [Assets/Scripts/數值系統/MissionManager.cs:28](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:28>) |
-| `public bool IsGameEnded => isGameEnded;` | 提供外部查詢；實際呼叫者見本頁方法與相依關係文件。 | [Assets/Scripts/數值系統/MissionManager.cs:29](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:29>) |
-| `public event Action<int, int> OnFoodMissionUpdated;` | 事件接收者與參數見相依關係文件；目前未訂閱的事件不會自動更新 UI。 | [Assets/Scripts/數值系統/MissionManager.cs:31](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:31>) |
-| `public event Action<int> OnZoneVisited;` | 事件接收者與參數見相依關係文件；目前未訂閱的事件不會自動更新 UI。 | [Assets/Scripts/數值系統/MissionManager.cs:32](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:32>) |
-| `public event Action OnMissionCompleted;` | 事件接收者與參數見相依關係文件；目前未訂閱的事件不會自動更新 UI。 | [Assets/Scripts/數值系統/MissionManager.cs:33](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:33>) |
-| `public event Action<string> OnGameEnded;` | 事件接收者與參數見相依關係文件；目前未訂閱的事件不會自動更新 UI。 | [Assets/Scripts/數值系統/MissionManager.cs:34](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:34>) |
+| Assets/Scenes/Gameplay.unity | 1 | [Assets/Scenes/Gameplay.unity:129670](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:129670>) |
+| Assets/Scenes/MainMenu.unity | 1 | [Assets/Scenes/MainMenu.unity:130433](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/MainMenu.unity:130433>) |
+| Assets/Scenes/SampleScene.unity | 1 | [Assets/Scenes/SampleScene.unity:55872](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:55872>) |
 
-## Method、呼叫者與影響
+精確 Inspector 值見 [Evidence_Inventory](../Evidence_Inventory.md)；所有重複掛載位置見 [Component_Attachments.csv](../Component_Attachments.csv)。
 
-| Method 宣告 | 參數、回傳、呼叫時機及副作用 | 來源 |
+## 欄位與資料入口
+
+public／[SerializeField] 代表可序列化的實例欄位；static、const、readonly 或 private 執行期資料不會因宣告存在就可在 Inspector 配置。下表保留宣告、初始值與使用位置；實際資料流及讀寫責任見本頁前文與 [08](../08_Data_Flow.md)。
+
+| 欄位 | 型別／存取／初值（原宣告） | Inspector | 在哪些本類別方法使用 | 來源 |
+|---|---|---|---|---|
+| `targetFoodCount` | `[SerializeField] private int targetFoodCount = 3;` | 是 | Start、HandleFoodEaten、EndGame、SaveResultAndLoadScene、CalculateStars | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:10](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:10>) |
+| `useTimeLimit` | `[SerializeField] private bool useTimeLimit = false;` | 是 | Update | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:11](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:11>) |
+| `timeLimitSeconds` | `[SerializeField] private float timeLimitSeconds = 180f;` | 是 | Update | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:12](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:12>) |
+| `endGameOnFoodGoal` | `[SerializeField] private bool endGameOnFoodGoal = false; // 若要靠終點結算，建議保持 false` | 是 | HandleFoodEaten | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:13](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:13>) |
+| `loadResultSceneOnEnd` | `[SerializeField] private bool loadResultSceneOnEnd = true;` | 是 | SaveResultAndLoadScene | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:16](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:16>) |
+| `resultSceneName` | `[SerializeField] private string resultSceneName = "Result";` | 是 | SaveResultAndLoadScene、LoadResultSceneNow | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:17](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:17>) |
+| `loadSceneDelay` | `[SerializeField] private float loadSceneDelay = 0.2f;` | 是 | SaveResultAndLoadScene | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:18](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:18>) |
+| `currentFoodCount` | `[SerializeField] private int currentFoodCount = 0;` | 是 | Start、HandleFoodEaten、EndGame、SaveResultAndLoadScene、CalculateStars | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:21](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:21>) |
+| `visitedZoneCount` | `[SerializeField] private int visitedZoneCount = 0;` | 是 | RegisterZoneVisited | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:22](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:22>) |
+| `elapsedTime` | `[SerializeField] private float elapsedTime = 0f;` | 是 | Update | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:23](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:23>) |
+| `isMissionCompleted` | `[SerializeField] private bool isMissionCompleted = false;` | 是 | HandleFoodEaten、CompleteAtGoal | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:24](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:24>) |
+| `isGameEnded` | `[SerializeField] private bool isGameEnded = false;` | 是 | Update、HandleFoodEaten、RegisterZoneVisited、CompleteAtGoal、HandleStarved、EndGame | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:25](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:25>) |
+| `survivalManager` | `[SerializeField] private SurvivalManager survivalManager;` | 是 | Awake、OnEnable、OnDisable、HandleFoodEaten | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:28](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:28>) |
+| `birdEat` | `[SerializeField] private BirdEat birdEat;` | 是 | Awake、OnEnable、OnDisable | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:29](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:29>) |
+| `ResultReasonKey` | `public const string ResultReasonKey = "Skyward_ResultReason";` | 否 | SaveResultAndLoadScene | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:31](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:31>) |
+| `ResultFoodCountKey` | `public const string ResultFoodCountKey = "Skyward_ResultFoodCount";` | 否 | SaveResultAndLoadScene | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:32](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:32>) |
+| `ResultTargetFoodKey` | `public const string ResultTargetFoodKey = "Skyward_ResultTargetFood";` | 否 | SaveResultAndLoadScene | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:33](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:33>) |
+| `ResultStarsKey` | `public const string ResultStarsKey = "Skyward_ResultStars";` | 否 | SaveResultAndLoadScene | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:34](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:34>) |
+
+## Property、常數與事件
+
+| 宣告 | 資料用途與關係 | 來源 |
 |---|---|---|
-| `private void Awake()` | Unity 呼叫；只有缺參考才 FindFirstObjectByType，可能找不到，也不能保證多人時找到正確玩家；void。 | [Assets/Scripts/數值系統/MissionManager.cs:36](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:36>) |
-| `private void OnEnable()` | Unity 呼叫；向 birdEat.OnFoodEaten 與 survivalManager.OnStarved 訂閱；void。 | [Assets/Scripts/數值系統/MissionManager.cs:45](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:45>) |
-| `private void OnDisable()` | Unity 呼叫；以 -= 對應解除訂閱，void。 | [Assets/Scripts/數值系統/MissionManager.cs:54](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:54>) |
-| `private void Start()` | Unity 呼叫；OnFoodMissionUpdated(currentFoodCount,targetFoodCount)，void。沒有重設序列化狀態。 | [Assets/Scripts/數值系統/MissionManager.cs:63](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:63>) |
-| `private void Update()` | Unity 每畫面執行；結束後 return，否則 elapsedTime+=deltaTime；有限時且達標時 EndGame("TimeUp")；void。 | [Assets/Scripts/數值系統/MissionManager.cs:68](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:68>) |
-| `private void HandleFoodEaten(Food food)` | BirdEat 事件同步傳 Food food，private void。結束或 null 時忽略；額外 RestoreHunger(20f)，再加 Mathf.Max(1,food.MissionCountValue)，通知進度；達標則先設完成、發完成事件，最後 EndGame("MissionComplete")。 | [Assets/Scripts/數值系統/MissionManager.cs:80](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:80>) |
-| `public void RegisterZoneVisited(string zoneId)` | MissionTrigger 傳 string zoneId，public void。結束後忽略，否則 visitedZoneCount++ 並發 OnZoneVisited。參數 zoneId 沒有被使用或記錄，所以管理器不會去除重複區域。 | [Assets/Scripts/數值系統/MissionManager.cs:105](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:105>) |
-| `private void HandleStarved()` | SurvivalManager.OnStarved 呼叫；無參數，private void，轉成 EndGame("Starved")。 | [Assets/Scripts/數值系統/MissionManager.cs:113](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:113>) |
-| `public void EndGame(string reason)` | Update、HandleFoodEaten、HandleStarved 或外部傳 string reason，public void。只防止重複結束，設 isGameEnded、Log、發 OnGameEnded。沒有暫停時間、停用輸入、停止生成或切場景。 | [Assets/Scripts/數值系統/MissionManager.cs:119](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:119>) |
+| `public int CurrentFoodCount => currentFoodCount;` | 唯讀查詢；不會複製出另一份Inspector值 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:36](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:36>) |
+| `public int TargetFoodCount => targetFoodCount;` | 唯讀查詢；不會複製出另一份Inspector值 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:37](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:37>) |
+| `public int VisitedZoneCount => visitedZoneCount;` | 唯讀查詢；不會複製出另一份Inspector值 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:38](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:38>) |
+| `public bool IsMissionCompleted => isMissionCompleted;` | 唯讀查詢；不會複製出另一份Inspector值 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:40](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:40>) |
+| `public bool IsGameEnded => isGameEnded;` | 唯讀查詢；不會複製出另一份Inspector值 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:41](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:41>) |
+| `public event Action<int, int> OnFoodMissionUpdated;` | C#同步事件；接收者見相依章節 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:43](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:43>) |
+| `public event Action<int> OnZoneVisited;` | C#同步事件；接收者見相依章節 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:44](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:44>) |
+| `public event Action OnMissionCompleted;` | C#同步事件；接收者見相依章節 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:45](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:45>) |
+| `public event Action<string> OnGameEnded;` | C#同步事件；接收者見相依章節 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:46](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:46>) |
 
-## Unity 生命週期與設計理由
+## Method、生命週期與呼叫鏈
 
-Awake 優先使用 Inspector，缺少才 FindFirstObjectByType；OnEnable 訂閱、OnDisable 解除，避免重複事件；Start 發一次初始任務進度；Update 累計時間並選擇性檢查限時。
+Unity 的 Awake／OnEnable／Start／Update／LateUpdate／FixedUpdate／OnDisable／OnDestroy 由引擎呼叫；其餘由按鈕、事件或其他方法呼叫。方法表保留參數與回傳型別，沒有參數且回傳void表示只產生副作用。
 
-其他元件間同一生命週期的執行先後，不能只靠檔案順序或 Inspector 顯示順序判定。
+| Method（含參數／回傳） | 目的、呼叫者及影響 | 來源 |
+|---|---|---|
+| `private void Awake()` | Inspector為空才搜尋生存／進食元件。 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:48](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:48>) |
+| `private void OnEnable()` | 訂閱OnFoodEaten與OnStarved。 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:57](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:57>) |
+| `private void OnDisable()` | 取消延遲LoadResultSceneNow並解除兩組訂閱。 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:66](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:66>) |
+| `private void Start()` | 發初始食物任務進度。 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:77](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:77>) |
+| `private void Update()` | 未結束時計時，可選到期EndGame TimeUp。 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:82](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:82>) |
+| `private void HandleFoodEaten(Food food)` | 同步接Food，第二次補飽食、增加點數與通知；達目標設完成，選填立即EndGame。 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:94](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:94>) |
+| `public void RegisterZoneVisited(string zoneId)` | 未結束時次數+1，未儲存或去重zoneId。 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:122](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:122>) |
+| `public void CompleteAtGoal(string zoneId)` | 標完成、發事件，以ReachGoal結束；食物門檻由Trigger呼叫端決定。 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:131](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:131>) |
+| `private void HandleStarved()` | 轉成EndGame Starved。 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:141](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:141>) |
+| `public int GetPreviewStars(string reason) => CalculateStars(reason);` | Overlay呼叫，轉交CalculateStars，回傳當局int星數。 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:147](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:147>) |
+| `public void EndGame(string reason)` | 防重入、設結束；先保存摘要及排程，再同步發OnGameEnded。 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:149](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:149>) |
+| `private void SaveResultAndLoadScene(string reason)` | 算星、寫四項PlayerPrefs並Save；依布林及名稱決定立即／Invoke延遲換Result。 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:161](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:161>) |
+| `private int CalculateStars(string reason)` | 成功原因才算星；達標3、比率>=0.66為2，否則1；失敗0。 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:181](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:181>) |
+| `private void LoadResultSceneNow()` | Invoke到期呼叫SceneManager.LoadScene(resultSceneName)。 | [Assets/Scripts/Gameplay/Mission/MissionManager.cs:193](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:193>) |
 
 ## 代表性程式碼
 
-來源：[Assets/Scripts/數值系統/MissionManager.cs:86](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:86>)（第 86～100 行）。
+目的與位置：Awake取得參考，OnEnable/Disable對稱訂閱並取消延遲Invoke。吃滿目標只設完成，是否立即結束看endGameOnFoodGoal；EndGame先寫PlayerPrefs再通知Overlay，可選延遲載入Result。
+
+[Assets/Scripts/Gameplay/Mission/MissionManager.cs:149](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:149>)（第149～178行）。
 
 ```csharp
+    public void EndGame(string reason)
+    {
+        if (isGameEnded) return;
 
-        if (survivalManager != null)
-        {
-            survivalManager.RestoreHunger(20f);
-        }
-    
-        currentFoodCount += Mathf.Max(1, food.MissionCountValue);
-        Debug.Log($"[任務進度] 收集食物: {currentFoodCount}/{targetFoodCount}");
-        OnFoodMissionUpdated?.Invoke(currentFoodCount, targetFoodCount);
-    
-        if (!isMissionCompleted && currentFoodCount >= targetFoodCount)
-        {
-            isMissionCompleted = true;
-            Debug.Log("[任務測試] 任務完成 -> 達成條件觸發！");
-            OnMissionCompleted?.Invoke();
-            EndGame("MissionComplete");
+        isGameEnded = true;
+        Debug.Log($"遊戲結束，原因：{reason}，收集食物：{currentFoodCount}/{targetFoodCount}");
 
+        // 先算星並寫入 PlayerPrefs，再通知 Overlay，避免讀到上一局舊值
+        SaveResultAndLoadScene(reason);
+        OnGameEnded?.Invoke(reason);
+    }
+
+    private void SaveResultAndLoadScene(string reason)
+    {
+        int stars = CalculateStars(reason);
+        Debug.Log($"[StarDebug] reason={reason}, food={currentFoodCount}/{targetFoodCount}, stars={stars}, instance={GetInstanceID()}");
+
+        PlayerPrefs.SetString(ResultReasonKey, reason);
+        PlayerPrefs.SetInt(ResultFoodCountKey, currentFoodCount);
+        PlayerPrefs.SetInt(ResultTargetFoodKey, targetFoodCount);
+        PlayerPrefs.SetInt(ResultStarsKey, stars);
+        PlayerPrefs.Save();
+
+        if (!loadResultSceneOnEnd || string.IsNullOrEmpty(resultSceneName)) return;
+
+        Time.timeScale = 1f;
+        if (loadSceneDelay <= 0f)
+            SceneManager.LoadScene(resultSceneName);
+        else
+            Invoke(nameof(LoadResultSceneNow), loadSceneDelay);
 ```
 
-已在 BirdEat 回復過飽食度，這裡再補固定 20。任務點數至少 1，不讀 BirdSpeciesData.missionCountMultiplier。完成旗標、完成事件與 EndGame 依序執行；若未來完成事件的訂閱者會修改狀態，要注意這個同步順序。
+此片段的呼叫者、參數、回傳與影響見上方Method表；方法之間的先後關係見07，已確認錯誤與條件風險見09。
 
-## 對外資料的實際讀寫者
+## 維護與驗證重點
 
-CurrentFoodCount、TargetFoodCount、VisitedZoneCount、RemainingTime、IsMissionCompleted、IsGameEnded 沒有其他自訂程式讀取。所有四個公開事件都由本類別發送，目前無自訂接收者；事件參數與發送方法見 05。
+Awake取得參考，OnEnable/Disable對稱訂閱並取消延遲Invoke。吃滿目標只設完成，是否立即結束看endGameOnFoodGoal；EndGame先寫PlayerPrefs再通知Overlay，可選延遲載入Result。
 
-## 核心片段逐步閱讀
-
-1. 第 86～88 行：先確認生存元件不是 null，再固定補 20。這與外層 BirdEat 的回復不是同一筆；這正是兩次回復的第二次。
-2. 第 91 行：`+=` 代表累加；Mathf.Max(1,food.MissionCountValue) 讓零或負點數也至少增加 1，並非直接照抄資產。
-3. 第 93 行：進度改完立刻通知事件接收者，傳 currentFoodCount 與 targetFoodCount；沒有接收者就略過。
-4. 第 95 行：只有尚未完成且點數達標才進入；`>=` 允許一次吃高點數食物跨過門檻。
-5. 第 97～100 行：先設完成旗標，再發完成事件，最後以 MissionComplete 結束。EndGame 內只設結束旗標，不是暫停 Unity。
-
-## 維護時先確認
-
-先查看本頁的實際掛載與 Inspector 值，再追蹤呼叫者。修改原始碼預設值不一定會改變既有場景的序列化值。相關問題與建議集中在 [技術檢視](../09_Technical_Review.md)，此次分析未修改程式。
+相關問題、證據與修正優先順序見 [09_Technical_Review](../09_Technical_Review.md)。修改Inspector值與修改C#預設值是兩件事；不要只改同名資產卻未核對GUID引用。
 
 [返回 Script 索引](../04_Script_Reference.md)

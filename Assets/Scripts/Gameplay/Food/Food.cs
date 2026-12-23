@@ -10,11 +10,23 @@ public class Food : MonoBehaviour
     [SerializeField] private int missionCountValue = 1;
     [SerializeField] private float respawnDelay = 8f;
 
+    public bool IsAvailable { get; private set; } = true;
+
+    public bool TryConsume()
+    {
+        if (!IsAvailable) return false;
+        IsAvailable = false;
+        ConsumeInternal();
+        return true;
+    }
+
     public string FoodId => foodId;
     public float HungerRestore => hungerRestore;
     public int MissionCountValue => missionCountValue;
 
-    public void Consume()
+    public void Consume() => TryConsume();
+
+    private void ConsumeInternal()
     {
         if (respawnDelay > 0f)
         {
@@ -31,6 +43,7 @@ public class Food : MonoBehaviour
     {
         SetFoodActive(false);
         yield return new WaitForSeconds(respawnDelay);
+        IsAvailable = true;
         SetFoodActive(true);
     }
 

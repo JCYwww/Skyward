@@ -1,143 +1,123 @@
-# Script 相依與溝通方式
+# Script 關聯與事件
 
-箭頭 `A → B` 表示 A 依賴／呼叫 B；標示「事件」時表示訊號從發送者流向接收者，而接收者會持有發送者參考。區分這兩個方向，才能理解事件通知與程式相依不是同一件事。
+箭頭「A → B」代表A呼叫／依賴B；事件箭頭表示訊號方向。Inspector參考與C#事件訂閱是不同關係：接收者持有發送者參考，再以 += 訂閱。
 
 ```mermaid
-flowchart TD
-    BirdController -->|GetComponent / SampleMotion / TryConsumeFlap| FlightMotionDetector
-    BirdController -->|GetComponent / ApplyFlapImpulse / StepFlightPhysics| FlightController
-    BirdController -->|GetComponent / CheckGround / StepGroundMovement| GroundMovementController
-    BirdEat -->|GetComponent / IsAlive / RestoreHunger| SurvivalManager
-    BirdEat -->|Trigger 同物件查詢 / HungerRestore / Consume| Food
-    BirdEat -.->|OnFoodEaten 事件 / Food 參考| MissionManager
-    SurvivalManager -.->|OnStarved 事件| MissionManager
-    MissionManager -->|Inspector 參考 / 訂閱 OnFoodEaten| BirdEat
-    MissionManager -->|Inspector 參考 / 訂閱與 RestoreHunger| SurvivalManager
-    MissionManager -->|MissionCountValue 讀取| Food
-    SurvivalManager -->|Inspector / ApplySpeciesData| BirdSpeciesData
-    FoodSpawner -->|Inspector Prefab / Instantiate 間接產生| Food
-    MissionTrigger -->|Awake 搜尋 / RegisterZoneVisited| MissionManager
-    MissionTrigger -->|GetComponentInParent 作玩家辨識| SurvivalManager
+flowchart LR
+    Select[CharacterSelectionManager] -->|static hasStarted| Menu[GameStartMenu]
+    Select -->|寫索引| Prefs[PlayerPrefs]
+    Loader[BirdSpeciesLoader] -->|讀索引| Prefs
+    Avatar[HUDAvatarController] -->|讀索引| Prefs
+    Loader -->|ApplySpeciesTuning| G[GroundMovementController]
+    Loader -->|ApplySpeciesTuning| F[FlightController]
+    Loader -->|ApplySpeciesData| S[SurvivalManager]
+    Loader -->|Inspector陣列| Data[BirdSpeciesData]
+    B[BirdController] -->|GetComponent / Sample / TryConsume| D[FlightMotionDetector]
+    B -->|物理方法| G
+    B -->|物理方法| F
+    E[BirdEat] -->|GetComponent / Restore| S
+    E -->|目標 / Consume| Food[Food]
+    E -->|讀資料| Water[WaterSource]
+    Spawner[FoodSpawner] -.->|Instantiate Prefab| Food
+    Damage[BuildingDamage] -->|GetComponentInParent / DamageHealth| S
+    E -.->|OnFoodEaten| M[MissionManager]
+    M -->|訂閱 / 額外RestoreHunger| S
+    S -.->|OnStarved| M
+    T[MissionTrigger] -->|搜尋 / Register / CompleteAtGoal| M
+    H[SurvivalHUD] -->|訂閱三數值 / 初始讀取| S
+    P[EatPromptUI] -->|訂閱目標與冷卻 / 讀Property| E
+    O[ResultOverlayController] -->|訂閱 / GetPreviewStars| M
+    M -->|結果寫入| Prefs
+    RU[ResultUIController] -->|常數鍵 / 讀摘要| Prefs
+    RR[ResultRestartButton] -.->|欄位保留但Reset未執行| M
+    RR -.->|欄位保留但Reset未執行| S
+    Toggle[HUDToggleController] -->|Inspector物件 / Behaviour| UI[HUD GameObject]
 ```
 
-## 逐項關聯與資料
+SceneLoader 只依賴 Unity SceneManager，不直接呼叫自訂類別；因此不強行畫成所有玩法的中央管理器。FoodSpawner 依賴 GameObject Prefab 清單，並沒有用GetComponent<Food>驗證每個模板型別，圖中為間接產生關係。
 
-| 觸發／依賴方 → 接收／被依賴方 | 建立方式 | 傳送內容、時機及結果 | 證據 |
+## 事件訂閱完整清單
+
+| 發送者與事件 | 資料 | 接收者 | 作用 |
 |---|---|---|---|
-| BirdController → FlightMotionDetector | Awake 的 GetComponent；RequireComponent | FixedUpdate 呼叫 SampleMotion、TryConsumeFlap，讀 bool/out power/RollInput | [Assets/Scripts/飛行走動/BirdController.cs:41](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/BirdController.cs:41>) |
-| BirdController → FlightController | Awake 的 GetComponent；RequireComponent | float 拍翅強度與轉向輸入，改同一 Rigidbody | [Assets/Scripts/飛行走動/BirdController.cs:165](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/BirdController.cs:165>) |
-| BirdController → GroundMovementController | Awake 的 GetComponent，可為 null | CheckGround 後讀 IsGrounded；地面傳 Vector2/float，缺失走備援 | [Assets/Scripts/飛行走動/BirdController.cs:83](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/BirdController.cs:83>) |
-| BirdEat → SurvivalManager | RequireComponent、GetComponent | 檢查 IsAlive，RestoreHunger(float) | [Assets/Scripts/數值系統/BirdEat.cs:19](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:19>) |
-| BirdEat → Food | OnTriggerEnter 的 TryGetComponent | 保存 Food，讀 HungerRestore，吃完 Consume | [Assets/Scripts/數值系統/BirdEat.cs:33](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:33>) |
-| MissionManager → BirdEat | Inspector 指向 fileID 777348436；缺失時搜尋 | OnEnable 訂閱 OnFoodEaten，OnDisable 解除 | [Assets/Scripts/數值系統/MissionManager.cs:36](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:36>)、[Assets/Scenes/SampleScene.unity:55622](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:55622>) |
-| BirdEat → MissionManager 訊號 | C# event `Action<Food>` | 同步傳 Food，HandleFoodEaten 更新任務 | [Assets/Scripts/數值系統/BirdEat.cs:41](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:41>)、[Assets/Scripts/數值系統/MissionManager.cs:80](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:80>) |
-| MissionManager → SurvivalManager | Inspector 指向 fileID 777348437；缺失時搜尋 | 訂閱 OnStarved，並在進食事件中額外 RestoreHunger(20f) | [Assets/Scripts/數值系統/MissionManager.cs:45](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:45>)、[Assets/Scripts/數值系統/MissionManager.cs:86](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:86>) |
-| SurvivalManager → MissionManager 訊號 | C# event Action | 飽食度歸零後 HandleStarved → EndGame | [Assets/Scripts/數值系統/SurvivalManager.cs:52](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/SurvivalManager.cs:52>)、[Assets/Scripts/數值系統/MissionManager.cs:113](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:113>) |
-| MissionManager → Food | HandleFoodEaten 的參數參考 | 讀 MissionCountValue，最少加 1 | [Assets/Scripts/數值系統/MissionManager.cs:91](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:91>) |
-| SurvivalManager → BirdSpeciesData | SerializeField，參考 PigeonData.asset | Start 讀 maxHunger、hungerDrainPerSecond | [Assets/Scripts/數值系統/SurvivalManager.cs:74](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/SurvivalManager.cs:74>) |
-| FoodSpawner → 食物 Prefab | `List<GameObject>` Inspector 參考 | Instantiate Prefab，沒有直接呼叫 Food，也沒有 `GetComponent<Food>` 驗證 | [Assets/Scripts/數值系統/FoodSpawner.cs:46](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/FoodSpawner.cs:46>)、[Assets/Scenes/SampleScene.unity:109096](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:109096>) |
-| MissionTrigger → MissionManager | Awake FindFirstObjectByType | 進入 Trigger 傳 string zoneId，目前管理器未使用 ID | [Assets/Scripts/數值系統/MissionTrigger.cs:15](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionTrigger.cs:15>) |
-| MissionTrigger → SurvivalManager | other.GetComponentInParent | 只辨識玩家資格，不讀取生存數值或 IsAlive | [Assets/Scripts/數值系統/MissionTrigger.cs:27](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionTrigger.cs:27>) |
+| BirdEat.OnFoodEaten | Food參考 | MissionManager.HandleFoodEaten | 計點與第二次補飽食 |
+| BirdEat.OnTargetFoodChanged | Food或null | EatPromptUI.HandleTargetFoodChanged | 刷新提示 |
+| BirdEat.OnTargetWaterChanged | WaterSource或null | EatPromptUI.HandleTargetWaterChanged | 刷新提示 |
+| BirdEat.OnCooldownEnded | 無 | EatPromptUI.RefreshPrompt | 冷卻到0後可重新顯示 |
+| SurvivalManager.OnHealthChanged | current/max | SurvivalHUD.HandleHealthChanged | 生命條 |
+| SurvivalManager.OnHydrationChanged | current/max | SurvivalHUD.HandleHydrationChanged | 水分條 |
+| SurvivalManager.OnHungerChanged | current/max | SurvivalHUD.HandleHungerChanged | 飽食條 |
+| SurvivalManager.OnStarved | 無 | MissionManager.HandleStarved | 所有生命歸零轉Starved結算 |
+| MissionManager.OnGameEnded | string reason | ResultOverlayController.HandleGameEnded | 停用設定清單、顯示結算 |
+| MissionManager.OnFoodMissionUpdated | current/target | 無自訂訂閱者 | 尚未接任務進度UI |
+| MissionManager.OnZoneVisited | count | 無自訂訂閱者 | 區域次數介面保留 |
+| MissionManager.OnMissionCompleted | 無 | 無自訂訂閱者 | 終點與食物完成事件可供擴充 |
 
-## 事件的完整接收狀況
+來源：[Assets/Scripts/Gameplay/Mission/MissionManager.cs:57](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:57>)、[Assets/Scripts/UI/SurvivalHUD.cs:30](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/UI/SurvivalHUD.cs:30>)、[Assets/Scripts/UI/EatPromptUI.cs:26](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/UI/EatPromptUI.cs:26>)、[Assets/Scripts/UI/ResultOverlayController.cs:31](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/UI/ResultOverlayController.cs:31>)
 
-| 事件來源 | 參數 | 自訂接收者 | 作用／缺口 |
-|---|---|---|---|
-| BirdEat.OnFoodEaten | Food | MissionManager.HandleFoodEaten | 進食回復後、Consume 前同步通知 |
-| SurvivalManager.OnStarved | 無 | MissionManager.HandleStarved | 結束原因 Starved |
-| SurvivalManager.OnHungerChanged | float current、float max | 無 | 沒有 HUD 自動收到通知 |
-| MissionManager.OnFoodMissionUpdated | int current、int target | 無 | Start 與每次有效進食時通知，但沒有畫面接收 |
-| MissionManager.OnZoneVisited | int 次數 | 無 | 僅擴充介面；MissionTrigger 未掛載 |
-| MissionManager.OnMissionCompleted | 無 | 無 | 發事件後 EndGame；沒有完成特效或 UI |
-| MissionManager.OnGameEnded | string reason | 無 | 未接停止控制、結算或換場景 |
-
-事件宣告依據：[Assets/Scripts/數值系統/BirdEat.cs:17](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:17>)、[Assets/Scripts/數值系統/SurvivalManager.cs:23](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/SurvivalManager.cs:23>)、[Assets/Scripts/數值系統/MissionManager.cs:31](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:31>)。搜尋所有自訂程式的 +=/-=，只有 MissionManager 的上述兩組訂閱。事件沒有訂閱者時 `?.Invoke` 安全略過，不表示 UI 已完成。
+UGUI另有兩種連接：HUDToggleController.Awake以AddListener將頭像Button接ToggleUI；Scene內UnityEvent將選角按鈕接SelectBird(int)、Next，主選單接StartGame，遊戲內重玩接RestartGame。Gameplay另有StartGame的空目標。詳見 [證據](Evidence_Inventory.md)。
 
 ## 核心 Class Diagram
 
 ```mermaid
 classDiagram
     MonoBehaviour <|-- BirdController
-    MonoBehaviour <|-- FlightMotionDetector
-    MonoBehaviour <|-- FlightController
-    MonoBehaviour <|-- GroundMovementController
     MonoBehaviour <|-- SurvivalManager
     MonoBehaviour <|-- BirdEat
-    MonoBehaviour <|-- Food
-    MonoBehaviour <|-- FoodSpawner
     MonoBehaviour <|-- MissionManager
-    MonoBehaviour <|-- MissionTrigger
+    MonoBehaviour <|-- BirdSpeciesLoader
     ScriptableObject <|-- BirdSpeciesData
+    CharacterSelectionManager *-- BirdData : serialized array
+    BirdSpeciesLoader --> BirdSpeciesData : serialized array
+    BirdSpeciesLoader --> GroundMovementController : ApplySpeciesTuning
+    BirdSpeciesLoader --> FlightController : ApplySpeciesTuning
+    BirdSpeciesLoader --> SurvivalManager : ApplySpeciesData
     BirdController --> FlightMotionDetector : GetComponent
-    BirdController --> FlightController : GetComponent
-    BirdController --> GroundMovementController : optional GetComponent
-    BirdEat --> SurvivalManager : GetComponent
+    BirdController --> GroundMovementController : Check and Step
+    BirdController --> FlightController : Flap and Step
+    BirdEat --> SurvivalManager : Restore
     BirdEat --> Food : target and Consume
-    MissionManager --> BirdEat : subscribe OnFoodEaten
-    MissionManager --> SurvivalManager : subscribe OnStarved and RestoreHunger
-    MissionManager --> Food : MissionCountValue
-    SurvivalManager --> BirdSpeciesData : serialized settings
-    FoodSpawner ..> Food : Instantiate prefab indirectly
-    MissionTrigger --> MissionManager : scene lookup
-    MissionTrigger ..> SurvivalManager : identify player
-    class BirdController {
-      -bool _isAirborne
-      -bool _flapRequested
-      -Update() void
-      -FixedUpdate() void
-    }
-    class FlightMotionDetector {
-      +float RollInput
-      +SampleMotion() void
-      +TryConsumeFlap(out power) bool
-    }
-    class FlightController {
-      +ApplyFlapImpulse(strength) void
-      +StepFlightPhysics(rollInput) void
-    }
-    class GroundMovementController {
-      +bool IsGrounded
-      +CheckGround() void
-      +StepGroundMovement(moveInput, turnInput) void
+    BirdEat --> WaterSource : target data
+    MissionManager --> BirdEat : subscribe
+    MissionManager --> SurvivalManager : subscribe and Restore
+    MissionTrigger --> MissionManager : CompleteAtGoal
+    SurvivalHUD --> SurvivalManager : subscribe
+    EatPromptUI --> BirdEat : subscribe
+    ResultOverlayController --> MissionManager : subscribe and preview
+    class BirdSpeciesData {
+        +string speciesId
+        +float maxHunger
+        +float groundMoveSpeed
+        +float flightSpeed
     }
     class BirdEat {
-      -Food _currentTargetFood
-      +TryEatTargetFood() void
+        +Food CurrentTargetFood
+        +WaterSource CurrentTargetWater
+        +TryEatTargetFood() void
+        +TryDrinkTargetWater() void
     }
     class SurvivalManager {
-      +float CurrentHunger
-      +bool IsAlive
-      +DrainHunger(amount) void
-      +RestoreHunger(amount) void
-      +ApplySpeciesData(data, resetHunger) void
+        +float HealthNormalized
+        +float HydrationNormalized
+        +float HungerNormalized
+        +bool IsAlive
+        +DamageHealth(amount) void
     }
     class MissionManager {
-      +bool IsGameEnded
-      +RegisterZoneVisited(zoneId) void
-      +EndGame(reason) void
-    }
-    class Food {
-      +float HungerRestore
-      +int MissionCountValue
-      +Consume() void
-    }
-    class FoodSpawner {
-      -SpawnLoop() IEnumerator
-    }
-    class MissionTrigger {
-      -bool _hasTriggered
-      -OnTriggerEnter(other) void
-    }
-    class BirdSpeciesData {
-      +float maxHunger
-      +float hungerDrainPerSecond
+        +bool IsMissionCompleted
+        +bool IsGameEnded
+        +CompleteAtGoal(zoneId) void
+        +EndGame(reason) void
+        +GetPreviewStars(reason) int
     }
 ```
 
-## 循環、共用狀態與耦合
+其餘所有自訂類別皆繼承MonoBehaviour，沒有自訂Interface或自訂繼承鏈；BirdData是一般巢狀類別，不掛GameObject。圖保留與玩法有直接關係的型別，而非加入所有Unity基底的細節。
 
-程式型別的直接參考沒有自訂類別互相持有的閉環；但事件流程形成 `BirdEat → MissionManager → SurvivalManager`，又與 BirdEat 自己的回復重疊。`SurvivalManager.OnStarved → MissionManager` 與 MissionManager 反向修改 SurvivalManager 也形成雙向行為連結，維護時要一起看。不要把「沒有型別循環」理解成完全低耦合。
+## 耦合與生命週期
 
-共用 Rigidbody 由 BirdController、FlightController、GroundMovementController 同時持有，但實際寫入由 BirdController 的互斥分支安排；Grip 會在飛行更新之後再次覆寫 Y。擴充物理時應明確指定誰最後寫入 velocity，避免新元件也自行在 FixedUpdate 改同一數值。
+BirdController、FlightController、GroundMovementController持有同一Rigidbody，依互斥方法分支安排寫入；任意新增自行FixedUpdate改velocity的元件，可能破壞這個默契。Awake裡套鳥種只寫參數，不用尚未快取的_rb，因此不是目前已確認的Awake順序空參考。
 
-沒有自訂 Singleton、static 欄位、全域服務、Interface 實作、自訂 UnityEvent 或動態 AddComponent。ScriptableObject 僅用來讀鳥種設定；FoodSpawner 的 Instantiate 與 Food 的 Destroy 是唯一核心生成／銷毀鏈。Coroutine 在 Food 與 FoodSpawner，各自管理等待行為。詳細循序圖見 [07](07_Execution_Flow.md)。
+BirdEat → MissionManager → SurvivalManager 的同步事件鏈與BirdEat自己回復重疊，是實際責任交疊；SurvivalManager → MissionManager的死亡事件又使兩者雙向行為連動。型別沒有互相持有閉環，仍不等於沒有耦合。
+
+HUD／任務／Overlay的事件多數在OnEnable訂閱、OnDisable解除；Button listener在Awake/OnDestroy對稱處理。Coroutine用於Food與FoodSpawner，Invoke用於MissionManager；沒有自訂Singleton或DontDestroyOnLoad。static遊戲資料目前是GameStartMenu.hasStarted；EatPromptUI.SafeFormat的static方法只是無狀態工具，兩者應分開理解。

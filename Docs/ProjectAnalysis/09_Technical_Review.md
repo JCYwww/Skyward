@@ -1,65 +1,131 @@
-# 架構品質與技術風險
+> **修正後請先讀 [12_Fix_Report.md](12_Fix_Report.md)。** 下方分析／行號／驗證統計保留修正前記錄，不代表目前問題仍存在。
 
-這是靜態檢視，沒有啟動 Unity、編譯、進入 Play Mode 或連接頭顯。下列「已確認」是程式或序列化配置可以直接證明的行為；是否符合原設計、是否真的影響某次遊玩，另作說明。「潛在風險」則需要特定條件或執行測試，不當成已發生錯誤。
+# 目前版本觀察到的問題
 
-## 已確認的邏輯與整合缺口
+分析基準為 HEAD `5fb2e19` 加上目前未提交的工作目錄內容。未修改程式或場景、未啟動 Unity；下列「已確認」指程式及序列化設定可以直接證明，玩家實際感受與重現仍需 Play Mode／頭顯測試。
 
-| 優先 | 發現與證據 | 影響與建議 |
-|---|---|---|
-| 高 | BirdController 先 SampleMotion 再 TryConsumeFlap；SampleMotion 尾端先覆寫 _prevLeftPos/_prevRightPos，後者再拿它減目前位置。[Assets/Scripts/飛行走動/BirdController.cs:101](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/BirdController.cs:101>)、[Assets/Scripts/飛行走動/FlightMotionDetector.cs:49](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/FlightMotionDetector.cs:49>)、[Assets/Scripts/飛行走動/FlightMotionDetector.cs:58](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/FlightMotionDetector.cs:58>) | 在這條連續且位置未改變的呼叫鏈，速度為 0，達不到正門檻，雙手拍翅判定失效。建議同一次取樣先計算速度再提交歷史值，或明確交換更新責任；修改後需以可控制的位置樣本與真機驗證。按鍵拍翅支線仍存在，不要把整套飛行都判為不能用 |
-| 高 | BirdEat.RestoreHunger(food.HungerRestore)，事件處理再 RestoreHunger(20f)。[Assets/Scripts/數值系統/BirdEat.cs:39](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:39>)、[Assets/Scripts/數值系統/MissionManager.cs:88](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:88>) | 預設 Seed 合計補 40（上限截斷）。進食與任務兩層都修改同一資料；建議讓進食／生存層單一負責回復，任務只計數。是否原本刻意要任務獎勵無法確認，但目前沒有明示獎勵規則 |
-| 高 | EndGame 只設 isGameEnded、Log、事件；無自訂 OnGameEnded 訂閱者。移動／生成不讀結束狀態。[Assets/Scripts/數值系統/MissionManager.cs:119](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:119>)、[Assets/Scripts/飛行走動/BirdController.cs:80](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/BirdController.cs:80>)、[Assets/Scripts/數值系統/FoodSpawner.cs:31](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/FoodSpawner.cs:31>) | 完成或失敗後仍可移動，任務成功後也仍會消耗飽食度。建議定義一個完整的結束協調流程，決定操作、數值、生成與 UI 的停止範圍 |
-| 中 | 空中門檻比較 transform.position.y，並且先於接地落地分支。[Assets/Scripts/飛行走動/BirdController.cs:172](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/BirdController.cs:172>) | 不是離地高度。世界 Y>1.45 的平台上仍優先判空中；地圖若有高低差，應改用接地／離地距離及可驗證的狀態轉換條件 |
-| 中 | Start 先發 OnHungerChanged 再 ApplySpeciesData；ApplySpeciesData 不通知，也在 resetHunger=false 時不限制現有值。[Assets/Scripts/數值系統/SurvivalManager.cs:26](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/SurvivalManager.cs:26>)、[Assets/Scripts/數值系統/SurvivalManager.cs:77](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/SurvivalManager.cs:77>) | 未來 HUD 首次收到的可能不是最終值；若降低上限但不重設，currentHunger 可高於 maxHunger。建議套設定→一致限制→一次通知 |
-| 中 | PigeonData 的 eatRestoreMultiplier、missionCountMultiplier 與移動／飛行欄位沒有核心讀取鏈。[Assets/Scripts/數值系統/BirdSpeciesData.cs:15](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdSpeciesData.cs:15>)、[Assets/Scripts/數值系統/SurvivalManager.cs:81](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/SurvivalManager.cs:81>) | 改資產會誤以為能調整全部鳥種能力。建議明確接到對應元件，或將預留欄位標示尚未支援；不要僅改資產就宣稱功能完成 |
-| 中 | maxActiveFoods 使用 _spawnedFoods.Count，Cleanup 只移除 Destroy 的物件，Food 隱藏不 Destroy。[Assets/Scripts/數值系統/FoodSpawner.cs:35](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/FoodSpawner.cs:35>)、[Assets/Scripts/數值系統/FoodSpawner.cs:63](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/FoodSpawner.cs:63>)、[Assets/Scripts/數值系統/Food.cs:30](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/Food.cs:30>) | 上限含暫時不可見食物，且不含預放食物；這是確定語意，但是否錯誤取決於生成規則。建議先決定要限制可吃數、物件數或兩者，再調整名稱與計數方式 |
-| 中 | 冷卻期間 OnTriggerEnter 只試一次，Update 只倒數，不重試。[Assets/Scripts/數值系統/BirdEat.cs:24](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:24>)、[Assets/Scripts/數值系統/BirdEat.cs:35](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:35>)、[Assets/Scripts/數值系統/BirdEat.cs:47](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:47>) | 若冷卻未結束就進入另一顆食物並停留，不會在倒數結束時自動吃。建議將「自動吃」規則明確定為進入瞬間或持續接觸，再實作重試／候選清單 |
-| 低 | RegisterZoneVisited 不使用 zoneId，只加次數；目前 MissionTrigger 無掛載。[Assets/Scripts/數值系統/MissionManager.cs:105](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:105>)、[Assets/Scripts/數值系統/MissionTrigger.cs:22](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionTrigger.cs:22>) | 未來多個 Trigger 同 ID 會重複計數，探索也不會完成食物任務。建議視需求使用已訪問 ID 集合與獨立完成條件；目前不應視為已上線探索玩法 |
-| 低 | BirdController.StepFallbackGroundMovement 與 GroundMovementController.StepGroundMovement 有重複的轉向／平滑速度邏輯，但朝向來源、減速率不同。[Assets/Scripts/飛行走動/BirdController.cs:206](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/BirdController.cs:206>)、[Assets/Scripts/飛行走動/GroundMovementController.cs:44](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/GroundMovementController.cs:44>) | 維護時可能只修到其中一份。建議決定是否真的支援缺少 GroundMovementController，或抽出共用計算，保留刻意的行為差異 |
-| 低 | SetDrainMultiplier 乘上目前消耗率；沒有自訂呼叫者。[Assets/Scripts/數值系統/SurvivalManager.cs:69](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/SurvivalManager.cs:69>) | 連續 SetDrainMultiplier(2) 會變 4 倍，而非保持 2 倍。若設計為固定狀態倍率，應保存基礎值；若本來要累乘，應在名稱／說明中明示 |
-| 低 | 自訂狀態事件除了進食與餓死外沒有接收者，準星只有 Image。[Assets/Scripts/數值系統/MissionManager.cs:31](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:31>)、[Assets/Scripts/數值系統/SurvivalManager.cs:23](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/SurvivalManager.cs:23>)、[Assets/Scenes/SampleScene.unity:86573](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:86573>) | 對玩家缺少任務與飢餓回饋。建議先用小型 HUD 接 Properties 與事件，不把 Log 當正式 UI |
+## 優先處理的已確認問題
 
-## 潛在風險：有條件才會發生
+### P1：主選單正在跑生存與任務，閒置會進入死亡結算路徑
 
-| 類型 | 檔案依據與風險條件 | 建議驗證／改善 |
-|---|---|---|
-| Inspector 空參考 | BirdController 雖有 RequireComponent，但元件／Action 被改掉仍可能缺輸入；FlightMotionDetector 缺手參考會靜默歸零。[Assets/Scripts/飛行走動/BirdController.cs:6](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/BirdController.cs:6>)、[Assets/Scripts/飛行走動/BirdController.cs:51](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/BirdController.cs:51>)、[Assets/Scripts/飛行走動/FlightMotionDetector.cs:26](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/FlightMotionDetector.cs:26>) | 現有場景必要參考均有配置，不能說目前已遺失。日後建立 Prefab 檢查或 OnValidate 訊息，指出缺少何種設定 |
-| 場景搜尋 | MissionManager 缺 Inspector 才 FindFirstObjectByType，MissionTrigger 一律搜尋；若多玩家／多管理器，可能選錯，若停用或之後才建立則可能找不到。[Assets/Scripts/數值系統/MissionManager.cs:36](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:36>)、[Assets/Scripts/數值系統/MissionTrigger.cs:15](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionTrigger.cs:15>) | 目前單玩家場景直接綁定可避免大部分問題。擴充多人時採明確的玩家／任務參考；null 防護避免例外不代表玩法已正常接線 |
-| 尺度與物理單位 | BirdPlayer scale=0.1，但 groundCheckDistance=1.15、門檻=1.45 是世界值；XR 子階層也繼承尺度。[Assets/Scenes/SampleScene.unity:51251](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:51251>)、[Assets/Scenes/SampleScene.unity:51474](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:51474>) | 接地射線相對角色尺寸很長；VR 追蹤、攝影機、膠囊與移動距離可能不一致。需量測世界尺寸、眼高及碰撞，而非只看 Inspector 的單一數字 |
-| 地面缺少重力 | FlightController.Awake 關閉重力，地面方法保留 Y，沒有主動向下施力。[Assets/Scripts/飛行走動/FlightController.cs:20](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/FlightController.cs:20>)、[Assets/Scripts/飛行走動/GroundMovementController.cs:74](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/GroundMovementController.cs:74>) | 從低處走出邊緣且未進入空中分支時，可能維持高度。需測平台邊緣與初始接地；是否缺陷取決於預期移動規則 |
-| Rigidbody 與 CharacterController | 玩家父層有 Rigidbody；XR Rig 根層 CharacterController/Driver 啟用，但 Locomotion System 已 inactive。[Assets/Scenes/SampleScene.unity:51447](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:51447>)、[Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab:1137](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab:1137>)、[Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab:1163](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab:1163>)、[Assets/Scenes/SampleScene.unity:21273](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:21273>) | 不能宣稱兩個移動器正在同時跑；仍需驗證子碰撞器與父剛體、縮放及 Driver 更新的互動。避免未來直接啟用套件移動又不做整合 |
-| Action 參考語意 | turnAction 與套件 RightHand Snap Turn 共用 fileID。[Assets/Scenes/SampleScene.unity:51342](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:51342>)、[Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab:1032](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab:1032>) | 程式當成平滑 Vector2.x 讀取，Action 的 deadzone／processor 可能不同。應在 Editor 檢查實際 Action 與真機左右轉輸出，不能只看欄位名稱 |
-| 攝影機選擇 | GroundMovementController 使用 Camera.main。[Assets/Scripts/飛行走動/GroundMovementController.cs:54](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/GroundMovementController.cs:54>) | 多個 MainCamera Tag 或切攝影機時可能不如預期；若對準某一 XR 相機有嚴格需求，可用明確 Inspector 參考 |
-| 食物重入／多碰撞器 | Food.Consume 沒 consumed 旗標；BirdEat 每次只追蹤一顆且只查 other 同物件 Food。[Assets/Scripts/數值系統/Food.cs:17](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/Food.cs:17>)、[Assets/Scripts/數值系統/BirdEat.cs:47](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:47>) | 多個玩家／Collider 可能多次 Consume；把 Collider 移到子物件則可能吃不到。建議在食物層防重入，並明確訂定 Prefab 結構約束 |
-| 清單輸入與生成點 | 生成器允許 null 項目，抽到就 return；點沒有地面校正。[Assets/Scripts/數值系統/FoodSpawner.cs:48](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/FoodSpawner.cs:48>) | 不會立即 null 例外，但會少生或生進空中／牆內；可在 Editor 檢查點位、在需要時 Raycast 找地面。現有 FoodSpawn_01 的負 Y 本身不能證明生成錯誤 |
-| 參數有效性 | 一般 float/int 欄位未全面驗證，負速度、間隔、上限或鳥種程式寫入都可能不合理；Min 不等於 runtime 防護。[Assets/Scripts/數值系統/FoodSpawner.cs:12](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/FoodSpawner.cs:12>)、[Assets/Scripts/數值系統/BirdSpeciesData.cs:13](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdSpeciesData.cs:13>) | 在設定邊界做驗證；不要對每個 Update 重複做昂貴檢查。現有預設／場景數值未確認有此錯誤 |
-| 生成生命週期 | FoodSpawner 停用只停迴圈；既有食物與重現流程仍存活。[Assets/Scripts/數值系統/FoodSpawner.cs:25](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/FoodSpawner.cs:25>)、[Assets/Scripts/數值系統/Food.cs:30](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/Food.cs:30>) | 如果切關或重新開始僅停用管理器，可能留下舊物件；需先設計所有權與清除範圍 |
-| 事件例外／訂閱時序 | C# event 同步呼叫；訂閱者若丟例外可中斷 BirdEat 在 Consume 前的流程；未來 HUD 的 OnEnable/Start 順序也可能漏初始事件。[Assets/Scripts/數值系統/BirdEat.cs:41](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:41>)、[Assets/Scripts/數值系統/MissionManager.cs:45](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/MissionManager.cs:45>) | 目前沒有觀察到例外。新增訂閱者時保持處理簡潔，訂閱後主動讀取目前 Properties 以建立初始畫面 |
+MainMenu 的 `BirdPlayer`、父層 `Others / EventSystem (1)`、SurvivalManager、MissionManager 都是啟用狀態。飽食度 100、消耗 2.5/秒；無進食且無其他傷害時，約 40 秒歸零，再以 5 HP/秒扣血，約再 20 秒死亡。水分初始 100、消耗 1/秒，不會先於這條飢餓路徑耗盡。這是計算推導，非實測碼錶結果。
 
-## 效能與可維護性評估
+死亡經 OnStarved → MissionManager.EndGame → SaveResultAndLoadScene；主選單的 loadResultSceneOnEnd=1，因此即使尚未按開始，也有約 60 秒後跳到 Result 的流程。GameStartMenu.hasStarted 沒有被生存或任務更新檢查。
 
-目前自訂程式最大為 BirdController（234 行），其餘都小於 130 行。它負責多種輸入與狀態分派，但沒有足夠依據稱為巨大 God Object。MissionManager 兼做生存回復，是更明確的責任交疊。沒有過度 Singleton，因為根本沒有自訂 Singleton。
+證據：[Assets/Scenes/MainMenu.unity:119045](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/MainMenu.unity:119045>)、[Assets/Scenes/MainMenu.unity:130433](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/MainMenu.unity:130433>)、[Assets/Scripts/Gameplay/Survival/SurvivalManager.cs:65](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/SurvivalManager.cs:65>)、[Assets/Scripts/Gameplay/Mission/MissionManager.cs:141](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:141>)、[Assets/Scripts/Gameplay/Mission/MissionManager.cs:161](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:161>)
 
-場景有 1,920 筆 Prefab／模型實例，這只是檔案統計，不代表 Draw Call 數，也不能單靠它判為 FPS 不足。VR 效能應在目標頭顯用 Profiler／Frame Debugger 測 CPU、GPU、GC、物理與填色負擔。沒有進行此量測，沒有宣稱特定 FPS。
+**建議**：主選單保留展示環境與專用攝影機，移除／停用玩法根物件；或明確以遊戲階段控制生存、生成、碰撞與任務的啟用。先測主選單閒置超過 90 秒。
 
-Food.SetFoodActive 每次收集子 Renderer／Collider 會建立陣列；對目前小型 Prefab 與少量食物未必重要。若將來大量食物或頻繁切換，可先快取這些元件。生存每畫面發飢餓事件目前沒有接收者；未來 UI 應避免為每個微小值變動做昂貴重建。Debug.Log 在進食、任務與手勢條件成立時可能增加負擔，但沒有量測不能稱為目前瓶頸。
+### P1：VR 操作路徑缺失，手勢拍翅的舊缺陷也仍存在
 
-效能相關來源：[Assets/Scripts/數值系統/Food.cs:37](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/Food.cs:37>)、[Assets/Scripts/數值系統/SurvivalManager.cs:49](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/SurvivalManager.cs:49>)、[Assets/Scripts/飛行走動/FlightMotionDetector.cs:62](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/飛行走動/FlightMotionDetector.cs:62>)
+新版 BirdController 沒有 moveAction、turnAction、flapAction、gripAction，也不再讀 Input System。走路靠 WASD／方向鍵，拍翅測試靠 Space，轉向為手部高度差或 J/L；Gameplay 的 enableKeyboardTest=1。BirdEat 手動互動只讀鍵盤 E。XR Rig 的 Locomotion System 在 Gameplay 仍被覆寫 inactive，因此不能假設套件會補上搖桿走路／轉向。HUDToggleController 有 VR Action，但它只切換 HUD。
 
-## 已存在但目前沒有核心使用者的介面
+同時 BirdController.FixedUpdate 先呼叫 SampleMotion，後呼叫 TryConsumeFlap；SampleMotion 第 49～50 行先把上一筆座標覆寫成目前座標，TryConsumeFlap 再用它減目前座標，連續呼叫之間位置未改變時速度為 0，無法達正的拍翅門檻。這兩個問題疊加後，不能把目前版本描述為完整支援無鍵盤的 VR 遊玩。
 
-- BirdSpeciesData 中除 maxHunger、hungerDrainPerSecond 之外的欄位沒有核心讀取者。
-- SurvivalManager.SetDrainMultiplier 沒有自訂呼叫者；ApplySpeciesData 目前只由自己的 Start 呼叫。
-- 多個只讀 Properties 預留外部／UI 查詢，但目前沒有自訂 UI 使用；不要因此直接刪除公開介面。
-- MissionTrigger 未掛載；未使用的 using System.Collections 等只影響可讀性，不是重大執行效能問題。
+證據：[Assets/Scripts/Movement/BirdController.cs:36](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Movement/BirdController.cs:36>)、[Assets/Scripts/Movement/BirdController.cs:65](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Movement/BirdController.cs:65>)、[Assets/Scripts/Movement/FlightMotionDetector.cs:49](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Movement/FlightMotionDetector.cs:49>)、[Assets/Scripts/Gameplay/Survival/BirdEat.cs:63](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:63>)、[Assets/Scenes/Gameplay.unity:9982](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:9982>)、[Assets/Scenes/Gameplay.unity:76660](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:76660>)
 
-「未使用」的範圍是本次自訂 C# 與場景持久化綁定掃描；反射、外部修改或未提供的執行環境無法由當前檔案完全排除。沒有證據的外部呼叫不當作存在。
+**建議**：先修感測歷史值的更新時機，再建立統一的輸入層，將鍵盤與 VR 都轉成移動、轉向、拍翅、互動命令。不要直接啟用整個套件 Locomotion System，否則可能與自訂 Rigidbody 運動爭用控制權。
 
-## 建議修改順序（本次沒有實作）
+### P1：選角 5 種，遊戲資料與頭像只有 2 種
 
-1. 先修手勢取樣順序與重複補飽食度，建立可重現的輸入／數值檢查。
-2. 定義成功、失敗、暫停與重新開始的生命週期，集中控制輸入、生成、生存及 UI。
-3. 統一角色尺度、接地條件與世界／局部座標；在目標場景與頭顯實測。
-4. 讓鳥種資料確實接到支援的功能，再增加不同鳥種。
-5. 接最基本飽食度／任務 HUD；處理初始讀取與事件解除。
-6. 最後再依量測結果考慮物件池、元件快取、環境效能優化或更細的 asmdef。不要只因為有 Instantiate 就立即引入物件池。
+CharacterSelect.birds 有 Pigeon、Sparrow、Malayan Night Heron、Taiwan Blue Magpie、Hummingbird，5 個 SelectBird 按鈕會傳索引 0～4。Gameplay 的 allSpeciesData 只填 PigeonData／SparrowData，birdAvatars 也只有 2 張。兩個接收者都將 SelectedBird Clamp 在 0～1，故索引 2、3、4 全部變為 1，實際載入麻雀資料及麻雀頭像，與選角畫面不一致。
+
+證據：[Assets/Scenes/CharacterSelect.unity:2695](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/CharacterSelect.unity:2695>)、[Assets/Scripts/Bird/CharacterSelectionManager.cs:76](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Bird/CharacterSelectionManager.cs:76>)、[Assets/Scripts/Bird/BirdSpeciesLoader.cs:17](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Bird/BirdSpeciesLoader.cs:17>)、[Assets/Scenes/Gameplay.unity:10180](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:10180>)、[Assets/Scripts/UI/HUDAvatarController.cs:32](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/UI/HUDAvatarController.cs:32>)、[Assets/Scenes/Gameplay.unity:90969](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:90969>)
+
+**建議**：先將未支援的三種選項明確停用，或補齊五種資料。長期應用穩定的 speciesId 關聯顯示、頭像與能力，避免各陣列靠順序默契連接。
+
+### P1：遊戲內結算已顯示，但停止清單沒有停到玩法
+
+Gameplay 的 MissionManager.loadResultSceneOnEnd=0，所以正常成功／失敗採用場內 Overlay，不切 Result。ResultOverlayController.gameplayObjectsToDisable 是空陣列，behavioursToDisable 只有 fileID 772487809；此元件是 `background` 的 UGUI Image，不是 BirdController、SurvivalManager 或 FoodSpawner。因此面板出現後，移動、數值消耗與生成的程式仍啟用。
+
+證據：[Assets/Scenes/Gameplay.unity:129670](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:129670>)、[Assets/Scenes/Gameplay.unity:37696](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:37696>)、[Assets/Scenes/Gameplay.unity:54824](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:54824>)、[Assets/Scripts/UI/ResultOverlayController.cs:43](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/UI/ResultOverlayController.cs:43>)
+
+**建議**：明確配置要停止的控制／互動／生存／生成元件，保留 XR 追蹤與面板操作。若停用的 GameObject 同時放了 MissionManager，要注意它的 OnDisable 會 CancelInvoke；不要只用整包 SetActive(false) 而不檢查相依。
+
+### P1：同一建築重複掛 BuildingDamage，會有獨立傷害與冷卻
+
+Gameplay 與 MainMenu 各有 167 個 BuildingDamage 元件，其中各多出 14 個重複元件（相對同場景的 GameObject 數）。例如 Gameplay fileID 301165039 上有 2 個，1127722218 上有 3 個。每個元件都有自己的 _lastHitTime，所以不是共用冷卻；在元件啟用、碰撞回呼成立的情況，同一次合格碰撞可能執行 2～3 次 DamageHealth。
+
+證據：[Assets/Scenes/Gameplay.unity:23910](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:23910>)、[Assets/Scenes/Gameplay.unity:23928](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:23928>)、[Assets/Scenes/Gameplay.unity:78457](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:78457>)、[Assets/Scenes/Gameplay.unity:78475](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:78475>)、[Assets/Scenes/Gameplay.unity:78493](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:78493>)、[Assets/Scripts/Gameplay/Survival/BuildingDamage.cs:18](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BuildingDamage.cs:18>)、[Assets/Scripts/Gameplay/Survival/BuildingDamage.cs:41](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BuildingDamage.cs:41>)
+
+**建議**：先去除重複掛載並確認 Prefab 與 Instance Override 的來源；可考慮 DisallowMultipleComponent 防止同物件再次添加。跨不同建築的全域撞擊冷卻是另一個設計決策，不應和重複元件混在一起。
+
+### P2：進食仍回復兩次，且第二次現在跟隨食物數值
+
+BirdEat.TryEatTargetFood 先 RestoreHunger(target.HungerRestore)，同步發 OnFoodEaten；MissionManager.HandleFoodEaten 再以 Food.HungerRestore（若非正數改用 20）回復。因此一般正數回復量 R 的食物會補 2R，最後受上限截斷。這不是已修復；只是舊版「固定額外 20」改成「通常額外同一份食物值」。
+
+證據：[Assets/Scripts/Gameplay/Survival/BirdEat.cs:153](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:153>)、[Assets/Scripts/Gameplay/Mission/MissionManager.cs:94](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:94>)
+
+**建議**：讓進食／生存層單一負責回復，任務層只更新點數。若確實有任務獎勵，應獨立命名與定義規則。
+
+### P2：食物提示範圍直接變成可吃範圍，喝水又採另一套距離
+
+BirdEat 會在半徑 8 的掃描中選 Food，CanEatNow 只檢查冷卻、目標與存活，TryEatTargetFood 沒有額外接觸／距離／視線限制。故可對掃描選到的遠處食物按 E 進食，不必碰到 Trigger。水的鍵盤路徑則額外檢查 drinkMaxDistance=4，但 CanDrinkNow 不含這項檢查，所以 4～8 單位範圍可能顯示喝水提示卻按 E 無效果；直接從外部呼叫 TryDrinkTargetWater 也會繞過這個距離檢查。
+
+證據：[Assets/Scripts/Gameplay/Survival/BirdEat.cs:35](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:35>)、[Assets/Scripts/Gameplay/Survival/BirdEat.cs:63](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:63>)、[Assets/Scripts/Gameplay/Survival/BirdEat.cs:80](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:80>)、[Assets/Scripts/Gameplay/Survival/BirdEat.cs:143](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:143>)、[Assets/Scripts/Gameplay/Survival/BirdEat.cs:153](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:153>)、[Assets/Scripts/UI/EatPromptUI.cs:82](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/UI/EatPromptUI.cs:82>)、[Assets/Scenes/Gameplay.unity:9941](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:9941>)
+
+**建議**：分開定義「可提示」與「可互動」，將最終的距離／狀態驗證放在 TryEat／TryDrink 本身；UI 依同一份可互動判定顯示。
+
+### P2：食物永遠優先，可能遮蔽近處水源
+
+RefreshNearbyPromptTarget 只要 bestFood 非 null，就選食物分支，不會比較 bestFoodDist 與 bestWaterDist。Update 又先看是否有 Food。因此附近有一顆半徑內食物時，即使水就在身邊，也可能先吃遠處食物，甚至無法選到飲水目標。
+
+證據：[Assets/Scripts/Gameplay/Survival/BirdEat.cs:126](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:126>)、[Assets/Scripts/Gameplay/Survival/BirdEat.cs:63](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:63>)
+
+**建議**：依真正可互動距離與玩家視線排序候選，或設計切換互動目標的操作；不要只用「有食物就勝出」。
+
+### P2：按鈕有空綁定；獨立 Result 場景沒有重玩／返回綁定
+
+Gameplay 留有一個 Button 的持久化 StartGame 呼叫，但 m_Target={fileID:0}，該呼叫沒有有效目標。ResultUIController 雖提供 PlayAgain／BackToMainMenu，但 Result.unity 沒有非空 m_MethodName 綁定，也沒有程式 AddListener 指到它們；本地 GameObject 也未建立重玩／返回 Button。Gameplay 的 RestartGame 則確實有綁定，reloadCurrentScene=1，不能把它誤報為完全沒有重玩功能。
+
+證據：[Assets/Scenes/Gameplay.unity:61657](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:61657>)、[Assets/Scenes/Gameplay.unity:86280](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:86280>)、[Assets/Scenes/Gameplay.unity:14966](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:14966>)、[Assets/Scenes/Result.unity:1747](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Result.unity:1747>)、[Assets/Scripts/UI/ResultUIController.cs:47](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/UI/ResultUIController.cs:47>)
+
+**建議**：清除或重接 Gameplay 的失效呼叫；若保留獨立 Result 場景，補上可操作的返回／重玩 UI，並完成事件綁定。
+
+### P2：同時保留兩套結算流程，場景組態不同
+
+程式同時支援跨 Scene 的 ResultUIController 與場內 ResultOverlayController。Gameplay 停用自動切場景，MainMenu 反而啟用自動切 Result；未統一場景角色與責任。這是已確認的配置差異，不代表所有情境一定衝突。若未來在 Gameplay 將 loadResultSceneOnEnd 改為 true，Overlay 可能只閃現 0.2 秒便換場景；如果立即 LoadScene，OnGameEnded 還在同一個 EndGame 呼叫鏈後半段，訂閱者生命週期更需留意。
+
+證據：[Assets/Scripts/Gameplay/Mission/MissionManager.cs:149](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:149>)、[Assets/Scripts/Gameplay/Mission/MissionManager.cs:172](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:172>)、[Assets/Scenes/Gameplay.unity:129670](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:129670>)、[Assets/Scenes/MainMenu.unity:130433](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/MainMenu.unity:130433>)
+
+**建議**：選定正式玩法的結算策略，讓另一種成為明確模式，而不是每場景各自猜測布林值。
+
+## 已確認的其他設計限制
+
+- **空中狀態以世界 Y=1.45 判定**，不是離地高度；高平台上可能一直走飛行分支。[Assets/Scripts/Movement/BirdController.cs:111](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Movement/BirdController.cs:111>)
+- **正常終點成功會固定 3 星**：Gameplay 的 requireFoodGoalBeforeFinish=1，先吃滿目標才可結算；CalculateStars 達標回 3，所以 1／2 星對目前標準成功路徑不可達。失敗仍是 0。這是配置與評分規則的結果，是否需修改取決於設計。[Assets/Scenes/Gameplay.unity:84563](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:84563>)、[Assets/Scripts/Gameplay/Mission/MissionTrigger.cs:34](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionTrigger.cs:34>)、[Assets/Scripts/Gameplay/Mission/MissionManager.cs:181](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:181>)
+- **鳥種欄位名稱與行為部分不一致**：airDrag、eatRestoreMultiplier、missionCountMultiplier 沒有核心讀取者；glideDrainMultiplier 實際影響下沉速度，不是飢餓消耗；hopImpulseMultiplier 只改地面加減速率，不會產生跳躍；fieldOfView 仍只是選角文字，不改 Camera。[Assets/Scripts/Bird/BirdSpeciesData.cs:15](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Bird/BirdSpeciesData.cs:15>)、[Assets/Scripts/Movement/FlightController.cs:26](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Movement/FlightController.cs:26>)、[Assets/Scripts/Movement/GroundMovementController.cs:27](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Movement/GroundMovementController.cs:27>)、[Assets/Scripts/Bird/CharacterSelectionManager.cs:65](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Bird/CharacterSelectionManager.cs:65>)
+- **額外一份未被目前遊戲選角載入的 PigeonData**：Assets/PigeonData.asset 與 Assets/BirdData/PigeonData.asset 值不同。Gameplay 明確讀後者；編輯同名錯檔可能誤以為調整無效。[Assets/PigeonData.asset:15](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/PigeonData.asset:15>)、[Assets/BirdData/PigeonData.asset:15](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/BirdData/PigeonData.asset:15>)、[Assets/Scenes/Gameplay.unity:10180](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:10180>)
+- **所有死亡都被叫做 Starved**：撞擊或缺水扣血至零也發 OnStarved，MissionManager 一律記 Starved，結算原因無法區分真正死因。[Assets/Scripts/Gameplay/Survival/SurvivalManager.cs:85](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/SurvivalManager.cs:85>)、[Assets/Scripts/Gameplay/Survival/BuildingDamage.cs:42](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BuildingDamage.cs:42>)、[Assets/Scripts/Gameplay/Mission/MissionManager.cs:141](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:141>)
+- **多掛一個空的 SurvivalHUD**：Gameplay Health Bar 上另有一個沒有指定 Fill 的 SurvivalHUD；它會搜尋玩家並訂閱，但沒有可更新圖像。不是必然 NullReferenceException，因為程式有防護；是重複工作與維護雜訊。[Assets/Scenes/Gameplay.unity:133042](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:133042>)
+- **重現食物仍算在生成上限**：maxActiveFoods 是尚未 Destroy 的追蹤物件數；隱藏不會讓它減少。[Assets/Scripts/Gameplay/Food/FoodSpawner.cs:35](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Food/FoodSpawner.cs:35>)、[Assets/Scripts/Gameplay/Food/Food.cs:30](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Food/Food.cs:30>)
+
+## 尚需條件或執行驗證的風險
+
+1. **VR 尺度與接地**：Gameplay 的 BirdPlayer scale=0.1，射線長度與世界 Y 門檻未同比縮放，XR Rig 也繼承尺度。需量測眼高、碰撞膠囊、地板距離與移動速度；不直接宣稱已穿牆或暈眩。來源：[Assets/Scenes/Gameplay.unity:10164](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:10164>)、[Assets/Scripts/Movement/GroundMovementController.cs:37](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Movement/GroundMovementController.cs:37>)
+2. **關閉重力後的落地**：FlightController 永久 useGravity=false，地面只保留 Y；走出低平台時可能懸停，需重現。來源：[Assets/Scripts/Movement/FlightController.cs:20](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Movement/FlightController.cs:20>)、[Assets/Scripts/Movement/GroundMovementController.cs:82](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Movement/GroundMovementController.cs:82>)
+3. **掃描緩衝區容量**：OverlapSphereNonAlloc 只提供 16 格且 mask=全部；密集城市中可能裝不下所有候選，選到的「最近」只針對已回傳資料。建議縮小互動圖層並測飽和情境。來源：[Assets/Scripts/Gameplay/Survival/BirdEat.cs:18](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:18>)、[Assets/Scripts/Gameplay/Survival/BirdEat.cs:82](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:82>)
+4. **提示未即時收起**：喝水只設冷卻不發目標變更事件，EatPromptUI.Update 只在面板已隱藏時重算，故提示可能在冷卻／死亡時殘留直到其他事件。需要 UI 實測確認呈現與預期。來源：[Assets/Scripts/Gameplay/Survival/BirdEat.cs:166](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:166>)、[Assets/Scripts/UI/EatPromptUI.cs:45](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/UI/EatPromptUI.cs:45>)
+5. **返回主選單旗標**：GameStartMenu.hasStarted 一旦 true，沒有程式重設；若之後接上 BackToMainMenu，GameStartMenu.Start 會把 gameCanvas 關閉。這條返回 UI 在目前 Result 尚未綁定，所以列為可達流程補齊後的風險。來源：[Assets/Scripts/Core/GameStartMenu.cs:6](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Core/GameStartMenu.cs:6>)、[Assets/Scripts/UI/ResultUIController.cs:58](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/UI/ResultUIController.cs:58>)
+6. **原地重玩分支未完成**：ResultRestartButton 的 ResetMission／ResetSurvival 呼叫都是註解；目前 Gameplay reloadCurrentScene=1 避開它，不能把未用分支當現在的重玩故障。若取消勾選會只開關 UI 而不重設任務。來源：[Assets/Scripts/UI/ResultRestartButton.cs:24](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/UI/ResultRestartButton.cs:24>)、[Assets/Scripts/UI/ResultRestartButton.cs:49](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/UI/ResultRestartButton.cs:49>)
+7. **HUD 初始化搜尋時序**：SurvivalHUD／EatPromptUI 在 Awake 搜尋資料、OnEnable 訂閱；目前 Inspector 多數有綁定，但若改為晚生成玩家，沒有持續重試。不要把 FindFirstObjectByType 當成永遠找得到正確玩家的保證。
+
+8. **水源碰撞形狀零厚度**：Assets/Food/Water.prefab的BoxCollider.m_Size.y=0。這是已確認配置，Trigger接觸及ClosestPoint在目標執行環境是否符合預期，尚未驗證。來源：[Assets/Food/Water.prefab:109](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Food/Water.prefab:109>)
+
+## 上次問題的目前狀態
+
+| 舊分析項目 | 目前判讀 |
+|---|---|
+| 沒有 HUD | 已改善；SurvivalHUD、HUDAvatarController、EatPromptUI 與 HUDToggleController 已配置 |
+| 沒有場景切換／資料保存 | 已改變；SceneManager 與 PlayerPrefs 已導入，但 PlayerPrefs 是設定／結算摘要，不是完整存檔 |
+| 沒有終點 Trigger | 已改善；Gameplay 有終點，且要求先完成食物目標 |
+| 鳥種速度未套用 | 部分改善；BirdSpeciesLoader 已套地面與飛行數值，但其餘倍率仍未使用 |
+| 生存初始化先通知後套資料 | Start 已改為先套資料、Clamp、NotifyAll；不再沿用舊批評 |
+| 沒有結算／重玩 | 已改善；Gameplay 有 Overlay 與整場重載，但停止清單錯綁，獨立 Result UI 尚缺返回按鈕 |
+| 手勢速度歷史值過早更新 | 仍存在 |
+| 進食回復兩次 | 仍存在，第二次回復公式已改變 |
+| 高度門檻比較世界 Y | 仍存在 |
+
+## 建議修正順序
+
+先處理主選單閒置死亡、VR 控制／手勢、5 對 2 選角資料、Overlay 停止清單及建築重複傷害；再統一進食與距離規則、按鈕綁定、結算策略。最後處理星數設計、資料資產去重、命名、尺度與效能量測。此次只提出建議，沒有實作任何修正。

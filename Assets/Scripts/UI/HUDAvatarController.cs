@@ -30,7 +30,7 @@ public class HUDAvatarController : MonoBehaviour
             return;
 
         int selectedIndex = PlayerPrefs.GetInt("SelectedBird", 0);
-        selectedIndex = Mathf.Clamp(selectedIndex, 0, birdAvatars.Length - 1);
+        if (selectedIndex < 0 || selectedIndex > 1 || selectedIndex >= birdAvatars.Length) selectedIndex = 0;
 
         if (birdAvatars[selectedIndex] != null)
             avatarImage.sprite = birdAvatars[selectedIndex];

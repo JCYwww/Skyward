@@ -1,65 +1,48 @@
-# 資料夾架構
-
-以下保留實際名稱，省略重複美術檔與 .meta。完整檔案清單與數量另見 [File_Inventory.csv](File_Inventory.csv)。
+# 更新後資料夾架構
 
 ```text
-Skyward/
-├─ Assets/
-│  ├─ Scripts/                         ← 自訂核心 11 支
-│  │  ├─ 飛行走動/
-│  │  │  ├─ BirdController.cs
-│  │  │  ├─ FlightMotionDetector.cs
-│  │  │  ├─ FlightController.cs
-│  │  │  └─ GroundMovementController.cs
-│  │  └─ 數值系統/
-│  │     ├─ SurvivalManager.cs
-│  │     ├─ BirdEat.cs
-│  │     ├─ Food.cs
-│  │     ├─ FoodSpawner.cs
-│  │     ├─ MissionManager.cs
-│  │     ├─ MissionTrigger.cs
-│  │     ├─ BirdSpeciesData.cs
-│  │     └─ PigeonData.asset
-│  ├─ Scenes/SampleScene.unity          ← 唯一建置場景
-│  ├─ Food/食物.prefab                  ← 食物功能資源
-│  ├─ MyScene/Scene/
-│  │  ├─ CityMap.unity                  ← 目前沒有 GameObject
-│  │  └─ CityMap/                       ← Lightmap、LightingData、ReflectionProbe
-│  ├─ Flat_Style_Vehicles/              ← 101 個 Prefab、車輛／環境模型材質
-│  ├─ Playground Low Poly/              ← 12 個 Prefab、環境美術
-│  ├─ Samples/XR Interaction Toolkit/2.5.4/
-│  │  ├─ Starter Assets/                ← XR Rig、輸入、移動／互動範例、DemoScene
-│  │  └─ XR Device Simulator/           ← 模擬器 Prefab、輸入與 UI
-│  ├─ TextMesh Pro/                     ← 字型、Shader、34 支範例程式、30 個範例場景
-│  ├─ Sounds/                          ← door_close.ogg、door_open.ogg、lever_move.wav
-│  ├─ XR/                              ← OpenXR Loader 與平台設定
-│  └─ XRI/                             ← 互動圖層、模擬器設定、材質
-├─ Packages/
-│  ├─ manifest.json
-│  └─ packages-lock.json
-├─ ProjectSettings/                    ← Player、Build、Graphics、Input、Physics 等
-├─ Build/Skyward.apk                   ← 現有 Android 輸出，不代表最新
-├─ WorkSpace/                          ← 現有 Windows Player 輸出
-└─ Docs/ProjectAnalysis/               ← 本次新增說明
+Assets/
+├─ Scripts/                        ← 自訂核心，24 支 C#
+│  ├─ Core/                        ← GameStartMenu、SceneLoader
+│  ├─ Bird/                        ← 選角、鳥種資產型別與載入
+│  ├─ Movement/                    ← BirdController、FlightMotionDetector、FlightController、GroundMovementController
+│  ├─ Gameplay/
+│  │  ├─ Food/                     ← Food、FoodSpawner
+│  │  ├─ Mission/                  ← MissionManager、MissionTrigger
+│  │  └─ Survival/                 ← SurvivalManager、BirdEat、WaterSource、BuildingDamage
+│  └─ UI/                          ← 7 支 HUD／提示／結算／重玩程式
+├─ Scenes/
+│  ├─ MainMenu.unity
+│  ├─ CharacterSelect.unity
+│  ├─ Gameplay.unity
+│  ├─ Result.unity
+│  ├─ FlightTutorial.unity          ← 不在 Build Settings
+│  └─ SampleScene.unity             ← Build Settings disabled
+├─ BirdData/
+│  ├─ PigeonData.asset             ← Gameplay 選角實際使用
+│  └─ SparrowData.asset
+├─ PigeonData.asset                 ← 額外一份同名、不同值的鳥種資產
+├─ Food/
+│  ├─ 食物.prefab
+│  ├─ EarthWarm_10.prefab
+│  └─ Water.prefab
+├─ UI/                             ← 圖片、頭像與介面美術
+├─ Meterial/                       ← 保留專案實際拼字，材質資源
+├─ Others/                         ← 既有 MyScene／車輛／城市／TMP 等匯入資源
+├─ XR Interaction Toolkit/2.5.4/    ← Starter Assets、XR Device Simulator
+├─ XR/                             ← Loader、OpenXR 與平台設定
+├─ XRI/                            ← Input／互動設定與資源
+└─ Sounds/                         ← 音效素材
+Packages/                          ← manifest 與 lock
+ProjectSettings/                   ← Player／Build／Input／Physics／Graphics 等
+Docs/ProjectAnalysis/              ← 本次更新文件
+└─ Archive/Previous_Analysis/       ← 上次分析封存，不代表目前架構
 ```
 
-| 資料夾 | 角色與內容 | 和其他資料夾的關聯 |
-|---|---|---|
-| Scripts/飛行走動 | 核心控制、輸入轉換與 Rigidbody 移動 | 掛在 Scenes 的 BirdPlayer，讀 Samples 的 Action 與 XR Rig Transform |
-| Scripts/數值系統 | 核心飽食度、進食、生成、任務與鳥種設定 | Food Prefab 掛 Food；場景掛其餘管理元件，讀 PigeonData.asset |
-| Scenes | 正式入口環境與遊戲物件 | 同時組合 Scripts、Food、美術與 XR Samples；場景設定是功能的一半 |
-| Food | 唯一專用遊戲 Prefab | 同時有 Food、Trigger SphereCollider 與 Renderer，供 FoodSpawner Instantiate |
-| MyScene | 場景與既存烘焙輸出 | 不能把 Lightmap 存在理解成目前還有城市 GameObject |
-| Flat_Style_Vehicles / Playground Low Poly | 美術支援，無 C# | SampleScene 大量 PrefabInstance 指向這些資源；資源路徑以 GUID 對應確認 |
-| Samples | 官方套件範例／支援，11 支 C#、38 個 Prefab、1 個 Scene | 遊戲借用 XR Rig 與 Action；沒有把其內部規則列為自訂 Script |
-| TextMesh Pro | 文字套件資源與示範 | 自訂程式未參考 TMPro；不能因資料夾存在推論已接飽食度文字 |
-| Sounds | 音效素材 | 沒有自訂 AudioSource.Play 呼叫鏈，場景的實際音效播放需另外確認 |
-| XR / XRI | XR Loader、OpenXR feature、互動圖層與模擬器專案設定 | 由 Build Settings configObjects 與套件讀取；不是自訂玩法程式 |
+UI 資料夾是資源位置，實際行為程式放在 Scripts/UI；Scene 的序列化欄位與 UnityEvent 把兩者組合起來。Food 同理：Prefab 是模板，Scripts/Gameplay/Food 才是行為。
 
-Assets 共 56 支 C#、33 個 Scene、155 個 Prefab、3 個 asmdef。PrefabInstance 的來源也可能是 FBX 模型，不能把「155 個 Prefab」與「場景 1,920 個實例」當成同一個統計。所有數量來自本次完整路徑掃描，包含匯入範例。
+自訂腳本已由中文功能資料夾整理成 Core／Bird／Movement／Gameplay／UI。資料夾分類較清楚，但不等於依賴完全隔離：MissionManager 仍直接修改生存數值，場景間又複製了許多玩法物件。
 
-.meta 保存資產 GUID，例如移動一個檔案並保留對應 .meta，Unity 才能保持既有場景參考。不要手動改 GUID 或只複製 .cs 而漏掉 .meta。這次只讀取這些檔案，沒有重新匯入。
+XR 範例移到 Assets/XR Interaction Toolkit；TextMesh Pro 與環境素材集中在 Others。分類依目前路徑、型別與引用，未將套件範例冒充自訂功能。完整自訂清單見 [04](04_Script_Reference.md)，全部檔案見 [File_Inventory.csv](File_Inventory.csv)。
 
-ProjectSettings 包含 AudioManager、DynamicsManager、Physics2DSettings、GraphicsSettings、QualitySettings、EditorBuildSettings、InputManager、TagManager、TimeManager、Player 設定與 XR 等。遊戲為 3D，食物流程使用 Collider 而非 Collider2D；即使內建 2D Module 存在，也不能推論有 2D 玩法。
-
-沒有分析 Library、Temp、Logs、obj 的快取內容；僅為了辨識場景引用的套件 Component 類型，讀取了 Library/PackageCache 中對應套件的 .cs.meta，未把快取當作專案自訂程式。
+沒有分析 Library／Temp／Logs／obj 自動產物；Build 與 WorkSpace 的現有執行檔也不代表目前原始碼已驗證。`.meta` 的 GUID 用來保持資產關聯，不能只看檔名判斷哪一份 PigeonData 正在被使用。

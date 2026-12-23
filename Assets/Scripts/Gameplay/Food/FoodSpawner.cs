@@ -9,6 +9,7 @@ public class FoodSpawner : MonoBehaviour
     [SerializeField] private List<Transform> spawnPoints = new List<Transform>();
 
     [Header("生成規則")]
+    [Tooltip("Maximum retained spawned objects, including foods temporarily hidden for respawn.")]
     [SerializeField] private int maxActiveFoods = 5;
     [SerializeField] private float spawnInterval = 4f;
     [SerializeField] private bool useRandomOffset = true;
@@ -39,7 +40,7 @@ public class FoodSpawner : MonoBehaviour
                 SpawnOneFood();
             }
 
-            yield return new WaitForSeconds(spawnInterval);
+            yield return new WaitForSeconds(Mathf.Max(0.02f, spawnInterval));
         }
     }
 

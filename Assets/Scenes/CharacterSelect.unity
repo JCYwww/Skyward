@@ -1266,6 +1266,7 @@ GameObject:
   - component: {fileID: 252138598}
   - component: {fileID: 252138597}
   - component: {fileID: 252138596}
+  - component: {fileID: 900000000000000001}
   m_Layer: 5
   m_Name: Hummingbird_btn
   m_TagString: Untagged
@@ -1332,7 +1333,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 252138597}
   m_OnClick:
     m_PersistentCalls:
@@ -2718,7 +2719,7 @@ MonoBehaviour:
       Agile maneuvering via tail feathers; high stability'
     fieldOfView: '(5/5)
 
-      Ultra-wide field of view of nearly 340 degrees'
+      Natural vision: nearly 340 degrees (VR headset FOV unchanged)'
     survivalDifficulty: '(2/5)
 
       Food is easy to obtain'
@@ -2735,7 +2736,7 @@ MonoBehaviour:
       Highly agile and flexible'
     fieldOfView: '(4/5)
 
-      Wide field of view'
+      Natural wide vision (VR headset FOV unchanged)'
     survivalDifficulty: '(2/5)
 
       Food is easy to obtain'
@@ -2769,7 +2770,7 @@ MonoBehaviour:
       Excellent balance and maneuverability'
     fieldOfView: '(4/5)
 
-      Wide field of view'
+      Natural wide vision (VR headset FOV unchanged)'
     survivalDifficulty: '(3/5)
 
       Requires diverse food sources'
@@ -3266,6 +3267,7 @@ GameObject:
   - component: {fileID: 663502634}
   - component: {fileID: 663502633}
   - component: {fileID: 663502632}
+  - component: {fileID: 900000000000000002}
   m_Layer: 5
   m_Name: Malayan Night Heron_btn
   m_TagString: Untagged
@@ -3332,7 +3334,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 663502633}
   m_OnClick:
     m_PersistentCalls:
@@ -6014,6 +6016,7 @@ GameObject:
   - component: {fileID: 1774129443}
   - component: {fileID: 1774129442}
   - component: {fileID: 1774129441}
+  - component: {fileID: 900000000000000003}
   m_Layer: 5
   m_Name: Taiwan Blue Magpie_btn
   m_TagString: Untagged
@@ -6080,7 +6083,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 1774129442}
   m_OnClick:
     m_PersistentCalls:
@@ -6843,3 +6846,39 @@ SceneRoots:
   - {fileID: 435485914}
   - {fileID: 1227611790}
   - {fileID: 540927752}
+--- !u!225 &900000000000000001
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 252138594}
+  m_Enabled: 1
+  m_Alpha: 0.45
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
+--- !u!225 &900000000000000002
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 663502630}
+  m_Enabled: 1
+  m_Alpha: 0.45
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
+--- !u!225 &900000000000000003
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1774129439}
+  m_Enabled: 1
+  m_Alpha: 0.45
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0

@@ -9,7 +9,14 @@ public class GameStartMenu : MonoBehaviour
 
     void Start()
     {
-        gameCanvas.SetActive(!hasStarted);
+        hasStarted = false;
+        Time.timeScale = 1f;
+        if (gameCanvas != null)
+        {
+            gameCanvas.SetActive(true);
+            VRMenuCanvas.Prepare(gameCanvas.GetComponent<Canvas>());
+        }
+        Debug.Log($"[Startup] scene={SceneManager.GetActiveScene().name}, menu={gameCanvas?.activeInHierarchy}");
     }
 
     public void StartGame()

@@ -1,86 +1,114 @@
 # BirdEat
 
-來源：[Assets/Scripts/數值系統/BirdEat.cs:1](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:1>)。Class `BirdEat` 繼承 `MonoBehaviour`；未實作 Interface。
+[Assets/Scripts/Gameplay/Survival/BirdEat.cs:1](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:1>)
 
-## 目的與系統位置
+## 角色與配置
 
-所屬：進食。將物理 Trigger 接觸變成進食行為，提供事件讓任務系統跟進。
+Class `BirdEat` 繼承 `MonoBehaviour`；沒有 Interface。所屬：進食／飲水。整合Trigger、附近掃描、鍵盤互動、共用冷卻與提示事件。
 
-相依：SurvivalManager、Food；MissionManager 訂閱事件。
+Awake 快取生存。Update 倒數與讀E；LateUpdate 每0.15秒用16格 NonAlloc 緩衝掃8單位。Food 優先，飲水按鍵另檢查4單位；食物未限制最終互動距離。事件同步發送，所以任務額外回復會在Consume前發生。
 
-## 實際掛載／資料實例
+### 實際掛載／資產
 
-- `BirdPlayer`，fileID `777348436`，[Assets/Scenes/SampleScene.unity:51494](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:51494>)。
-
-完整序列化值見 [場景證據](../Evidence_Inventory.md)。
-
-## 資料如何使用
-
-eatCooldown/autoEatOnTrigger 可在 Inspector 設定。_currentTargetFood 只有一格，不是範圍內所有食物清單；_cooldownTimer 為執行期資料。OnFoodEaten 直接把 Food 物件傳給訂閱者，訂閱者在 Consume 前仍可讀取其資料。
-
-### Field 宣告表
-
-Inspector 欄的「是」表示 public 或 [SerializeField] 的可序列化欄位；private 執行期快取不是 Inspector 設定。表格的來源行號可查看宣告；用途段與 Method 表說明讀寫者。
-
-| 名稱 | 型別 | 存取／修飾 | Inspector | 儲存內容與資料來源 | 宣告 |
-|---|---|---|---|---|---|
-| `eatCooldown` | `float` | private  | 是 | 進食後等待秒數 | [Assets/Scripts/數值系統/BirdEat.cs:10](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:10>) |
-| `autoEatOnTrigger` | `bool` | private  | 是 | 進入 Trigger 時是否自動吃 | [Assets/Scripts/數值系統/BirdEat.cs:11](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:11>) |
-| `_survival` | `SurvivalManager` | private  | 否 | 同物件 SurvivalManager 快取 | [Assets/Scripts/數值系統/BirdEat.cs:13](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:13>) |
-| `_currentTargetFood` | `Food` | private  | 否 | 當前唯一 Food 目標 | [Assets/Scripts/數值系統/BirdEat.cs:14](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:14>) |
-| `_cooldownTimer` | `float` | private  | 否 | 每畫面遞減的進食冷卻 | [Assets/Scripts/數值系統/BirdEat.cs:15](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:15>) |
-
-### Property 與事件
-
-Property 的 `=>` 是唯讀計算或讀值的簡寫；`{ get; private set; }` 讓外部讀取、內部修改。C# event 要由程式 `+=` 訂閱，不能直接在 Inspector 拖曳綁定。
-
-| 宣告 | 誰讀取／接收、作用 | 來源 |
+| 檔案 | 元件／實例數 | 第一筆 |
 |---|---|---|
-| `public event Action<Food> OnFoodEaten;` | 事件接收者與參數見相依關係文件；目前未訂閱的事件不會自動更新 UI。 | [Assets/Scripts/數值系統/BirdEat.cs:17](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:17>) |
+| Assets/Scenes/Gameplay.unity | 1 | [Assets/Scenes/Gameplay.unity:9941](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:9941>) |
+| Assets/Scenes/MainMenu.unity | 1 | [Assets/Scenes/MainMenu.unity:119024](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/MainMenu.unity:119024>) |
+| Assets/Scenes/SampleScene.unity | 1 | [Assets/Scenes/SampleScene.unity:51669](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:51669>) |
 
-## Method、呼叫者與影響
+精確 Inspector 值見 [Evidence_Inventory](../Evidence_Inventory.md)；所有重複掛載位置見 [Component_Attachments.csv](../Component_Attachments.csv)。
 
-| Method 宣告 | 參數、回傳、呼叫時機及副作用 | 來源 |
+## 欄位與資料入口
+
+public／[SerializeField] 代表可序列化的實例欄位；static、const、readonly 或 private 執行期資料不會因宣告存在就可在 Inspector 配置。下表保留宣告、初始值與使用位置；實際資料流及讀寫責任見本頁前文與 [08](../08_Data_Flow.md)。
+
+| 欄位 | 型別／存取／初值（原宣告） | Inspector | 在哪些本類別方法使用 | 來源 |
+|---|---|---|---|---|
+| `eatCooldown` | `[SerializeField] private float eatCooldown = 0.5f;` | 是 | TryEatTargetFood | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:10](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:10>) |
+| `autoEatOnTrigger` | `[SerializeField] private bool autoEatOnTrigger = false;` | 是 | Update、OnTriggerEnter | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:11](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:11>) |
+| `eatKey` | `[SerializeField] private KeyCode eatKey = KeyCode.E;` | 是 | Update | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:12](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:12>) |
+| `drinkMaxDistance` | `[SerializeField] private float drinkMaxDistance = 4f; // 按 E 實際喝水的距離上限` | 是 | IsWithinDrinkRange | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:13](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:13>) |
+| `promptRadius` | `[SerializeField] private float promptRadius = 8f;                 // 多遠會跳出提示字` | 是 | RefreshNearbyPromptTarget | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:16](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:16>) |
+| `scanInterval` | `[SerializeField] private float scanInterval = 0.15f;               // 掃描間隔（秒）` | 是 | LateUpdate | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:17](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:17>) |
+| `interactLayerMask` | `[SerializeField] private LayerMask interactLayerMask = ~0;         // 建議只勾 Food 與 WaterSource 的 Layer` | 是 | RefreshNearbyPromptTarget | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:18](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:18>) |
+| `_overlapBuffer` | `private readonly Collider[] _overlapBuffer = new Collider[16];` | 否 | RefreshNearbyPromptTarget | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:20](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:20>) |
+| `_nextScanTime` | `private float _nextScanTime;` | 否 | LateUpdate | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:21](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:21>) |
+| `_survival` | `private SurvivalManager _survival;` | 否 | Awake、TryEatTargetFood、TryDrinkTargetWater | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:23](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:23>) |
+| `_currentTargetFood` | `private Food _currentTargetFood;` | 否 | Update、TryEatTargetFood、SetTargetFood、OnTriggerStay、OnTriggerExit | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:24](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:24>) |
+| `_currentTargetWater` | `private WaterSource _currentTargetWater;` | 否 | Update、TryDrinkTargetWater、SetTargetWater、OnTriggerStay、OnTriggerExit | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:25](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:25>) |
+| `_foodFromTrigger` | `private bool _foodFromTrigger;` | 否 | RefreshNearbyPromptTarget、SetTargetFood、OnTriggerExit | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:26](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:26>) |
+| `_waterFromTrigger` | `private bool _waterFromTrigger;` | 否 | RefreshNearbyPromptTarget、SetTargetWater、OnTriggerExit | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:27](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:27>) |
+| `_cooldownTimer` | `private float _cooldownTimer;` | 否 | Update、TryEatTargetFood、TryDrinkTargetWater | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:29](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:29>) |
+| `_previousCooldownTimer` | `private float _previousCooldownTimer;` | 否 | Update | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:30](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:30>) |
+
+## Property、常數與事件
+
+| 宣告 | 資料用途與關係 | 來源 |
 |---|---|---|
-| `private void Awake()` | Unity 呼叫；取得同物件 SurvivalManager。RequireComponent 宣告其存在需求；void。 | [Assets/Scripts/數值系統/BirdEat.cs:19](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:19>) |
-| `private void Update()` | Unity 呼叫；_cooldownTimer>0 時減 deltaTime；void。 | [Assets/Scripts/數值系統/BirdEat.cs:24](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:24>) |
-| `public void TryEatTargetFood()` | public 無參數、void。OnTriggerEnter 自動呼叫，亦可供未來按鍵使用；有冷卻、無目標、已死亡均直接 return。先 RestoreHunger(food.HungerRestore×1)，同步 Invoke OnFoodEaten，再 Consume、清目標並設冷卻。 | [Assets/Scripts/數值系統/BirdEat.cs:33](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:33>) |
-| `private void OnTriggerEnter(Collider other)` | Unity 傳 Collider other，void。只在 other 同一 GameObject 上 `TryGetComponent<Food>` 成功才接受，不會搜尋父物件。設目標後依 autoEatOnTrigger 立即嘗試。 | [Assets/Scripts/數值系統/BirdEat.cs:47](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:47>) |
-| `private void OnTriggerExit(Collider other)` | Unity 傳 Collider other，void。離開的是目前目標時清除參考。 | [Assets/Scripts/數值系統/BirdEat.cs:58](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:58>) |
+| `public Food CurrentTargetFood => _currentTargetFood;` | 唯讀查詢；不會複製出另一份Inspector值 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:32](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:32>) |
+| `public WaterSource CurrentTargetWater => _currentTargetWater;` | 唯讀查詢；不會複製出另一份Inspector值 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:33](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:33>) |
+| `public bool CanEatNow => _cooldownTimer <= 0f && _currentTargetFood != null && _survival != null && _survival.IsAlive;` | 唯讀查詢；不會複製出另一份Inspector值 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:35](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:35>) |
+| `public bool CanDrinkNow => _cooldownTimer <= 0f && _currentTargetWater != null && _survival != null && _survival.IsAlive;` | 唯讀查詢；不會複製出另一份Inspector值 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:36](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:36>) |
+| `public event Action<Food> OnFoodEaten;` | C#同步事件；接收者見相依章節 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:38](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:38>) |
+| `public event Action<Food> OnTargetFoodChanged;` | C#同步事件；接收者見相依章節 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:39](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:39>) |
+| `public event Action<WaterSource> OnTargetWaterChanged;` | C#同步事件；接收者見相依章節 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:40](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:40>) |
+| `public event Action OnCooldownEnded;` | C#同步事件；接收者見相依章節 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:41](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:41>) |
 
-## Unity 生命週期與設計理由
+## Method、生命週期與呼叫鏈
 
-Awake 用 GetComponent 找同物件 SurvivalManager；Update 倒數冷卻；OnTriggerEnter/Exit 由物理系統呼叫。沒有直接讀手把按鍵的程式。
+Unity 的 Awake／OnEnable／Start／Update／LateUpdate／FixedUpdate／OnDisable／OnDestroy 由引擎呼叫；其餘由按鈕、事件或其他方法呼叫。方法表保留參數與回傳型別，沒有參數且回傳void表示只產生副作用。
 
-其他元件間同一生命週期的執行先後，不能只靠檔案順序或 Inspector 顯示順序判定。
+| Method（含參數／回傳） | 目的、呼叫者及影響 | 來源 |
+|---|---|---|
+| `private void Awake()` | GetComponent取得同物件SurvivalManager。 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:43](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:43>) |
+| `private void Update()` | 冷卻剛結束時發事件；手動模式讀E，先食物後水；只有鍵盤飲水路徑檢查距離。 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:48](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:48>) |
+| `private void LateUpdate()` | 達下次掃描時間才RefreshNearbyPromptTarget。 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:72](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:72>) |
+| `private void RefreshNearbyPromptTarget()` | NonAlloc掃描，分別找返回候選中的最近Food／Water；只要有Food就優先，不比較跨類型距離。 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:80](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:80>) |
+| `private bool IsWithinDrinkRange(WaterSource water)` | 用水源第一個子Collider.ClosestPoint量距；沒有Collider時回true。 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:143](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:143>) |
+| `public void TryEatTargetFood()` | 通過CanEatNow後回復、同步發事件、清目標、Consume並設冷卻；未再次確認距離。 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:153](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:153>) |
+| `public void TryDrinkTargetWater()` | 通過CanDrinkNow後回水並設水源冷卻；方法本身未檢查飲水距離。 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:166](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:166>) |
+| `private void SetTargetFood(Food food, bool fromTrigger)` | 寫來源旗標，目標有變才發OnTargetFoodChanged。 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:175](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:175>) |
+| `private void SetTargetWater(WaterSource water, bool fromTrigger)` | 寫來源旗標，目標有變才發OnTargetWaterChanged。 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:183](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:183>) |
+| `private void OnTriggerEnter(Collider other)` | 往父層找Food／Water，設目標並依自動模式嘗試互動。 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:191](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:191>) |
+| `private void OnTriggerStay(Collider other)` | 當目前目標為null才補回接觸中的候選；不自動重試吃／喝。 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:209](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:209>) |
+| `private void OnTriggerExit(Collider other)` | 離開的是當前目標才清除；之後附近掃描仍可能選回。 | [Assets/Scripts/Gameplay/Survival/BirdEat.cs:220](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:220>) |
 
 ## 代表性程式碼
 
-來源：[Assets/Scripts/數值系統/BirdEat.cs:35](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/BirdEat.cs:35>)（第 35～44 行）。
+目的與位置：Awake 快取生存。Update 倒數與讀E；LateUpdate 每0.15秒用16格 NonAlloc 緩衝掃8單位。Food 優先，飲水按鍵另檢查4單位；食物未限制最終互動距離。事件同步發送，所以任務額外回復會在Consume前發生。
+
+[Assets/Scripts/Gameplay/Survival/BirdEat.cs:153](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:153>)（第153～173行）。
 
 ```csharp
+    public void TryEatTargetFood()
+    {
+        if (!CanEatNow) return;
 
-        if (_cooldownTimer > 0f || _currentTargetFood == null || !_survival.IsAlive) return;
+        Food target = _currentTargetFood;
+        _survival.RestoreHunger(target.HungerRestore);
+        OnFoodEaten?.Invoke(target);
 
-        float bonusMultiplier = 1f;
-        // 範例：若之後加入鴿子「廣場拾荒者」等加成，可從角色屬性或技能系統取得倍率
-        _survival.RestoreHunger(_currentTargetFood.HungerRestore * bonusMultiplier);
-
-        OnFoodEaten?.Invoke(_currentTargetFood);
-        _currentTargetFood.Consume();
-        _currentTargetFood = null;
+        SetTargetFood(null, fromTrigger: false);
+        target.Consume();
         _cooldownTimer = eatCooldown;
+    }
 
+    public void TryDrinkTargetWater()
+    {
+        if (!CanDrinkNow) return;
+
+        WaterSource target = _currentTargetWater;
+        _survival.RestoreHydration(target.HydrationRestore);
+        _cooldownTimer = target.DrinkCooldown;
+    }
 ```
 
-return 是防護條件。?.Invoke 表示沒有訂閱者也不會因 null 呼叫失敗；事件為同步執行，因此 MissionManager.HandleFoodEaten 會在 Consume 之前完成。bonusMultiplier 目前固定 1，註解的技能加成尚未實作。
+此片段的呼叫者、參數、回傳與影響見上方Method表；方法之間的先後關係見07，已確認錯誤與條件風險見09。
 
-## 對外資料的實際讀寫者
+## 維護與驗證重點
 
-OnFoodEaten：只有本類別 TryEatTargetFood 發送，MissionManager.HandleFoodEaten 接收。Field _currentTargetFood 由 OnTriggerEnter 設定、OnTriggerExit／成功進食清除，TryEatTargetFood 讀取；_cooldownTimer 在成功進食設定、Update 倒數、TryEatTargetFood 檢查。
+Awake 快取生存。Update 倒數與讀E；LateUpdate 每0.15秒用16格 NonAlloc 緩衝掃8單位。Food 優先，飲水按鍵另檢查4單位；食物未限制最終互動距離。事件同步發送，所以任務額外回復會在Consume前發生。
 
-## 維護時先確認
-
-先查看本頁的實際掛載與 Inspector 值，再追蹤呼叫者。修改原始碼預設值不一定會改變既有場景的序列化值。相關問題與建議集中在 [技術檢視](../09_Technical_Review.md)，此次分析未修改程式。
+相關問題、證據與修正優先順序見 [09_Technical_Review](../09_Technical_Review.md)。修改Inspector值與修改C#預設值是兩件事；不要只改同名資產卻未核對GUID引用。
 
 [返回 Script 索引](../04_Script_Reference.md)

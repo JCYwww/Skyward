@@ -16,6 +16,8 @@ public class FlightController : MonoBehaviour
     public float verticalResponsiveness = 2.5f;
 
     private Rigidbody _rb;
+    private float _airDrag;
+    public float GlideDrainMultiplier { get; private set; } = 1f;
 
     private void Awake()
     {
@@ -27,11 +29,13 @@ public class FlightController : MonoBehaviour
     {
         if (data == null) return;
 
+        _airDrag = data.airDrag;
+        GlideDrainMultiplier = data.glideDrainMultiplier;
         glideCruiseSpeed = data.flightSpeed;
         flapForwardImpulse = data.flapImpulse * 1.1f;
         flapUpImpulse = data.flapImpulse * 0.5f;
         turnSpeedDegPerSec = Mathf.Clamp(data.turnSpeed * 0.55f, 45f, 110f);
-        glideSinkSpeed = -Mathf.Lerp(0.8f, 1.5f, Mathf.Clamp01(data.glideDrainMultiplier - 0.6f));
+        glideSinkSpeed = -1f;
         maxFlightSpeed = Mathf.Max(glideCruiseSpeed * 1.5f, 10f);
     }
 
@@ -46,6 +50,7 @@ public class FlightController : MonoBehaviour
 
     public void StepFlightPhysics(float rollInput)
     {
+        _rb.drag = _airDrag;
         if (Mathf.Abs(rollInput) > 0.001f)
         {
             float yawStep = rollInput * turnSpeedDegPerSec * Time.fixedDeltaTime;

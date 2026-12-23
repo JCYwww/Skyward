@@ -1,105 +1,64 @@
-# Scene、GameObject 與 Prefab
+# 場景與 Prefab：目前實際配置
 
-## 場景範圍與讀法
+## 六個專案場景
 
-Assets 共 33 個 Scene：SampleScene、CityMap、XR Starter Assets DemoScene，以及 TextMesh Pro 的 30 個範例場景。建置只啟用 SampleScene。所有場景、所有 155 個 Prefab 與 34 個 .asset 都掃描了自訂 Script GUID；自訂元件僅出現在 SampleScene、食物.prefab 與 PigeonData.asset。
+| Scene | Build Settings | 主要配置與用途 | 觀察 |
+|---|---|---|---|
+| MainMenu | 啟用，第0個建置場景 | GameStartMenu、SceneLoader、選單UI、城市、玩家、生存、生成與任務 | 展示場景與玩法混在一起；閒置死亡可跳Result |
+| CharacterSelect | 啟用 | CharacterSelectionManager、5種鳥的描述／按鈕、圖片與文字 | 5個SelectBird事件參數0～4；Next存選擇後進Gameplay |
+| Gameplay | 啟用 | BirdPlayer、完整HUD、食物生成、2種水源Prefab、167個BuildingDamage、終點、場內結算 | 主要玩法入口；不自動切Result |
+| Result | 啟用 | ResultUIController、pass/fall、3個星、XR／Camera與事件系統 | 讀PlayerPrefs顯示結果，但沒有可綁定的重玩／返回Button流程 |
+| FlightTutorial | 未列入 | Capsule、4個移動元件、XR Rig | 可以在Editor單獨開；目前SceneLoader.LoadFlightTutorial在建置版缺場景清單支援 |
+| SampleScene | disabled | 上版城市原型的玩家、食物、生存與任務 | 不是目前建置入口，不用它代替Gameplay配置分析 |
 
-YAML 的 `m_Script.guid` 先對到 `.cs.meta`，才知道它是哪支程式；`fileID` 再指出同個檔案中的特定 GameObject、Component 或 Prefab 子物件。`m_CorrespondingSourceObject` 則讓場景中精簡的 stripped 物件回到原始 Prefab。單靠物件名稱不能證明綁定。
+來源：[ProjectSettings/EditorBuildSettings.asset:7](<D:/Master/#Projects/Unity/VR class final/Skyward/ProjectSettings/EditorBuildSettings.asset:7>)、[Assets/Scenes/MainMenu.unity:38093](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/MainMenu.unity:38093>)、[Assets/Scenes/CharacterSelect.unity:2695](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/CharacterSelect.unity:2695>)、[Assets/Scenes/Gameplay.unity:129670](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:129670>)、[Assets/Scenes/Result.unity:1747](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Result.unity:1747>)
 
-完整清單見 [Evidence_Inventory.md](Evidence_Inventory.md)；全部場景實例另見 [Scene_Prefab_Instances.csv](Scene_Prefab_Instances.csv)。這些清單合併重複環境來源，沒有把模型數千個重複實例逐一展成教學段落。
+Assets總共38個Scene，其他為CityMap與XR/TMP範例。全部Scene／Prefab／asset的自訂Script GUID都重新掃描，沒有只沿用舊資料夾路徑。完整本地GameObject階層見 [Scene_Hierarchies.md](Scene_Hierarchies.md)，掛載與序列化欄位見 [Evidence_Inventory.md](Evidence_Inventory.md)。
 
-## SampleScene 重要階層
+## Gameplay重要物件
 
-以下將套件 Prefab 的重要子階層展開，環境重複實例以省略號表示。這是檔案推導出的結構，不是 Editor 螢幕截圖。
+- **EventSystem → BirdPlayer**：Transform、MeshFilter／Renderer、CapsuleCollider、Rigidbody，加上BirdController、FlightController、FlightMotionDetector、GroundMovementController、SurvivalManager、BirdEat、BirdSpeciesLoader，共7個自訂元件。玩家由Scene預放，不是程式動態建立。
+- **XR Origin (XR Rig)**：作為BirdPlayer子物件；Detector指向Left/Right Controller Stabilized，stripped fileID再對回Prefab子物件。Locomotion System仍inactive，不能用它解釋搖桿移動。根層CharacterController／Driver仍保留，與父剛體尺度／碰撞需測。
+- **HUD Canvas / background**：SurvivalHUD、EatPromptUI、HUDAvatarController等由參考連到同一玩家；HUDToggleController掛在HUD Canvas，以頭像Button／Tab／VR Action切uiRootsToToggle。
+- **食物生成 / FoodSpawn**：FoodSpawner綁2個Prefab、8個生成點、上限5、間隔4秒、隨機半徑1.5。數量只包含它自己生成的未銷毀物件。
+- **MissionManager**：目標3，無限時，吃滿不立即結束，loadResultSceneOnEnd=0。參考同一玩家的SurvivalManager與BirdEat。
+- **終點**：MissionTrigger，isGoalZone=1、requireFoodGoalBeforeFinish=1、triggerOnce=1；通過目標後進入才CompleteAtGoal。
+- **ResultController / Result**：前者掛ResultOverlayController，Awake隱藏後者；結束事件打開。停止清單目前只指向Image，沒有控制元件。
+- **ResultRestart**：ResultRestartButton，reloadCurrentScene=1；Button確實有RestartGame持久化綁定。
+- **城市建築**：以Prefab stripped GameObject加掛BuildingDamage；167個元件對應153個不同GameObject，包含重複掛載。
 
-```text
-SampleScene
-├─ EventSystem                          ← 場景也拿它當遊戲物件容器
-│  ├─ BirdPlayer                        ← Rigidbody + CapsuleCollider + 6 個自訂元件
-│  │  └─ XR Origin (XR Rig) [Prefab]
-│  │     ├─ Camera Offset
-│  │     │  ├─ Main Camera
-│  │     │  │  └─ FlightReticleCanvas
-│  │     │  │     └─ CenterDot
-│  │     │  ├─ Left Controller
-│  │     │  ├─ Right Controller
-│  │     │  ├─ Left Controller Stabilized
-│  │     │  ├─ Right Controller Stabilized
-│  │     │  ├─ Gaze Stabilized
-│  │     │  └─ …套件互動子物件
-│  │     └─ Locomotion System [場景覆寫 inactive]
-│  │        ├─ Move / Turn / Teleportation
-│  │        └─ Climb / Grab Move
-│  ├─ 食物 [Prefab 實例，場景預放]
-│  ├─ MissionManager
-│  ├─ FoodSpawn_01
-│  ├─ FoodSpawn_02
-│  ├─ FoodSpawn_03
-│  └─ FoodSpawn                         ← 掛 FoodSpawner，不是生成點
-├─ Vehicles / Tree / Building / Road / Pole
-├─ Park_1 / Park_2 / Enviroment / GameObject
-├─ Directional Light
-├─ Directional Light                     ← 同名但不同 fileID
-└─ …環境 Prefab／模型實例
-```
+來源：[Assets/Scenes/Gameplay.unity:9914](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:9914>)、[Assets/Scenes/Gameplay.unity:76660](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:76660>)、[Assets/Scenes/Gameplay.unity:59178](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:59178>)、[Assets/Scenes/Gameplay.unity:54862](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:54862>)、[Assets/Scenes/Gameplay.unity:72978](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:72978>)、[Assets/Scenes/Gameplay.unity:57826](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:57826>)、[Assets/Scenes/Gameplay.unity:129670](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:129670>)、[Assets/Scenes/Gameplay.unity:84563](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:84563>)、[Assets/Scenes/Gameplay.unity:37696](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:37696>)、[Assets/Scenes/Gameplay.unity:14966](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:14966>)
 
-BirdPlayer 是 **6** 個自訂元件：BirdController、FlightController、FlightMotionDetector、GroundMovementController、BirdEat、SurvivalManager。其餘 Transform、MeshFilter、MeshRenderer、CapsuleCollider、Rigidbody 為 Unity 內建元件。這份階層將套件內不影響核心分析的互動子物件簡化；所有本地 GameObject 的 Component 已在證據附錄逐一列出。
+## 重要 Inspector 值，與原始碼預設分開看
 
-階層與元件來源：[Assets/Scenes/SampleScene.unity:51225](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:51225>)、[Assets/Scenes/SampleScene.unity:102597](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:102597>)、[Assets/Scenes/SampleScene.unity:21273](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:21273>)、[Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab:673](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab:673>)、[Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab:1571](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab:1571>)
-
-## 主要物件與 Inspector 實際設定
-
-| 物件／元件 | 已確認的配置 | 功能上的意思 |
+| 元件／資產 | 磁碟配置 | 執行期解釋 |
 |---|---|---|
-| BirdPlayer Transform | position=(-6.366,0.1058,-14.726)、scale=(0.1,0.1,0.1)，父層 EventSystem 為單位尺度 | XR Rig 會繼承 0.1 尺度；不能直接假設 VR 1 公尺就是世界 1 單位 |
-| BirdPlayer Rigidbody | mass=1、useGravity=0、isKinematic=0、Interpolate=1、Constraints=80（凍結 X/Z 旋轉）、CollisionDetection=1 | 自訂速度主導移動；內建重力不負責讓地面角色自然掉落 |
-| BirdPlayer CapsuleCollider | radius=0.5、height=2、isTrigger=0 | 受 Transform 縮放；不等於射線的 1.15 單位長度 |
-| BirdController | 鍵盤測試關閉；四個 Action 都 m_UseReference=1；門檻 1.45、緩降 -0.35 | 由 VR Action 操作；高度門檻是世界 Y |
-| FlightController | ForwardImpulse=9、UpImpulse=4、CruiseSpeed=5、SinkSpeed=-1、TurnSpeed=50、MaxSpeed=14 | 這些覆寫 C# 預設值，分析手感需以此為準 |
-| FlightMotionDetector | leftHand=309579246、rightHand=309579245、門檻=0.6、Cooldown=0.25 | 兩個 stripped Transform 回到 XR Rig 的 Stabilized 物件，並非直接原始控制器 Transform |
-| GroundMovementController | walkSpeed=3、轉速=45、偵測距離=1.15、groundLayer=全部 | 射線也可能碰到非地面碰撞物；需實測接地可靠性 |
-| BirdEat | eatCooldown=0.5、autoEatOnTrigger=1 | 接觸食物自動吃；沒有手動按鍵綁定 |
-| SurvivalManager | 場景 max/current=100、drain=2.5、speciesData=PigeonData | Start 套鳥種後 drain 成為 1.5，所以 2.5 不是實際穩態消耗率 |
-| MissionManager | target=3、useTimeLimit=0、timeLimit=180，直接參考玩家兩個元件 | 不必依賴場景搜尋；此場景不會因時間耗盡結束 |
-| FoodSpawn/FoodSpawner | foodPrefabs 只有食物.prefab；spawnPoints=3 個 Transform；max=5、interval=4、radius=1.5 | 單次生成一顆，隨機從三點選擇並加 XZ 偏移 |
-| FlightReticleCanvas | World Space、位於 Camera 下 localZ=1.8、localScale=0.003 | 隨視角的視覺準星，不是遊戲數值 HUD |
-| CenterDot | Image、16×16，沒有自訂程式 | 只顯示中心圖形，沒有鎖定／瞄準／射擊邏輯 |
-| EventSystem | EventSystem + StandaloneInputModule | 是 UGUI 導航支援，也被用來收納遊戲物件；不代表它管理遊戲狀態 |
+| Gameplay BirdController | enableKeyboardTest=1、世界Y門檻1.45 | 使用鍵盤測試與手勢；沒有舊Action欄位 |
+| Gameplay BirdPlayer | scale=0.1 | 子XR也繼承尺度；射線等世界參數不自動隨它縮放 |
+| Gameplay SurvivalManager | 生命/水/飽食各100，drain=2.5，speciesData=null | Loader.Awake指派選中的資產，再Start套用；不是一直用2.5 |
+| Gameplay BirdSpeciesLoader | allSpeciesData=[BirdData/PigeonData, BirdData/SparrowData] | 只支援索引0、1，其他Clamp到1 |
+| Gameplay FlightController | 初始Forward6.5、Up11、Cruise7.5、Turn30 | Loader會覆寫為鳥種計算值；不能拿這些場景初值當穩態值 |
+| Gameplay BirdEat | 手動模式、E、promptRadius8、drinkMaxDistance4、mask全部 | 提示與真正互動距離不同；食物路徑未額外限距 |
+| Gameplay HUDToggle | keyboardToggleKey=9（Tab），VRReference有綁定 | 不是C#預設H；VR Action只切UI |
+| Gameplay MissionManager | endGameOnFoodGoal=0、loadResultSceneOnEnd=0 | 成功靠終點、結算用Overlay |
+| MainMenu MissionManager | loadResultSceneOnEnd=1；玩家／生存均啟用 | 可能在主選單等待時自動進Result |
+| ResultOverlay停止清單 | GameObject陣列空；Behaviour=[772487809] | 772487809是Image，不會停止飛行／生存／生成 |
+| 第二個SurvivalHUD | Health Bar上3個Fill全空 | 搜尋到玩家但沒有顯示目標，形成重複訂閱 |
 
-上述序列化來源：[Assets/Scenes/SampleScene.unity:51251](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:51251>)、[Assets/Scenes/SampleScene.unity:51267](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:51267>)、[Assets/Scenes/SampleScene.unity:51447](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:51447>)、[Assets/Scenes/SampleScene.unity:51342](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:51342>)、[Assets/Scenes/SampleScene.unity:51409](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:51409>)、[Assets/Scenes/SampleScene.unity:51429](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:51429>)、[Assets/Scenes/SampleScene.unity:51474](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:51474>)、[Assets/Scenes/SampleScene.unity:51494](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:51494>)、[Assets/Scenes/SampleScene.unity:51508](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:51508>)、[Assets/Scenes/SampleScene.unity:55622](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:55622>)、[Assets/Scenes/SampleScene.unity:109096](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:109096>)、[Assets/Scenes/SampleScene.unity:48959](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:48959>)、[Assets/Scenes/SampleScene.unity:86554](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:86554>)、[Assets/Scenes/SampleScene.unity:102562](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:102562>)
+來源與完整欄位原文集中在Evidence_Inventory；此表解釋作用，不隱藏任何關鍵覆寫。
 
-三個生成點都在 EventSystem 下，世界位置與目前局部位置相同：FoodSpawn_01=(11.7,-28.7,161)、FoodSpawn_02=(-21.1,0.05,5.5)、FoodSpawn_03=(-6.2,0.05,-13.1)。FoodSpawner 使用的是點的位置，不是 FoodSpawn 自己的 (-123.7,-27.1,42.647396)。位置差距很大，但是否落在可達地形上不能只靠數字判定。
+## 食物／水 Prefab
 
-生成點證據：[Assets/Scenes/SampleScene.unity:24177](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:24177>)、[Assets/Scenes/SampleScene.unity:22486](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:22486>)、[Assets/Scenes/SampleScene.unity:90105](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:90105>)；生成公式 [Assets/Scripts/數值系統/FoodSpawner.cs:48](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/FoodSpawner.cs:48>)
+`食物.prefab` 的Food為Seed，回復20、任務點數1、重現8秒；`EarthWarm_10.prefab` 的Food為Earthworm，回復30、點數1、重現8秒。依目前雙重回復鏈，一般Seed最多可補40，Earthworm最多可補60，仍受上限截斷。各Prefab的Collider與Food型別由.meta GUID對應確認，並非靠顯示名稱猜測。
 
-## XR 輸入參考的證據強度
+`Assets/Food/Water.prefab` 與環境素材的 `.../Enviroment/Water.prefab` 都掛WaterSource；Gameplay各有一個PrefabInstance。前者回水25、冷卻1秒，BoxCollider為Trigger，m_Size.y=0；需執行驗證這種零厚度碰撞形狀的Trigger與距離行為，不直接宣稱失效。
 
-四個操作使用同一個 `XRI Default Input Actions.inputactions`（GUID c348712bda248c246b8c49b3db54643f）。同 GUID+fileID 在套件 Prefab 的已命名欄位亦可交叉比對：moveAction 對應左手 Move 用的參考；flapAction 與左手 Activate 共用參考；gripAction 與左手 Select 共用參考；turnAction 與右手 Snap Turn 共用參考。輸入資產內的 bindings 將 Activate 指向左 TriggerButton、Select 指向左 GripButton，右手 Snap Turn 指向右 Primary2DAxis。
+FoodSpawner只生成兩個食物Prefab，沒有生成水源；水源由Scene預放。Food隱藏後仍active，Coroutine才能等待再恢復；Renderer／Collider切換不等於Destroy。
 
-這是「序列化參考交叉比對 + JSON bindings」的靜態證據；沒有透過 Editor 載入 InputActionReference 子資產直接讀到 action.id，因此真機時仍應確認 Inspector 所選 Action。尤其 turnAction 不是單憑內嵌名稱 Turn 就能判為右手 Continuous Turn：它目前與 **Snap Turn** 參考相同，內含處理器也可能改變讀值。
+來源：[Assets/Food/食物.prefab:111](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Food/食物.prefab:111>)、[Assets/Food/EarthWarm_10.prefab:1](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Food/EarthWarm_10.prefab:1>)、[Assets/Food/Water.prefab:90](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Food/Water.prefab:90>)、[Assets/Scenes/Gameplay.unity:12837](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:12837>)、[Assets/Scenes/Gameplay.unity:149443](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/Gameplay.unity:149443>)、[Assets/Scripts/Gameplay/Food/Food.cs:30](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Food/Food.cs:30>)
 
-依據：[Assets/Scenes/SampleScene.unity:51342](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:51342>)、[Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab:151](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab:151>)、[Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab:175](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab:175>)、[Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab:932](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab:932>)、[Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab:1032](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab:1032>)、[Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/XRI Default Input Actions.inputactions:1](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Samples/XR Interaction Toolkit/2.5.4/Starter Assets/XRI Default Input Actions.inputactions:1>)
+## UnityEvent與動態參考的界線
 
-## 食物 Prefab、場景實例與鳥種資產
+已確認MainMenu的StartGame目標有效，CharacterSelect的5個索引與Next有效，Gameplay的RestartGame有效。Gameplay另一個StartGame的m_Target=0，是失效綁定。Result沒有綁PlayAgain/BackToMainMenu，程式也沒替它們AddListener。
 
-`食物.prefab` 根物件有 Transform、MeshFilter、MeshRenderer、SphereCollider、Food。SphereCollider.isTrigger=1，沒有 Rigidbody；玩家的非 Kinematic Rigidbody 提供接觸所需的物理角色。Food 與 Collider 在同一物件，符合 BirdEat.TryGetComponent 的前提。預設 scale=0.1，Seed 回復 20、任務 1 點、8 秒後重現。
-
-SampleScene 另外預放 **1 顆**這個 Prefab，位置 (0.1,0.5,5.4)、scale 覆寫成 1。FoodSpawner 動態生成沿用 Prefab scale=0.1，沒有加入預放那顆到 _spawnedFoods，因此上限 5 是「生成器自己追蹤的 5 顆」，不包含場景預放的 1 顆，也不保證同時可吃的數量。動態物件沒有指定 parent，生成到 Scene 根階層；位置以執行時為準。
-
-來源：[Assets/Food/食物.prefab:3](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Food/食物.prefab:3>)、[Assets/Food/食物.prefab:90](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Food/食物.prefab:90>)、[Assets/Food/食物.prefab:111](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Food/食物.prefab:111>)、[Assets/Scenes/SampleScene.unity:139314](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scenes/SampleScene.unity:139314>)、[Assets/Scripts/數值系統/FoodSpawner.cs:59](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/FoodSpawner.cs:59>)
-
-PigeonData.asset 的 m_Script GUID 對應 BirdSpeciesData.cs.meta，maxHunger=100、drain=1.5，其餘倍率為 1、地面速度 4、飛行速度 8、拍翅 5。只有前兩個生存設定會被讀入，不應將它的 flightSpeed=8 當目前 FlightController 的巡航速度。來源：[Assets/Scripts/數值系統/PigeonData.asset:3](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/PigeonData.asset:3>)、[Assets/Scripts/數值系統/SurvivalManager.cs:77](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/數值系統/SurvivalManager.cs:77>)
-
-MissionTrigger 的 GUID 沒有在任何 .unity/.prefab/.asset 掛載出現。因此 visitedZoneCount 不是目前可玩的探索任務。它的類別仍完整納入說明，方便未來擴充。
-
-## UnityEvent、音效與未確認項目
-
-所有自訂事件都是 C# event；SampleScene 本地可見的 Image.m_OnCullStateChanged.m_Calls 為空，沒有接到自訂方法。另掃描所有 Scene／Prefab／asset 的持久化方法名稱，未找到自訂類別的方法綁定；套件互動事件不能因此視為完全不存在。
-
-XR Rig 的 Main Camera 含 AudioListener，但自訂腳本沒有音效播放。城市音效或套件範例音效的實際聽感未測試。FBX、圖像、音訊、LightingData 的二進位內容沒有用 Editor 或播放器解碼；未確認美術呈現、缺材質、烘焙是否相符或場景的實際 FPS。
-
-## CityMap 與範例 Scene
-
-CityMap.unity 的 SceneRoots.m_Roots=[]，沒有 GameObject 或 PrefabInstance，只有 OcclusionCullingSettings、RenderSettings、LightmapSettings、NavMeshSettings 等設定。其資料夾仍有 Lightmap 與 LightingData 是資產殘留／既存資料的事實，但為什麼場景空了無法由當前檔案推定。不要把它列成遊戲可切換的城市場景。來源：[Assets/MyScene/Scene/CityMap.unity:3](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/MyScene/Scene/CityMap.unity:3>)、[Assets/MyScene/Scene/CityMap.unity:123](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/MyScene/Scene/CityMap.unity:123>)
-
-DemoScene 與 TMP 範例場景未列入 Build Settings，也沒有自訂核心 Script 掛載；可作套件學習，不是本遊戲執行流程的一部分。完整名稱清單見證據附錄。
+Awake的FindFirstObjectByType、執行時Instantiate結果、XR裝置追蹤與InputActionReference子資產的實際載入仍需Editor／PlayMode確認；文件只記錄可讀取的GUID、fileID、欄位與呼叫鏈。FBX幾何、圖像、音訊、烘焙效果沒有用Unity解碼檢視，不保證畫面或碰撞的實際呈現。

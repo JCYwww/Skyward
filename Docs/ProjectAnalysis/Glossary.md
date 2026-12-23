@@ -7,9 +7,9 @@
 | Script / Class | .cs 是原始碼檔案，class 宣告型別；同一類別可以有多個元件實例 |
 | MonoBehaviour | 可掛在 GameObject 上並接受 Unity 生命週期回呼的類別基底 |
 | ScriptableObject | 獨立資產型別；BirdSpeciesData 以 PigeonData.asset 保存共用設定，不掛在玩家身上 |
-| Scene（場景） | GameObject 階層與環境設定的集合；SampleScene 是建置入口 |
+| Scene（場景） | GameObject 階層與環境設定的集合；MainMenu 是目前建置入口，Gameplay 為主要玩法Scene |
 | Prefab（預製物） | 可重複建立的物件模板；FoodSpawner 由食物.prefab 生成實例 |
-| Prefab Instance / Override | 場景中的模板實例及其覆寫值；預放食物將 Prefab scale=0.1 覆寫成 1 |
+| Prefab Instance / Override | 場景中的模板實例及其覆寫值；場景可覆寫模板數值，應核對目前 Scene 的實際值 |
 | Inspector | 編輯元件序列化值與物件參考的視窗；可能覆蓋程式的欄位初始值 |
 | 序列化 | 把資料寫入 Scene/Prefab/.asset，使 Unity 下次載入可還原 |
 | YAML | Unity 文字序列化的檔案格式；用來追查掛載與欄位，這次只讀不改 |
@@ -50,7 +50,7 @@
 | WaitForSeconds | 等待受 Time.timeScale 影響的遊戲秒數；暫停時間也影響此等待 |
 | Instantiate / Destroy | 生成物件實例／安排銷毀；Renderer.enabled=false 只隱藏，不等於 Destroy |
 | null / NullReferenceException | 參考不存在／存取空參考的例外。?. 可避免某次空呼叫，但不保證遊戲功能已接妥 |
-| Singleton / static | 常見的單一存取實例／類別共用資料；本專案自訂核心沒有這些模式 |
+| Singleton / static | 常見的單一存取實例／類別共用資料；目前沒有自訂 Singleton；GameStartMenu.hasStarted 是 static 欄位 |
 | Coupling（耦合） | 一個元件改動會牽動其他元件的程度；任務層又補飽食度就是責任交疊的例子 |
 | State（狀態） | 程式目前所處情況；isAlive、isGameEnded、_isAirborne 各自獨立，沒有全域狀態自動同步 |
 | asmdef / Assembly-CSharp | asmdef 決定程式編入哪個組件；自訂程式沒有 asmdef，使用預設 Assembly-CSharp |
@@ -59,3 +59,6 @@
 | 靜態分析 / 執行驗證 | 前者只從檔案推理；後者實際編譯、Play Mode 或真機觀察。這次只做前者 |
 
 名詞的具體實作、原始路徑與行號請由 [Script 索引](04_Script_Reference.md) 或 [場景說明](06_Scenes_and_Prefabs.md) 進入；本表用於讀文件時快速查詢。
+
+
+新增重點：PlayerPrefs保存少量持久化鍵值，不能當成完整SaveGame；Overlay是同Scene中的結算面板，與LoadScene到Result不同；static旗標可跨Scene保留，但不等於跨應用重新啟動仍保存。

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.XR;
 
 [RequireComponent(typeof(Rigidbody), typeof(FlightMotionDetector), typeof(FlightController))]
 public class BirdController : MonoBehaviour
@@ -8,8 +9,7 @@ public class BirdController : MonoBehaviour
     [Header("電腦鍵盤測試開關（接上真機手柄時可關掉）")]
     public bool enableKeyboardTest = true;
 
-    [Header("起飛離地高度門檻（超過此高度視為在空中）")]
-    public float takeoffAltitudeThreshold = 1.45f;
+    // Grounded state is measured from the player collider, not world-space altitude.
 
     [Header("若未掛 GroundMovementController 時的備援地面參數")]
     public float fallbackWalkSpeed = 3.0f;
@@ -22,6 +22,9 @@ public class BirdController : MonoBehaviour
     private GroundMovementController _ground;
 
     private bool _testFlapRequested;
+    private bool _previousTrigger;
+    private Vector2 _moveStick, _turnStick;
+    private bool _slowDescent;
     private bool _isAirborne;
     private bool _isGroundedFallback;
 
@@ -35,6 +38,14 @@ public class BirdController : MonoBehaviour
 
     private void Update()
     {
+        var left = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
+        var right = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
+        left.TryGetFeatureValue(CommonUsages.primary2DAxis, out _moveStick);
+        right.TryGetFeatureValue(CommonUsages.primary2DAxis, out _turnStick);
+        left.TryGetFeatureValue(CommonUsages.triggerButton, out bool trigger);
+        left.TryGetFeatureValue(CommonUsages.gripButton, out _slowDescent);
+        if (trigger && !_previousTrigger) _testFlapRequested = true;
+        _previousTrigger = trigger;
         if (enableKeyboardTest && Input.GetKeyDown(KeyCode.Space))
         {
             _testFlapRequested = true;
@@ -73,7 +84,7 @@ public class BirdController : MonoBehaviour
             hasFlap = true;
             flapPower = motionPower;
         }
-        else if (enableKeyboardTest && _testFlapRequested)
+        else if (_testFlapRequested)
         {
             hasFlap = true;
             flapPower = 1f;
@@ -81,7 +92,7 @@ public class BirdController : MonoBehaviour
         _testFlapRequested = false;
 
         // 3. 取得轉向輸入（先讀手勢 Roll，沒傾斜則用 J / L 測試）
-        float turnInput = _detector.RollInput;
+        float turnInput = Mathf.Abs(_detector.RollInput) > 0.05f ? _detector.RollInput : (Mathf.Abs(_turnStick.x) > 0.15f ? _turnStick.x : 0f);
         if (enableKeyboardTest && Mathf.Abs(turnInput) < 0.001f)
         {
             if (Input.GetKey(KeyCode.J)) turnInput = -1f;
@@ -89,7 +100,7 @@ public class BirdController : MonoBehaviour
         }
 
         // 4. 取得地面走動輸入（WASD 或方向鍵）
-        Vector2 groundMoveInput = Vector2.zero;
+        Vector2 groundMoveInput = _moveStick.magnitude > 0.15f ? _moveStick : Vector2.zero;
         if (enableKeyboardTest)
         {
             float h = 0f;
@@ -98,7 +109,7 @@ public class BirdController : MonoBehaviour
             if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) h += 1f;
             if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) v += 1f;
             if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) v -= 1f;
-            groundMoveInput = new Vector2(h, v);
+            if (h != 0f || v != 0f) groundMoveInput = new Vector2(h, v);
         }
 
         // 5. 拍翅即施予衝量並進入空中狀態
@@ -109,7 +120,7 @@ public class BirdController : MonoBehaviour
         }
 
         // 6. 切換「空中滑翔」與「地面走動」
-        if (transform.position.y > takeoffAltitudeThreshold)
+        if (!isGrounded)
         {
             _isAirborne = true;
         }
@@ -118,10 +129,15 @@ public class BirdController : MonoBehaviour
             _isAirborne = false;
         }
 
+        var survival = GetComponent<SurvivalManager>();
+        if (survival != null) survival.SetHungerDrainMultiplier(_isAirborne ? _flight.GlideDrainMultiplier : 1f);
+
         // 7. 執行對應狀態的物理更新
         if (_isAirborne)
         {
             _flight.StepFlightPhysics(turnInput);
+            if (_slowDescent)
+                _rb.velocity = new Vector3(_rb.velocity.x, -0.35f, _rb.velocity.z);
         }
         else if (_ground != null)
         {

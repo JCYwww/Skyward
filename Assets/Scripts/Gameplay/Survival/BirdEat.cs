@@ -25,6 +25,7 @@ public class BirdEat : MonoBehaviour
     public bool CanDrinkNow => Ready && _water != null && Distance(_water) <= drinkMaxDistance;
     private bool Ready => enabled && _survival != null && _survival.enabled && _survival.IsAlive && _cooldown <= 0f;
     public event Action<Food> OnFoodEaten;
+    public event Action OnWaterDrunk;
     public event Action<Food> OnTargetFoodChanged;
     public event Action<WaterSource> OnTargetWaterChanged;
     public event Action OnCooldownEnded;
@@ -102,5 +103,6 @@ public class BirdEat : MonoBehaviour
         if (!CanDrinkNow) return;
         _survival.RestoreHydration(_water.HydrationRestore);
         _cooldown = Mathf.Max(0.01f, _water.DrinkCooldown);
+        OnWaterDrunk?.Invoke();
     }
 }

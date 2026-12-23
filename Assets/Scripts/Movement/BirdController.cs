@@ -72,6 +72,7 @@ public class BirdController : MonoBehaviour
     {
         _bothGripsHeld = _bothTriggersHeld = _testFlapRequested = false;
         if (_detector != null) _detector.ResetMotion();
+        if (_flight != null) _flight.ResetTurnSmoothing();
     }
 
     private void FixedUpdate()
@@ -165,10 +166,12 @@ public class BirdController : MonoBehaviour
         }
         else if (_ground != null)
         {
+            _flight.ResetTurnSmoothing();
             _ground.StepGroundMovement(groundMoveInput, turnInput);
         }
         else
         {
+            _flight.ResetTurnSmoothing();
             StepFallbackGroundMovement(groundMoveInput, turnInput);
         }
 

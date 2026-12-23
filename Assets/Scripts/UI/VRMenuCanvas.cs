@@ -1,8 +1,10 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UnityEngine.XR;
+using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.UI;
 
 // Full-page menus are placed once in the world, not attached to the moving head.
@@ -11,11 +13,15 @@ using UnityEngine.XR.Interaction.Toolkit.UI;
 public class VRMenuCanvas : MonoBehaviour
 {
     private bool _headLocked;
+    private bool _alwaysVisibleWorldMenu;
     private float _hudDistance = 1.2f, _hudWidth = 1.8f;
     private Camera _viewCamera, _overlayCamera;
     private Vector2 _layoutSize;
     private int _originalMask;
     private const int HUDLayer = 30;
+    private const int ResultLayer = 29;
+    private bool _resultMaskApplied, _mainIncludedResultLayer;
+    private readonly Dictionary<XRRayInteractor, int> _rayMasks = new Dictionary<XRRayInteractor, int>();
     public static void Prepare(Canvas canvas)
     {
         if (canvas != null && canvas.GetComponent<VRMenuCanvas>() == null)
@@ -27,7 +33,7 @@ public class VRMenuCanvas : MonoBehaviour
     {
         if (canvas == null) return;
         canvas.transform.SetParent(null, false);
-        SetLayer(canvas.transform, 5); // Unity's UI layer, rendered by the main camera.
+        SetLayer(canvas.transform, ResultLayer);
         canvas.overrideSorting = false;
         canvas.sortingOrder = 0;
         canvas.renderMode = XRSettings.isDeviceActive ? RenderMode.WorldSpace : RenderMode.ScreenSpaceOverlay;
@@ -36,6 +42,7 @@ public class VRMenuCanvas : MonoBehaviour
         raycaster.checkFor2DOcclusion = false;
         raycaster.checkFor3DOcclusion = false;
         Prepare(canvas);
+        canvas.GetComponent<VRMenuCanvas>()._alwaysVisibleWorldMenu = true;
     }
 
     // Gameplay HUD follows the head; full-page menus remain fixed in the scene.
@@ -99,14 +106,29 @@ public class VRMenuCanvas : MonoBehaviour
         }
         else
         {
-            SetLayer(transform, 5);
-            camera.cullingMask |= 1 << 5;
+            SetLayer(transform, _alwaysVisibleWorldMenu ? ResultLayer : 5);
+            if (!_alwaysVisibleWorldMenu) camera.cullingMask |= 1 << 5;
             rect.localScale = Vector3.one * worldScale;
             Vector3 forward = Vector3.ProjectOnPlane(camera.transform.forward, Vector3.up);
             if (forward.sqrMagnitude < 0.001f) forward = Vector3.forward;
             forward.Normalize();
             rect.SetPositionAndRotation(camera.transform.position + forward * 2f,
                 Quaternion.LookRotation(forward, Vector3.up));
+            if (_alwaysVisibleWorldMenu)
+            {
+                _viewCamera = camera;
+                _mainIncludedResultLayer = (camera.cullingMask & (1 << ResultLayer)) != 0;
+                var overlay = new GameObject("Result Overlay Camera", typeof(Camera));
+                overlay.transform.SetParent(camera.transform, false);
+                _overlayCamera = overlay.GetComponent<Camera>();
+                _overlayCamera.CopyFrom(camera);
+                _overlayCamera.clearFlags = CameraClearFlags.Depth;
+                _overlayCamera.cullingMask = 1 << ResultLayer;
+                _overlayCamera.depth = camera.depth + 20f;
+                _overlayCamera.useOcclusionCulling = false;
+                _overlayCamera.stereoTargetEye = StereoTargetEyeMask.Both;
+                EnableResultRendering();
+            }
         }
         canvas.worldCamera = _headLocked ? _overlayCamera : camera;
         if (canvas.GetComponent<TrackedDeviceGraphicRaycaster>() == null)
@@ -157,6 +179,13 @@ public class VRMenuCanvas : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (_alwaysVisibleWorldMenu && _viewCamera != null)
+        {
+            SetLayer(transform, ResultLayer);
+            // Input uses the real world-space canvas and main camera; only drawing ignores world depth.
+            GetComponent<Canvas>().worldCamera = _viewCamera;
+            return;
+        }
         if (!_headLocked || _viewCamera == null) return;
         ApplyHUDPose();
         if (_overlayCamera != null) _overlayCamera.farClipPlane = Mathf.Max(10f, _hudDistance + 5f);
@@ -166,17 +195,47 @@ public class VRMenuCanvas : MonoBehaviour
     private void OnEnable()
     {
         if (_overlayCamera != null) _overlayCamera.enabled = true;
+        if (_alwaysVisibleWorldMenu && _viewCamera != null) EnableResultRendering();
     }
 
     private void OnDisable()
     {
         if (_overlayCamera != null) _overlayCamera.enabled = false;
+        if (_alwaysVisibleWorldMenu) RestoreResultRendering();
     }
 
     private void OnDestroy()
     {
-        if (_viewCamera != null) _viewCamera.cullingMask = _originalMask;
+        if (_alwaysVisibleWorldMenu) RestoreResultRendering();
+        else if (_viewCamera != null) _viewCamera.cullingMask = _originalMask;
         if (_overlayCamera != null) Destroy(_overlayCamera.gameObject);
+    }
+
+    private void EnableResultRendering()
+    {
+        if (_viewCamera == null || _resultMaskApplied) return;
+        _viewCamera.cullingMask &= ~(1 << ResultLayer);
+        // XR UI tests the ray interactor mask separately from the camera culling mask.
+        foreach (var ray in FindObjectsByType<XRRayInteractor>(FindObjectsSortMode.None))
+        {
+            if (ray.gameObject.scene != gameObject.scene) continue;
+            _rayMasks[ray] = ray.raycastMask;
+            ray.raycastMask |= 1 << ResultLayer;
+        }
+        _resultMaskApplied = true;
+    }
+
+    private void RestoreResultRendering()
+    {
+        if (!_resultMaskApplied) return;
+        if (_viewCamera != null)
+        {
+            if (_mainIncludedResultLayer) _viewCamera.cullingMask |= 1 << ResultLayer;
+            else _viewCamera.cullingMask &= ~(1 << ResultLayer);
+        }
+        foreach (var pair in _rayMasks) if (pair.Key != null) pair.Key.raycastMask = pair.Value;
+        _rayMasks.Clear();
+        _resultMaskApplied = false;
     }
 
 }

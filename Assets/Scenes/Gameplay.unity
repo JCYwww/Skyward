@@ -10016,6 +10016,8 @@ MonoBehaviour:
   maxFlightSpeed: 14
   horizontalResponsiveness: 2
   verticalResponsiveness: 2.5
+  turnAccelerationTime: 0.3
+  turnDecelerationTime: 0.35
   diveForwardSpeedMultiplier: 1.35
   diveSinkSpeed: -6
   diveVerticalResponsiveness: 4

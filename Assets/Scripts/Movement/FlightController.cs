@@ -15,6 +15,12 @@ public class FlightController : MonoBehaviour
     public float horizontalResponsiveness = 2.0f;
     public float verticalResponsiveness = 2.5f;
 
+    [Header("飛行轉向漸入／漸出（秒）")]
+    [Min(0.01f)] public float turnAccelerationTime = 0.3f;
+    [Min(0.01f)] public float turnDecelerationTime = 0.35f;
+    private float _currentYawRate, _yawRateVelocity;
+    public float CurrentYawRate => _currentYawRate;
+
     [Header("雙食指板機俯衝")]
     [Min(1f)] public float diveForwardSpeedMultiplier = 1.35f;
     public float diveSinkSpeed = -6f;
@@ -42,6 +48,7 @@ public class FlightController : MonoBehaviour
         turnSpeedDegPerSec = Mathf.Clamp(data.turnSpeed * 0.55f, 45f, 110f);
         glideSinkSpeed = -1f;
         maxFlightSpeed = Mathf.Max(glideCruiseSpeed * 1.5f, 10f);
+        ResetTurnSmoothing();
     }
 
     public void ApplyFlapImpulse(float strength)
@@ -56,9 +63,15 @@ public class FlightController : MonoBehaviour
     public void StepFlightPhysics(float rollInput, bool isDiving = false)
     {
         _rb.drag = _airDrag;
-        if (Mathf.Abs(rollInput) > 0.001f)
+        float targetYawRate = Mathf.Clamp(rollInput, -1f, 1f) * turnSpeedDegPerSec;
+        float smoothTime = Mathf.Abs(targetYawRate) < Mathf.Abs(_currentYawRate)
+            ? turnDecelerationTime : turnAccelerationTime;
+        _currentYawRate = Mathf.SmoothDamp(_currentYawRate, targetYawRate, ref _yawRateVelocity,
+            Mathf.Max(0.01f, smoothTime), Mathf.Infinity, Time.fixedDeltaTime);
+        if (targetYawRate == 0f && Mathf.Abs(_currentYawRate) < 0.01f) ResetTurnSmoothing();
+        if (Mathf.Abs(_currentYawRate) > 0.001f)
         {
-            float yawStep = rollInput * turnSpeedDegPerSec * Time.fixedDeltaTime;
+            float yawStep = _currentYawRate * Time.fixedDeltaTime;
             _rb.MoveRotation(_rb.rotation * Quaternion.Euler(0f, yawStep, 0f));
         }
 
@@ -76,6 +89,16 @@ public class FlightController : MonoBehaviour
         ClampSpeed();
 
         _rb.angularVelocity = new Vector3(0f, _rb.angularVelocity.y, 0f);
+    }
+
+    public void ResetTurnSmoothing()
+    {
+        _currentYawRate = _yawRateVelocity = 0f;
+    }
+
+    private void OnDisable()
+    {
+        ResetTurnSmoothing();
     }
 
     private Vector3 GetFlatForward()

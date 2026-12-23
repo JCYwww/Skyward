@@ -14,7 +14,7 @@
 - 開始每項前重新載入或重開Play，防止上一輪冷卻、終點_hasTriggered或結束旗標影響下一項。Inspector有時用空格顯示欄位名稱，例如currentHunger顯示Current Hunger。
 - 用齒輪／選單切Inspector Debug可看部分private欄位；C# Property未必直接顯示，應看實際序列化欄位和Log。不要假設Console可以直接輸入C#呼叫方法。
 - 先記錄SelectedBird與資料狀態；不要用PlayerPrefs.DeleteAll清理整個應用。正式完整回歸應保留預設數值，與人工設定的邊界測試分開。
-- 按鍵：WASD/方向鍵移動、J/L轉向、Space拍翅、E互動、Tab切HUD。VR：左搖桿移動、右搖桿轉向、左Trigger拍翅、左Grip緩降、右Primary/A互動。UI射線點擊的按鍵由XR UI輸入配置決定，不能把右A互動當成所有Button的點擊鍵。
+- 按鍵：WASD/方向鍵移動、J/L轉向、Space拍翅、E互動、Tab切HUD。VR：左搖桿移動、右搖桿轉向、左Trigger拍翅、雙Grip啟用拍翅及傾斜手勢、右Primary/A互動。UI射線點擊的按鍵由XR UI輸入配置決定，不能把右A互動當成所有Button的點擊鍵。
 
 ## 結果標記
 
@@ -180,21 +180,21 @@
 
 **出錯時檢查**：Canvas的TrackedDeviceGraphicRaycaster、當前EventSystem的XRUIInputModule、XR Ray Interactor UI設定／輸入、CanvasGroup與遮擋Image。世界Canvas可見不代表射線已接通。
 
-## [ ] V04 — VR移動與按鍵拍翅
+## [ ] V04 — VR移動與雙Grip按鍵拍翅
 
-**操作步驟**：保持兩手等高，測左搖桿前後左右、右搖桿左右；按一次左Trigger，按住，再放開重按；飛行時按住左Grip。
+**操作步驟**：測左搖桿移動、右搖桿轉向；依「都放開、只左、只右、雙Grip」四種狀態按左Trigger。
 
-**預期結果**：移動與轉向可用；Trigger每次按下只拍一次，按住不自動連拍；Grip期間Y速度被設成-0.35，放開回滑翔。
+**預期**：搖桿不受手勢門檻限制；僅雙Grip時Trigger按下邊緣拍一次。按住Trigger不連拍，舊左Grip緩降已取消。
 
-**出錯時檢查**：BirdController的LeftHand/RightHand裝置與CommonUsages；保持手等高，否則RollInput會優先於右搖桿。先確認裝置有追蹤、按鍵映射，不要一開始就改推力。
+**出錯檢查**：BirdController.ReadGripState、裝置gripButton、應用焦點；右搖桿放中避免把搖桿轉向誤認成手勢。
 
-## [ ] V05 — 手勢拍翅與轉向
+## [ ] V05 — 雙Grip手勢與釋放
 
-**操作步驟**：不用Trigger，雙手同時向下揮，等待至少0.25秒再揮；測單手揮與左右手高低差。
+**操作步驟**：按17號回報的四狀態表測揮手及傾斜；揮動中放開一側Grip，停止揮動後重握，再等待冷卻測一次。結算重玩後再測。
 
-**預期結果**：雙手向下超門檻才拍翅；單手不拍；左手高於右手向右轉，反之向左；手回等高停止手勢轉向。
+**預期**：僅雙Grip有效；任一放開停止手勢輸入但仍可滑翔；重握不會因舊資料假拍翅。單手揮動仍不構成雙手拍翅。
 
-**出錯時檢查**：FlightMotionDetector左右手應指Stabilized Transform；檢查localPosition變化、速度門檻1.2與冷卻0.25。原地靜止不能持續自動拍翅；按鍵可飛但手勢不行時優先查感測。
+**出錯檢查**：FlightMotionDetector.ResetMotion、手部Transform與門檻、BirdController輸入門檻；未通過前不先大改推力。
 
 ## [ ] V06 — VR互動與HUD操作
 
@@ -210,7 +210,7 @@
 
 **預期結果**：影像與頭部追蹤正常；UI可讀且不被裁掉／擋住；結算後頭顯仍能轉動。主觀眼高／大小不合理要記錄，不直接當已通過。
 
-**出錯時檢查**：保留既有BirdPlayer scale=0.1，檢查XR Origin父層與Camera Offset、近裁切及UI有效世界大小。VRMenuCanvas目前轉換為跟隨相機的World Space UI；轉頭跟隨是此版本行為。
+**出錯時檢查**：保留既有BirdPlayer scale=0.1，檢查XR Origin父層與Camera Offset、近裁切及UI有效世界大小。VRMenuCanvas會依初始視線定位後固定在場景內；轉頭可自然將面板移出視野，轉回應完整顯示。
 
 ## [ ] V08 — 完整真機回歸
 
@@ -257,3 +257,20 @@ Console或log第一個錯誤（含stack trace）：
 - [FlightMotionDetector.cs:26](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Movement/FlightMotionDetector.cs:26>)
 - [BirdEat.cs:24](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Survival/BirdEat.cs:24>)
 - [MissionManager.cs:197](<D:/Master/#Projects/Unity/VR class final/Skyward/Assets/Scripts/Gameplay/Mission/MissionManager.cs:197>)
+
+
+## [ ] V09 — 選角畫面斜切與跨場景手把回歸
+
+**步驟**：安裝包含16號修正的新APK；MainMenu→Start→CharacterSelect，先關閉Quest系統選單，再左右／上下轉頭。分別以左右手指向Pigeon／Sparrow並按Trigger，最後Next進Gameplay。另測Result返回MainMenu。
+
+**預期**：面板約2.4世界單位寬、初始位於前方2單位且不追著頭轉；沒有遠裁切斜切文字。兩手射線隨追蹤移動、可Hover／Click；角色鎖定不變。
+
+**排錯**：看VRMenuCanvas的layout／距離Log；確認兩手ActionBasedController不是空Action、InputActionManager有XRI Default資產；射線UI功能與EventSystem XRUIInputModule啟用。只在Quest系統介面開啟時無遊戲輸入，應先退出系統介面再判讀。
+
+## [ ] V10 — Gameplay頭顯HUD
+
+**操作步驟**：新APK從主選單進Gameplay，不按收合鍵；看三條生存值、轉頭、吃喝及碰撞，再結算重玩。
+
+**預期**：HUD可見、跟隨視野，值與Fill同步；重玩後重新初始化。選角完整面板維持固定場景模式。
+
+**出錯檢查**：Gameplay HUD的[VRMenuCanvas]應headLocked=True；HUDToggleController應呼叫PrepareHUD，Canvas.worldCamera、UI圖層與三個Fill參考有效。

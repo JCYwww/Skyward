@@ -1,3 +1,7 @@
+> **最新Gameplay修改**：[17_Gameplay_HUD_and_Grip_Fix.md](17_Gameplay_HUD_and_Grip_Fix.md)：HUD頭顯顯示與雙Grip手勢門檻；先前左Grip緩降規格已移除。
+
+> **最新選角VR修正**：[16_CharacterSelect_VR_Fix.md](16_CharacterSelect_VR_Fix.md)。已補處理原本就是World Space的Canvas與選角／結算控制器空綁定；先前「跟隨Camera」的描述已被本次固定場景面板取代。
+
 > 真機選單問題：[15_VR_Menu_Display_Fix.md](15_VR_Menu_Display_Fix.md)；驗收操作：[13_PlayMode_and_VR_Test_Checklist.md](13_PlayMode_and_VR_Test_Checklist.md)；填寫結果：[14_Test_Results.csv](14_Test_Results.csv)。
 
 > **修正後請先讀 [12_Fix_Report.md](12_Fix_Report.md)。** 下方分析／行號／驗證統計保留修正前記錄，不代表目前問題仍存在。

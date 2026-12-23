@@ -24,7 +24,8 @@ public class BirdController : MonoBehaviour
     private bool _testFlapRequested;
     private bool _previousTrigger;
     private Vector2 _moveStick, _turnStick;
-    private bool _slowDescent;
+    private bool _bothGripsHeld;
+    private bool _vrFlapRequested;
     private bool _isAirborne;
     private bool _isGroundedFallback;
 
@@ -43,8 +44,9 @@ public class BirdController : MonoBehaviour
         left.TryGetFeatureValue(CommonUsages.primary2DAxis, out _moveStick);
         right.TryGetFeatureValue(CommonUsages.primary2DAxis, out _turnStick);
         left.TryGetFeatureValue(CommonUsages.triggerButton, out bool trigger);
-        left.TryGetFeatureValue(CommonUsages.gripButton, out _slowDescent);
-        if (trigger && !_previousTrigger) _testFlapRequested = true;
+        ReadGripState(left, right);
+        if (_bothGripsHeld && trigger && !_previousTrigger) _vrFlapRequested = true;
+        if (!_bothGripsHeld) _vrFlapRequested = false;
         _previousTrigger = trigger;
         if (enableKeyboardTest && Input.GetKeyDown(KeyCode.Space))
         {
@@ -52,8 +54,25 @@ public class BirdController : MonoBehaviour
         }
     }
 
+    private void ReadGripState(InputDevice left, InputDevice right)
+    {
+        bool leftHeld = left.isValid && left.TryGetFeatureValue(CommonUsages.gripButton, out bool l) && l;
+        bool rightHeld = right.isValid && right.TryGetFeatureValue(CommonUsages.gripButton, out bool r) && r;
+        bool held = Application.isFocused && leftHeld && rightHeld;
+        if (held != _bothGripsHeld && _detector != null) _detector.ResetMotion();
+        _bothGripsHeld = held;
+        if (!held) _vrFlapRequested = false;
+    }
+
+    private void OnDisable()
+    {
+        _bothGripsHeld = _vrFlapRequested = _testFlapRequested = _previousTrigger = false;
+        if (_detector != null) _detector.ResetMotion();
+    }
+
     private void FixedUpdate()
     {
+        ReadGripState(InputDevices.GetDeviceAtXRNode(XRNode.LeftHand), InputDevices.GetDeviceAtXRNode(XRNode.RightHand));
         // 1. 地面偵測與手勢取樣
         bool isGrounded = false;
         if (_ground != null)
@@ -79,20 +98,22 @@ public class BirdController : MonoBehaviour
         bool hasFlap = false;
         float flapPower = 1f;
 
-        if (_detector.TryConsumeFlap(out float motionPower))
+        if (_bothGripsHeld && _detector.TryConsumeFlap(out float motionPower))
         {
             hasFlap = true;
             flapPower = motionPower;
         }
-        else if (_testFlapRequested)
+        else if ((_testFlapRequested && (!XRSettings.isDeviceActive || _bothGripsHeld)) || (_bothGripsHeld && _vrFlapRequested))
         {
             hasFlap = true;
             flapPower = 1f;
         }
         _testFlapRequested = false;
+        _vrFlapRequested = false;
 
         // 3. 取得轉向輸入（先讀手勢 Roll，沒傾斜則用 J / L 測試）
-        float turnInput = Mathf.Abs(_detector.RollInput) > 0.05f ? _detector.RollInput : (Mathf.Abs(_turnStick.x) > 0.15f ? _turnStick.x : 0f);
+        float gestureTurn = _bothGripsHeld ? _detector.RollInput : 0f;
+        float turnInput = Mathf.Abs(gestureTurn) > 0.05f ? gestureTurn : (Mathf.Abs(_turnStick.x) > 0.15f ? _turnStick.x : 0f);
         if (enableKeyboardTest && Mathf.Abs(turnInput) < 0.001f)
         {
             if (Input.GetKey(KeyCode.J)) turnInput = -1f;
@@ -136,8 +157,7 @@ public class BirdController : MonoBehaviour
         if (_isAirborne)
         {
             _flight.StepFlightPhysics(turnInput);
-            if (_slowDescent)
-                _rb.velocity = new Vector3(_rb.velocity.x, -0.35f, _rb.velocity.z);
+
         }
         else if (_ground != null)
         {

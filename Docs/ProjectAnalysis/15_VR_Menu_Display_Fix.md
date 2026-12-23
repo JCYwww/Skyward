@@ -1,3 +1,5 @@
+> **最新選角VR修正**：[16_CharacterSelect_VR_Fix.md](16_CharacterSelect_VR_Fix.md)。已補處理原本就是World Space的Canvas與選角／結算控制器空綁定；先前「跟隨Camera」的描述已被本次固定場景面板取代。
+
 # Skyward_4：只有城市、看不到開始選單
 
 ## 已確認的證據

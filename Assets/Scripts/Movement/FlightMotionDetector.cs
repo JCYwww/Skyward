@@ -23,6 +23,15 @@ public class FlightMotionDetector : MonoBehaviour
 
     public float RollInput { get; private set; } // -1 左轉 ~ +1 右轉
 
+    // Reset only motion history; keep the flap cooldown to prevent grip-toggle spam.
+    public void ResetMotion()
+    {
+        _initialized = false;
+        _sampleAvailable = false;
+        _leftDownSpeed = _rightDownSpeed = 0f;
+        RollInput = 0f;
+    }
+
     public void SampleMotion()
     {
         if (leftHand == null || rightHand == null)

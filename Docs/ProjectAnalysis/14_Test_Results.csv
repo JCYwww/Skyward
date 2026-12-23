@@ -24,3 +24,5 @@ V05,手勢拍翅與轉向,Not Run,,,,,,,
 V06,VR互動與HUD操作,Not Run,,,,,,,
 V07,追蹤、尺度與顯示,Not Run,,,,,,,
 V08,完整真機回歸,Not Run,,,,,,,
+V09,選角裁切與跨場景手把回歸,Not Run,,,,,,,見16號修正回報；須重新Build APK
+V10,Gameplay頭顯HUD與雙Grip回歸,Not Run,,,,,,,V04/V05規格更新，見17號回報

@@ -29,6 +29,7 @@ public class HUDToggleController : MonoBehaviour
 
     private void Awake()
     {
+        VRMenuCanvas.PrepareHUD(GetComponent<Canvas>());
         if (avatarButton != null)
             avatarButton.onClick.AddListener(ToggleUI);
 

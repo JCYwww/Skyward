@@ -27,6 +27,10 @@ public class BirdController : MonoBehaviour
     private bool _bothTriggersHeld;
     private bool _isAirborne;
     private bool _isGroundedFallback;
+    public bool IsAirborne => _isAirborne;
+    public event System.Action OnFlapped;
+    public event System.Action OnLanded;
+    public event System.Action<bool> OnAirborneChanged;
 
     private void Awake()
     {
@@ -73,10 +77,13 @@ public class BirdController : MonoBehaviour
         _bothGripsHeld = _bothTriggersHeld = _testFlapRequested = false;
         if (_detector != null) _detector.ResetMotion();
         if (_flight != null) _flight.ResetTurnSmoothing();
+        _isAirborne = false;
+        OnAirborneChanged?.Invoke(false);
     }
 
     private void FixedUpdate()
     {
+        bool wasAirborne = _isAirborne;
         ReadFlightButtons(InputDevices.GetDeviceAtXRNode(XRNode.LeftHand), InputDevices.GetDeviceAtXRNode(XRNode.RightHand));
         // 1. 地面偵測與手勢取樣
         bool isGrounded = false;
@@ -142,6 +149,7 @@ public class BirdController : MonoBehaviour
         if (hasFlap)
         {
             _flight.ApplyFlapImpulse(flapPower);
+            OnFlapped?.Invoke();
             _isAirborne = true;
         }
 
@@ -153,6 +161,12 @@ public class BirdController : MonoBehaviour
         else if (isGrounded && _rb.velocity.y <= 0.1f && !hasFlap)
         {
             _isAirborne = false;
+        }
+
+        if (wasAirborne != _isAirborne)
+        {
+            OnAirborneChanged?.Invoke(_isAirborne);
+            if (!_isAirborne) OnLanded?.Invoke();
         }
 
         var survival = GetComponent<SurvivalManager>();

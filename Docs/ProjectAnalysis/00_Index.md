@@ -1,3 +1,5 @@
+> **遊戲音效與音量**：[23_Gameplay_Audio.md](23_Gameplay_Audio.md)：隨機拍翅、進食、撞建築、落地、空中循環風聲與 Inspector 音量設定。
+
 > **結算永遠可見與飛行轉向平滑**：[22_Visible_Result_and_Smooth_Flight_Turn.md](22_Visible_Result_and_Smooth_Flight_Turn.md)：Pass／Fail 不被場景遮擋並保留射線互動、轉向漸入／漸出參數與驗收步驟。第 21 份文件中結算仍會被建築遮蔽的限制已由本次設計取代。
 
 > **結算互動、三分鐘耗損、雙板機俯衝**：[21_Result_Interaction_Survival_and_Dive.md](21_Result_Interaction_Survival_and_Dive.md)：Pass／Fail 移出頂層 HUD、兩鳥種約 180 秒耗盡飽食度與水量，以及 VR 驗收步驟。

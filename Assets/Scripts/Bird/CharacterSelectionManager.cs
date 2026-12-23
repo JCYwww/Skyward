@@ -44,6 +44,7 @@ public class CharacterSelectionManager : MonoBehaviour
 
     void Start()
     {
+        if (displayImage != null) VRMenuCanvas.Prepare(displayImage.GetComponentInParent<Canvas>());
         if (birds != null && birds.Length > 0)
         {
             SelectBird(0);
@@ -52,7 +53,7 @@ public class CharacterSelectionManager : MonoBehaviour
 
     public void SelectBird(int index)
     {
-        if (birds == null || index < 0 || index >= birds.Length)
+        if (birds == null || index < 0 || index >= birds.Length || index > 1)
             return;
 
         selectedBird = index;
@@ -71,7 +72,7 @@ public class CharacterSelectionManager : MonoBehaviour
 
     public void Next()
     {
-        if (selectedBird < 0) return;
+        if (selectedBird < 0 || selectedBird > 1) return;
 
         PlayerPrefs.SetInt("SelectedBird", selectedBird);
         PlayerPrefs.SetString("SelectedBirdName", birds[selectedBird].birdName);

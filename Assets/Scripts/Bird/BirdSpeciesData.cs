@@ -11,7 +11,7 @@ public class BirdSpeciesData : ScriptableObject
 
     [Header("生存數值設定")]
     [Min(1f)] public float maxHunger = 100f;
-    [Min(0f)] public float hungerDrainPerSecond = 1.5f;
+    [Min(0f)] public float hungerDrainPerSecond = 100f / 180f;
     [Min(0.1f)] public float eatRestoreMultiplier = 1f;
     [Min(1)] public int missionCountMultiplier = 1;
 
@@ -22,7 +22,7 @@ public class BirdSpeciesData : ScriptableObject
 
     [Header("操控與手感差異")]
     [Min(0.1f)] public float turnSpeed = 120f;           // 轉向速度（度/秒）：Sparrow 可設較高
-    [Range(0.1f, 2f)] public float hopImpulseMultiplier = 1f; // 地面跳躍/彈跳感：Sparrow 可較高
+    [Range(0.1f, 2f)] public float hopImpulseMultiplier = 1f; // 地面加減速反應：Sparrow 可較高
     [Range(0.2f, 2f)] public float glideDrainMultiplier = 1f; // 滑翔耗能倍率：Pigeon 可較省力
     [Range(0.1f, 1f)] public float airDrag = 0.4f;            // 空中減速/煞車感
 }

@@ -51577,7 +51577,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enableKeyboardTest: 1
-  takeoffAltitudeThreshold: 1.45
   fallbackWalkSpeed: 3
   fallbackTurnSpeed: 45
   fallbackGroundCheckDistance: 1.15

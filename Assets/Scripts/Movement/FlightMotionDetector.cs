@@ -17,15 +17,28 @@ public class FlightMotionDetector : MonoBehaviour
     private Vector3 _prevLeftPos;
     private Vector3 _prevRightPos;
     private bool _initialized;
+    private float _leftDownSpeed, _rightDownSpeed;
+    private bool _sampleAvailable;
     private float _lastFlapTime = -10f;
 
     public float RollInput { get; private set; } // -1 左轉 ~ +1 右轉
+
+    // Reset only motion history; keep the flap cooldown to prevent grip-toggle spam.
+    public void ResetMotion()
+    {
+        _initialized = false;
+        _sampleAvailable = false;
+        _leftDownSpeed = _rightDownSpeed = 0f;
+        RollInput = 0f;
+    }
 
     public void SampleMotion()
     {
         if (leftHand == null || rightHand == null)
         {
             RollInput = 0f;
+            _initialized = false;
+            _sampleAvailable = false;
             return;
         }
 
@@ -46,6 +59,10 @@ public class FlightMotionDetector : MonoBehaviour
         float rawRoll = Mathf.Clamp(diff / Mathf.Max(rollHeightRange, 0.01f), -1f, 1f);
         RollInput = Mathf.Abs(rawRoll) < rollDeadZone ? 0f : rawRoll;
 
+        float dt = Mathf.Max(Time.fixedDeltaTime, 0.0001f);
+        _leftDownSpeed = (_prevLeftPos.y - lPos.y) / dt;
+        _rightDownSpeed = (_prevRightPos.y - rPos.y) / dt;
+        _sampleAvailable = true;
         _prevLeftPos = lPos;
         _prevRightPos = rPos;
     }
@@ -55,9 +72,10 @@ public class FlightMotionDetector : MonoBehaviour
         power = 0f;
         if (leftHand == null || rightHand == null || !_initialized) return false;
 
-        float dt = Mathf.Max(Time.fixedDeltaTime, 0.0001f);
-        float leftDownSpeed = (_prevLeftPos.y - leftHand.localPosition.y) / dt;
-        float rightDownSpeed = (_prevRightPos.y - rightHand.localPosition.y) / dt;
+        if (!_sampleAvailable) return false;
+        _sampleAvailable = false;
+        float leftDownSpeed = _leftDownSpeed;
+        float rightDownSpeed = _rightDownSpeed;
 
         bool bothDown = leftDownSpeed >= flapDownSpeedThreshold && rightDownSpeed >= flapDownSpeedThreshold;
         if (bothDown && Time.time - _lastFlapTime >= flapCooldown)

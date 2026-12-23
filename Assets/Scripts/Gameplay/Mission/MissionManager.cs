@@ -40,6 +40,13 @@ public class MissionManager : MonoBehaviour
     public bool IsMissionCompleted => isMissionCompleted;
     public bool IsGameEnded => isGameEnded;
 
+    // Each line on the mission panel has its own completion condition.
+    public bool IsFoodTaskCompleted => currentFoodCount >= targetFoodCount;
+    public bool HasReachedGoal { get; private set; }
+    public bool HasBuildingCollisionDamage { get; private set; }
+    public bool IsAvoidBuildingsTaskCompleted => HasReachedGoal && !HasBuildingCollisionDamage;
+    public event Action OnTaskStatusChanged;
+
     public event Action<int, int> OnFoodMissionUpdated;
     public event Action<int> OnZoneVisited;
     public event Action OnMissionCompleted;
@@ -60,7 +67,10 @@ public class MissionManager : MonoBehaviour
             birdEat.OnFoodEaten += HandleFoodEaten;
 
         if (survivalManager != null)
+        {
             survivalManager.OnStarved += HandleStarved;
+            survivalManager.OnDamageTaken += HandleDamageTaken;
+        }
     }
 
     private void OnDisable()
@@ -71,12 +81,16 @@ public class MissionManager : MonoBehaviour
             birdEat.OnFoodEaten -= HandleFoodEaten;
 
         if (survivalManager != null)
+        {
             survivalManager.OnStarved -= HandleStarved;
+            survivalManager.OnDamageTaken -= HandleDamageTaken;
+        }
     }
 
     private void Start()
     {
         OnFoodMissionUpdated?.Invoke(currentFoodCount, targetFoodCount);
+        OnTaskStatusChanged?.Invoke();
     }
 
     private void Update()
@@ -95,15 +109,11 @@ public class MissionManager : MonoBehaviour
     {
         if (isGameEnded || food == null) return;
 
-        if (survivalManager != null)
-        {
-            float restore = food.HungerRestore > 0f ? food.HungerRestore : 20f;
-            survivalManager.RestoreHunger(restore);
-        }
 
-        currentFoodCount += Mathf.Max(1, food.MissionCountValue);
+        currentFoodCount += Mathf.Max(1, food.MissionCountValue) * (survivalManager != null ? survivalManager.MissionCountMultiplier : 1);
         Debug.Log($"[任務進度] 收集食物: {currentFoodCount}/{targetFoodCount}");
         OnFoodMissionUpdated?.Invoke(currentFoodCount, targetFoodCount);
+        OnTaskStatusChanged?.Invoke();
 
         if (!isMissionCompleted && currentFoodCount >= targetFoodCount)
         {
@@ -132,16 +142,25 @@ public class MissionManager : MonoBehaviour
     {
         if (isGameEnded) return;
 
+        HasReachedGoal = true;
         isMissionCompleted = true;
+        OnTaskStatusChanged?.Invoke();
         Debug.Log($"[任務結算] 抵達終點區域：{zoneId}");
         OnMissionCompleted?.Invoke();
         EndGame("ReachGoal");
     }
 
+    private void HandleDamageTaken(float amount, string reason)
+    {
+        if (isGameEnded || reason != "Collision" || amount <= 0f) return;
+        HasBuildingCollisionDamage = true;
+        OnTaskStatusChanged?.Invoke();
+    }
+
     private void HandleStarved()
     {
         if (isGameEnded) return;
-        EndGame("Starved");
+        EndGame(survivalManager != null ? survivalManager.DeathReason : "Starved");
     }
 
     public int GetPreviewStars(string reason) => CalculateStars(reason);
@@ -154,8 +173,32 @@ public class MissionManager : MonoBehaviour
         Debug.Log($"遊戲結束，原因：{reason}，收集食物：{currentFoodCount}/{targetFoodCount}");
 
         // 先算星並寫入 PlayerPrefs，再通知 Overlay，避免讀到上一局舊值
+        StopGameplay();
         SaveResultAndLoadScene(reason);
         OnGameEnded?.Invoke(reason);
+    }
+
+    public static void ClearResult()
+    {
+        foreach (string key in new[] { ResultReasonKey, ResultFoodCountKey, ResultTargetFoodKey, ResultStarsKey })
+            PlayerPrefs.DeleteKey(key);
+        PlayerPrefs.Save();
+    }
+
+    private void StopGameplay()
+    {
+        foreach (var component in FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))
+        {
+            if (component.gameObject.scene != gameObject.scene) continue;
+            if (component is BirdController || component is BirdEat || component is SurvivalManager || component is FoodSpawner || component is EatPromptUI)
+                component.enabled = false;
+        }
+        if (survivalManager != null && survivalManager.TryGetComponent<Rigidbody>(out var body))
+        {
+            body.velocity = Vector3.zero;
+            body.angularVelocity = Vector3.zero;
+            body.isKinematic = true;
+        }
     }
 
     private void SaveResultAndLoadScene(string reason)
@@ -172,10 +215,7 @@ public class MissionManager : MonoBehaviour
         if (!loadResultSceneOnEnd || string.IsNullOrEmpty(resultSceneName)) return;
 
         Time.timeScale = 1f;
-        if (loadSceneDelay <= 0f)
-            SceneManager.LoadScene(resultSceneName);
-        else
-            Invoke(nameof(LoadResultSceneNow), loadSceneDelay);
+        Invoke(nameof(LoadResultSceneNow), Mathf.Max(0.01f, loadSceneDelay));
     }
 
     private int CalculateStars(string reason)
@@ -183,10 +223,9 @@ public class MissionManager : MonoBehaviour
         bool isPass = reason == "MissionComplete" || reason == "ReachGoal";
         if (!isPass) return 0;
 
-        if (targetFoodCount <= 0) return 3;
-        float ratio = (float)currentFoodCount / targetFoodCount;
-        if (ratio >= 1f) return 3;
-        if (ratio >= 0.66f) return 2;
+        float health = survivalManager != null ? survivalManager.HealthNormalized : 1f;
+        if (health >= 0.66f) return 3;
+        if (health >= 0.33f) return 2;
         return 1;
     }
 

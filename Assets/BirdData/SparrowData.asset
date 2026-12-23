@@ -15,7 +15,7 @@ MonoBehaviour:
   speciesId: sparrow
   displayName: "\u9EBB\u96C0"
   maxHunger: 90
-  hungerDrainPerSecond: 1.6
+  hungerDrainPerSecond: 0.500000000
   eatRestoreMultiplier: 1
   missionCountMultiplier: 1
   groundMoveSpeed: 2
@@ -23,5 +23,5 @@ MonoBehaviour:
   flapImpulse: 5.4
   turnSpeed: 135
   hopImpulseMultiplier: 1.15
-  glideDrainMultiplier: 1.15
+  glideDrainMultiplier: 1
   airDrag: 0.55

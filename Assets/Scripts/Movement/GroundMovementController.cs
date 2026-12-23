@@ -37,11 +37,13 @@ public class GroundMovementController : MonoBehaviour
     public void CheckGround()
     {
         // 稍微往上抬一點再往下打射線，避免貼地太緊時漏判
-        Vector3 origin = transform.position + Vector3.up * 0.1f;
+        Collider body = GetComponent<Collider>();
+        Vector3 origin = body != null ? body.bounds.center : transform.position;
+        float distance = body != null ? body.bounds.extents.y + 0.05f : groundCheckDistance;
         IsGrounded = Physics.Raycast(
             origin,
             Vector3.down,
-            groundCheckDistance + 0.1f,
+            distance,
             groundLayer,
             QueryTriggerInteraction.Ignore
         );
@@ -53,6 +55,7 @@ public class GroundMovementController : MonoBehaviour
     /// </summary>
     public void StepGroundMovement(Vector2 moveInput, float turnInput)
     {
+        _rb.drag = 0f;
         // 1. 地面轉向
         if (Mathf.Abs(turnInput) > 0.001f)
         {
@@ -79,7 +82,8 @@ public class GroundMovementController : MonoBehaviour
         float rate = desiredMove.sqrMagnitude > 0.001f ? moveAcceleration : stopDeceleration;
         Vector3 nextHorizVel = Vector3.Lerp(currentHorizVel, targetHorizVel, rate * Time.fixedDeltaTime);
 
-        // 保留原本 Y 軸速度，避免把落地貼合蓋掉
+        if (IsGrounded && currentVel.y <= 0f) currentVel.y = -0.1f;
+        // Preserve vertical motion; airborne motion is handled by FlightController.
         _rb.velocity = new Vector3(nextHorizVel.x, currentVel.y, nextHorizVel.z);
     }
 }

@@ -10,12 +10,12 @@ public class SurvivalManager : MonoBehaviour
     [Header("缺水值（Well-fed）")]
     [SerializeField] private float maxHydration = 100f;
     [SerializeField] private float currentHydration = 100f;
-    [SerializeField] private float hydrationDrainPerSecond = 1.0f;
+    [SerializeField] private float hydrationDrainPerSecond = 100f / 180f;
 
     [Header("飢餓／飽食度（Physical strength）")]
     [SerializeField] private float maxHunger = 100f;
     [SerializeField] private float currentHunger = 100f;
-    [SerializeField] private float hungerDrainPerSecond = 1.5f;
+    [SerializeField] private float hungerDrainPerSecond = 100f / 180f;
 
     [Header("缺水／飢餓扣血速率")]
     [SerializeField] private float starvationDamagePerSecond = 5f;
@@ -27,6 +27,11 @@ public class SurvivalManager : MonoBehaviour
     [Header("狀態")]
     [SerializeField] private bool isAlive = true;
     [SerializeField] private float survivalTime;
+
+    public string DeathReason { get; private set; } = "Starved";
+    public float EatRestoreMultiplier => speciesData != null ? speciesData.eatRestoreMultiplier : 1f;
+    public int MissionCountMultiplier => speciesData != null ? speciesData.missionCountMultiplier : 1;
+    private float _hungerMultiplier = 1f, _hydrationMultiplier = 1f;
 
     public float CurrentHealth => currentHealth;
     public float MaxHealth => maxHealth;
@@ -47,6 +52,7 @@ public class SurvivalManager : MonoBehaviour
     public event Action<float, float> OnHydrationChanged;
     public event Action<float, float> OnHungerChanged;
     public event Action OnStarved;
+    public event Action<float, string> OnDamageTaken;
 
     private void Start()
     {
@@ -68,29 +74,32 @@ public class SurvivalManager : MonoBehaviour
 
         survivalTime += Time.deltaTime;
 
-        DrainHydration(hydrationDrainPerSecond * Time.deltaTime);
-        DrainHunger(hungerDrainPerSecond * Time.deltaTime);
+        DrainHydration(hydrationDrainPerSecond * _hydrationMultiplier * Time.deltaTime);
+        DrainHunger(hungerDrainPerSecond * _hungerMultiplier * Time.deltaTime);
 
         if (currentHunger <= 0f)
         {
-            DamageHealth(starvationDamagePerSecond * Time.deltaTime);
+            DamageHealth(starvationDamagePerSecond * Time.deltaTime, "Starved");
         }
 
         if (currentHydration <= 0f)
         {
-            DamageHealth(dehydrationDamagePerSecond * Time.deltaTime);
+            DamageHealth(dehydrationDamagePerSecond * Time.deltaTime, "Dehydrated");
         }
     }
 
-    public void DamageHealth(float amount)
+    public void DamageHealth(float amount, string reason = "Collision")
     {
         if (!isAlive || amount <= 0f) return;
 
+        float previousHealth = currentHealth;
         currentHealth = Mathf.Max(0f, currentHealth - amount);
+        OnDamageTaken?.Invoke(previousHealth - currentHealth, reason);
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
         if (currentHealth <= 0f)
         {
+            DeathReason = reason;
             isAlive = false;
             OnStarved?.Invoke();
         }
@@ -138,12 +147,12 @@ public class SurvivalManager : MonoBehaviour
 
     public void SetHungerDrainMultiplier(float multiplier)
     {
-        hungerDrainPerSecond = Mathf.Max(0f, hungerDrainPerSecond * multiplier);
+        _hungerMultiplier = Mathf.Max(0f, multiplier);
     }
 
     public void SetHydrationDrainMultiplier(float multiplier)
     {
-        hydrationDrainPerSecond = Mathf.Max(0f, hydrationDrainPerSecond * multiplier);
+        _hydrationMultiplier = Mathf.Max(0f, multiplier);
     }
 
     public void ApplySpeciesData(BirdSpeciesData data, bool resetStats = true)
@@ -160,6 +169,8 @@ public class SurvivalManager : MonoBehaviour
             currentHydration = maxHydration;
             currentHealth = maxHealth;
         }
+        currentHunger = Mathf.Clamp(currentHunger, 0f, maxHunger);
+        NotifyAll();
     }
 
     private void NotifyAll()

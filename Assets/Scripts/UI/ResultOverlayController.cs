@@ -10,6 +10,7 @@ public class ResultOverlayController : MonoBehaviour
 
     [Header("Overlay 根節點與面板")]
     [SerializeField] private GameObject overlayRoot;     // 預設關閉
+    [SerializeField] private GameObject gameplayHUD;
     [SerializeField] private GameObject backgroundObject;
     [SerializeField] private GameObject passObject;
     [SerializeField] private GameObject fallObject;
@@ -43,10 +44,10 @@ public class ResultOverlayController : MonoBehaviour
     private void HandleGameEnded(string reason)
     {
         // 1. 停用玩法物件與互動元件
-        foreach (var go in gameplayObjectsToDisable)
+        foreach (var go in gameplayObjectsToDisable ?? System.Array.Empty<GameObject>())
             if (go != null) go.SetActive(false);
 
-        foreach (var b in behavioursToDisable)
+        foreach (var b in behavioursToDisable ?? System.Array.Empty<Behaviour>())
             if (b != null) b.enabled = false;
 
         // 2. 直接向 MissionManager 取當局星星數（找不到才 fallback 讀 PlayerPrefs）
@@ -69,7 +70,12 @@ public class ResultOverlayController : MonoBehaviour
 
         // 3. 顯示 Overlay
         if (overlayRoot != null)
+        {
+            VRMenuCanvas.PrepareWorldMenu(overlayRoot.GetComponent<Canvas>());
             overlayRoot.SetActive(true);
+            if (gameplayHUD != null && !overlayRoot.transform.IsChildOf(gameplayHUD.transform))
+                gameplayHUD.SetActive(false);
+        }
 
         Debug.Log($"[Overlay] reason={reason}, stars={activeStars}, root={overlayRoot?.name}, bg={backgroundObject?.activeSelf}, pass={passObject?.activeSelf}, fall={fallObject?.activeSelf}");
     }

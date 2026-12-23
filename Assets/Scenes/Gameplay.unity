@@ -9954,6 +9954,7 @@ MonoBehaviour:
   autoEatOnTrigger: 0
   eatKey: 101
   drinkMaxDistance: 4
+  eatMaxDistance: 0.6
   promptRadius: 8
   scanInterval: 0.15
   interactLayerMask:
@@ -9992,7 +9993,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enableKeyboardTest: 1
-  takeoffAltitudeThreshold: 1.45
   fallbackWalkSpeed: 3
   fallbackTurnSpeed: 45
   fallbackGroundCheckDistance: 1.15
@@ -10016,6 +10016,11 @@ MonoBehaviour:
   maxFlightSpeed: 14
   horizontalResponsiveness: 2
   verticalResponsiveness: 2.5
+  turnAccelerationTime: 0.3
+  turnDecelerationTime: 0.35
+  diveForwardSpeedMultiplier: 1.35
+  diveSinkSpeed: -6
+  diveVerticalResponsiveness: 4
 --- !u!114 &141630502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10152,10 +10157,10 @@ MonoBehaviour:
   currentHealth: 100
   maxHydration: 100
   currentHydration: 100
-  hydrationDrainPerSecond: 1
+  hydrationDrainPerSecond: 0.555555556
   maxHunger: 100
   currentHunger: 100
-  hungerDrainPerSecond: 2.5
+  hungerDrainPerSecond: 0.555555556
   starvationDamagePerSecond: 5
   dehydrationDamagePerSecond: 5
   speciesData: {fileID: 0}
@@ -14975,11 +14980,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 587e5a89e3639aa4cb82ba004982b648, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  missionManager: {fileID: 1888256055}
-  survivalManager: {fileID: 141630507}
-  resultOverlayRoot: {fileID: 670425001}
-  behavioursToEnable: []
-  reloadCurrentScene: 1
 --- !u!4 &205609822
 Transform:
   m_ObjectHideFlags: 0
@@ -23897,9 +23897,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1585875130647480, guid: b237287092cb91448883e3245fd45ca7, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 315720331}
-    - targetCorrespondingSourceObject: {fileID: 1585875130647480, guid: b237287092cb91448883e3245fd45ca7, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 315720330}
   m_SourcePrefab: {fileID: 100100000, guid: b237287092cb91448883e3245fd45ca7, type: 3}
 --- !u!4 &315720326 stripped
@@ -23908,24 +23905,6 @@ Transform:
   m_PrefabInstance: {fileID: 315720325}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &315720330
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 301165039}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e4634597e176f149bd5151764dce6b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damagePerHit: 15
-  minImpactSpeed: 2
-  hitCooldown: 1
-  scaleBySpeed: 1
-  requirePlayerTag: 0
-  playerTag: Player
---- !u!114 &315720331
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -30180,12 +30159,6 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1734950044822026, guid: ab5a4d08f4ac88f4caf74d5526dbd54b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1660489203}
-    - targetCorrespondingSourceObject: {fileID: 1734950044822026, guid: ab5a4d08f4ac88f4caf74d5526dbd54b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1660489202}
     - targetCorrespondingSourceObject: {fileID: 1734950044822026, guid: ab5a4d08f4ac88f4caf74d5526dbd54b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1660489201}
@@ -37707,6 +37680,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   missionManager: {fileID: 1888256055}
   overlayRoot: {fileID: 670425001}
+  gameplayHUD: {fileID: 1039475243}
   backgroundObject: {fileID: 1903403135}
   passObject: {fileID: 2006480435}
   fallObject: {fileID: 844652714}
@@ -37716,7 +37690,11 @@ MonoBehaviour:
   - {fileID: 955231559}
   gameplayObjectsToDisable: []
   behavioursToDisable:
-  - {fileID: 772487809}
+  - {fileID: 141630498}
+  - {fileID: 141630500}
+  - {fileID: 141630507}
+  - {fileID: 772487811}
+  - {fileID: 824370423}
 --- !u!4 &514927646
 Transform:
   m_ObjectHideFlags: 0
@@ -47640,12 +47618,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1215413189062718, guid: cb88af5ac7cab444fba90fe60546b4af, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1127722224}
-    - targetCorrespondingSourceObject: {fileID: 1215413189062718, guid: cb88af5ac7cab444fba90fe60546b4af, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1127722223}
-    - targetCorrespondingSourceObject: {fileID: 1215413189062718, guid: cb88af5ac7cab444fba90fe60546b4af, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1127722222}
   m_SourcePrefab: {fileID: 100100000, guid: cb88af5ac7cab444fba90fe60546b4af, type: 3}
 --- !u!4 &661898177 stripped
@@ -48170,8 +48142,8 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 670425001}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 15}
-  m_LocalScale: {x: 1.5181451, y: 1.5181451, z: 1.5181451}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1903403136}
@@ -48181,11 +48153,11 @@ RectTransform:
   - {fileID: 692446475}
   - {fileID: 955231562}
   - {fileID: 1240318111}
-  m_Father: {fileID: 1039475247}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 1005, y: 453}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 800, y: 600}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &670425003
@@ -53149,9 +53121,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1215413189062718, guid: cb88af5ac7cab444fba90fe60546b4af, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1542198493}
-    - targetCorrespondingSourceObject: {fileID: 1215413189062718, guid: cb88af5ac7cab444fba90fe60546b4af, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1542198492}
   m_SourcePrefab: {fileID: 100100000, guid: cb88af5ac7cab444fba90fe60546b4af, type: 3}
 --- !u!4 &742940416 stripped
@@ -54828,7 +54797,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 772487807}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -54874,8 +54843,8 @@ MonoBehaviour:
   birdEat: {fileID: 141630498}
   promptPanel: {fileID: 1302882443}
   promptText: {fileID: 818326391}
-  foodFormat: 'Press [E] to eat '
-  waterFormat: Press [E] to drink
+  foodFormat: 'Press [E / Right A] to eat '
+  waterFormat: Press [E / Right A] to drink
 --- !u!1 &773868824 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1952001466851510, guid: bfb7e193cf41736499d65d79aff148fb, type: 3}
@@ -56560,6 +56529,7 @@ GameObject:
   - component: {fileID: 802484879}
   - component: {fileID: 802484881}
   - component: {fileID: 802484880}
+  - component: {fileID: 802484882}
   m_Layer: 5
   m_Name: map
   m_TagString: Untagged
@@ -56574,7 +56544,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 802484878}
-  m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -114}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 1
@@ -56584,11 +56554,11 @@ RectTransform:
   - {fileID: 518292930}
   - {fileID: 1093303930}
   m_Father: {fileID: 944097939}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -755, y: 54}
-  m_SizeDelta: {x: 216.5118, y: 194.33}
+  m_SizeDelta: {x: 194.33, y: 216.5118}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &802484880
 MonoBehaviour:
@@ -57607,7 +57577,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Press [E] to eat / drink
+  m_text: Press [E / Right A] to eat / drink
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -61697,19 +61667,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 871020573}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: GameStartMenu, Assembly-CSharp
-        m_MethodName: StartGame
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &871020573
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72884,6 +72842,7 @@ GameObject:
   - component: {fileID: 1039475245}
   - component: {fileID: 1039475244}
   - component: {fileID: 1039475248}
+  - component: {fileID: 1039475249}
   m_Layer: 5
   m_Name: HUD Canvas
   m_TagString: Untagged
@@ -72967,7 +72926,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 772487808}
-  - {fileID: 670425002}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -73005,6 +72963,8 @@ MonoBehaviour:
   uiRootsToToggle:
   - {fileID: 944097938}
   behavioursToDisableWhenHidden: []
+  hudDistance: 1.2
+  hudWorldWidth: 1.8
   startVisible: 1
 --- !u!1001 &1041853790
 PrefabInstance:
@@ -73140,9 +73100,6 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1317658239629944, guid: 922b04fc03609ef4b9129cb49ae13cf0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1322898374}
     - targetCorrespondingSourceObject: {fileID: 1317658239629944, guid: 922b04fc03609ef4b9129cb49ae13cf0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1322898373}
@@ -75517,9 +75474,6 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1215413189062718, guid: cb88af5ac7cab444fba90fe60546b4af, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1601588380}
     - targetCorrespondingSourceObject: {fileID: 1215413189062718, guid: cb88af5ac7cab444fba90fe60546b4af, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1601588379}
@@ -78455,42 +78409,6 @@ GameObject:
   m_PrefabInstance: {fileID: 661898176}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1127722222
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1127722218}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e4634597e176f149bd5151764dce6b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damagePerHit: 15
-  minImpactSpeed: 2
-  hitCooldown: 1
-  scaleBySpeed: 1
-  requirePlayerTag: 0
-  playerTag: Player
---- !u!114 &1127722223
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1127722218}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e4634597e176f149bd5151764dce6b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damagePerHit: 15
-  minImpactSpeed: 2
-  hitCooldown: 1
-  scaleBySpeed: 1
-  requirePlayerTag: 0
-  playerTag: Player
---- !u!114 &1127722224
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -85364,9 +85282,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1952001466851510, guid: bfb7e193cf41736499d65d79aff148fb, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1227019203}
-    - targetCorrespondingSourceObject: {fileID: 1952001466851510, guid: bfb7e193cf41736499d65d79aff148fb, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1227019202}
   m_SourcePrefab: {fileID: 100100000, guid: bfb7e193cf41736499d65d79aff148fb, type: 3}
 --- !u!4 &1227019198 stripped
@@ -85375,24 +85290,6 @@ Transform:
   m_PrefabInstance: {fileID: 1227019197}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1227019202
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 513001587}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e4634597e176f149bd5151764dce6b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damagePerHit: 15
-  minImpactSpeed: 2
-  hitCooldown: 1
-  scaleBySpeed: 1
-  requirePlayerTag: 0
-  playerTag: Player
---- !u!114 &1227019203
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -92583,24 +92480,6 @@ GameObject:
   m_PrefabInstance: {fileID: 1044840071}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1322898373
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1322898369}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e4634597e176f149bd5151764dce6b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damagePerHit: 15
-  minImpactSpeed: 2
-  hitCooldown: 1
-  scaleBySpeed: 1
-  requirePlayerTag: 0
-  playerTag: Player
---- !u!114 &1322898374
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -103102,12 +102981,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1031486620785512, guid: c27393c176c111f40b319030144136d3, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1464925018}
-    - targetCorrespondingSourceObject: {fileID: 1031486620785512, guid: c27393c176c111f40b319030144136d3, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1464925017}
-    - targetCorrespondingSourceObject: {fileID: 1031486620785512, guid: c27393c176c111f40b319030144136d3, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1464925016}
   m_SourcePrefab: {fileID: 100100000, guid: c27393c176c111f40b319030144136d3, type: 3}
 --- !u!4 &1464925012 stripped
@@ -103116,42 +102989,6 @@ Transform:
   m_PrefabInstance: {fileID: 1464925011}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1464925016
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1426549813}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e4634597e176f149bd5151764dce6b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damagePerHit: 15
-  minImpactSpeed: 2
-  hitCooldown: 1
-  scaleBySpeed: 1
-  requirePlayerTag: 0
-  playerTag: Player
---- !u!114 &1464925017
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1426549813}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e4634597e176f149bd5151764dce6b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damagePerHit: 15
-  minImpactSpeed: 2
-  hitCooldown: 1
-  scaleBySpeed: 1
-  requirePlayerTag: 0
-  playerTag: Player
---- !u!114 &1464925018
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -107683,24 +107520,6 @@ MonoBehaviour:
   scaleBySpeed: 1
   requirePlayerTag: 0
   playerTag: Player
---- !u!114 &1542198493
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1542198488}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e4634597e176f149bd5151764dce6b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damagePerHit: 15
-  minImpactSpeed: 2
-  hitCooldown: 1
-  scaleBySpeed: 1
-  requirePlayerTag: 0
-  playerTag: Player
 --- !u!1 &1542546661 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1317658239629944, guid: 922b04fc03609ef4b9129cb49ae13cf0, type: 3}
@@ -111635,12 +111454,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1829935911855672, guid: 7f76863629d4c4041b8ac5413ffc8115, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1592493270}
-    - targetCorrespondingSourceObject: {fileID: 1829935911855672, guid: 7f76863629d4c4041b8ac5413ffc8115, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1592493269}
-    - targetCorrespondingSourceObject: {fileID: 1829935911855672, guid: 7f76863629d4c4041b8ac5413ffc8115, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1592493268}
   m_SourcePrefab: {fileID: 100100000, guid: 7f76863629d4c4041b8ac5413ffc8115, type: 3}
 --- !u!4 &1592493264 stripped
@@ -111649,42 +111462,6 @@ Transform:
   m_PrefabInstance: {fileID: 1592493263}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1592493268
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1430317703}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e4634597e176f149bd5151764dce6b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damagePerHit: 15
-  minImpactSpeed: 2
-  hitCooldown: 1
-  scaleBySpeed: 1
-  requirePlayerTag: 0
-  playerTag: Player
---- !u!114 &1592493269
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1430317703}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e4634597e176f149bd5151764dce6b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damagePerHit: 15
-  minImpactSpeed: 2
-  hitCooldown: 1
-  scaleBySpeed: 1
-  requirePlayerTag: 0
-  playerTag: Player
---- !u!114 &1592493270
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -112086,24 +111863,6 @@ GameObject:
   m_PrefabInstance: {fileID: 1085338614}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1601588379
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1601588375}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e4634597e176f149bd5151764dce6b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damagePerHit: 15
-  minImpactSpeed: 2
-  hitCooldown: 1
-  scaleBySpeed: 1
-  requirePlayerTag: 0
-  playerTag: Player
---- !u!114 &1601588380
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -115915,42 +115674,6 @@ GameObject:
   m_PrefabInstance: {fileID: 399062081}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1660489201
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1660489197}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e4634597e176f149bd5151764dce6b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damagePerHit: 15
-  minImpactSpeed: 2
-  hitCooldown: 1
-  scaleBySpeed: 1
-  requirePlayerTag: 0
-  playerTag: Player
---- !u!114 &1660489202
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1660489197}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e4634597e176f149bd5151764dce6b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damagePerHit: 15
-  minImpactSpeed: 2
-  hitCooldown: 1
-  scaleBySpeed: 1
-  requirePlayerTag: 0
-  playerTag: Player
---- !u!114 &1660489203
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -132972,7 +132695,6 @@ GameObject:
   - component: {fileID: 1928632450}
   - component: {fileID: 1928632452}
   - component: {fileID: 1928632451}
-  - component: {fileID: 1928632453}
   m_Layer: 5
   m_Name: Health Bar
   m_TagString: Untagged
@@ -133039,24 +132761,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1928632449}
   m_CullTransparentMesh: 1
---- !u!114 &1928632453
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1928632449}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e628e4779f2c32b4394509f557a63396, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  survivalManager: {fileID: 0}
-  healthFill: {fileID: 0}
-  hydrationFill: {fileID: 0}
-  hungerFill: {fileID: 0}
-  smoothLerp: 1
-  lerpSpeed: 10
 --- !u!1001 &1929434741
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -141476,9 +141180,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1886745272221272, guid: 4f52870e0b40be34d867f3bc68390757, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2048564865}
-    - targetCorrespondingSourceObject: {fileID: 1886745272221272, guid: 4f52870e0b40be34d867f3bc68390757, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 2048564864}
   m_SourcePrefab: {fileID: 100100000, guid: 4f52870e0b40be34d867f3bc68390757, type: 3}
 --- !u!4 &2048564862 stripped
@@ -141487,24 +141188,6 @@ Transform:
   m_PrefabInstance: {fileID: 2048564861}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &2048564864
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 728175845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e4634597e176f149bd5151764dce6b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damagePerHit: 15
-  minImpactSpeed: 2
-  hitCooldown: 1
-  scaleBySpeed: 1
-  requirePlayerTag: 0
-  playerTag: Player
---- !u!114 &2048564865
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -149509,6 +149192,54 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 78d0969892873a5478f0224e454ae7ac, type: 3}
+--- !u!114 &802484882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 802484878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0318e8f298fa47d1a2d85cfc5ac08516, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  player: {fileID: 141630508}
+  goal: {fileID: 1218965204}
+  overviewAnchors:
+  - {fileID: 1445970762}
+  - {fileID: 820034537}
+  - {fileID: 884578179}
+  - {fileID: 1468087469}
+  - {fileID: 1005278773}
+  - {fileID: 1102420345}
+  - {fileID: 540719524}
+  - {fileID: 1671323374}
+  legacyMarkers:
+  - {fileID: 993445068}
+  - {fileID: 1051163443}
+  - {fileID: 518292929}
+  - {fileID: 1093303929}
+  worldPadding: 20
+  textureResolution: 512
+  foodDiscoveryInterval: 0.5
+  legendFontSource: {fileID: 868631306}
+--- !u!114 &1039475249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1039475243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2717fe99f6df4310877ef4ca77277ebc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  missionManager: {fileID: 1888256055}
+  foodTaskText: {fileID: 868631306}
+  avoidBuildingsTaskText: {fileID: 1968444346}
+  reachGoalTaskText: {fileID: 1623193874}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -149521,3 +149252,4 @@ SceneRoots:
   - {fileID: 1776579829}
   - {fileID: 514927646}
   - {fileID: 205609822}
+  - {fileID: 670425002}

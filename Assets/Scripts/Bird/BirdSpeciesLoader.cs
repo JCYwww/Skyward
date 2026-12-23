@@ -15,7 +15,7 @@ public class BirdSpeciesLoader : MonoBehaviour
         if (allSpeciesData == null || allSpeciesData.Length == 0) return;
 
         int selectedIndex = PlayerPrefs.GetInt("SelectedBird", 0);
-        selectedIndex = Mathf.Clamp(selectedIndex, 0, allSpeciesData.Length - 1);
+        if (selectedIndex < 0 || selectedIndex > 1 || selectedIndex >= allSpeciesData.Length) selectedIndex = 0;
         BirdSpeciesData data = allSpeciesData[selectedIndex];
         if (data == null) return;
 

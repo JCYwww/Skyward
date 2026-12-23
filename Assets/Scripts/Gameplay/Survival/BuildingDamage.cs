@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Collider))]
+[DisallowMultipleComponent]
 public class BuildingDamage : MonoBehaviour
 {
     [Header("扣血設定")]

@@ -15,7 +15,7 @@ MonoBehaviour:
   speciesId: pigeon
   displayName: "\u9D3F\u5B50"
   maxHunger: 100
-  hungerDrainPerSecond: 1.5
+  hungerDrainPerSecond: 0.555555556
   eatRestoreMultiplier: 1
   missionCountMultiplier: 1
   groundMoveSpeed: 2.4
@@ -23,5 +23,5 @@ MonoBehaviour:
   flapImpulse: 4.5
   turnSpeed: 90
   hopImpulseMultiplier: 1
-  glideDrainMultiplier: 0.85
+  glideDrainMultiplier: 1
   airDrag: 0.4

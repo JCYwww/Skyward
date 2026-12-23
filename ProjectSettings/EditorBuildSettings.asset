@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Result.unity
     guid: dd455f0541481284a9983cbcdc93531d
+  - enabled: 1
+    path: Assets/Scenes/FlightTutorial.unity
+    guid: 688d8eba93832544793aa7f8d552efab
   m_configObjects:
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 5d88b106cc1f8d349a67f4ddd2503e67, type: 2}
     com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 98521c5956dc1b548bdfccd245448a5a, type: 2}

@@ -22,6 +22,11 @@ public class HUDToggleController : MonoBehaviour
     [Header("隱藏時順便停用的元件（選填，如 EatPromptUI）")]
     [SerializeField] private Behaviour[] behavioursToDisableWhenHidden;
 
+    [Header("VR HUD 距離與大小（世界單位）")]
+    [SerializeField, Min(0.3f)] private float hudDistance = 1.2f;
+    [SerializeField, Min(0.3f)] private float hudWorldWidth = 1.8f;
+    private float _appliedDistance, _appliedWidth;
+
     [Header("初始狀態")]
     [SerializeField] private bool startVisible = true;
 
@@ -29,6 +34,8 @@ public class HUDToggleController : MonoBehaviour
 
     private void Awake()
     {
+        ApplyHUDSettings();
+        if (GetComponent<FlightDirectionIndicator>() == null) gameObject.AddComponent<FlightDirectionIndicator>();
         if (avatarButton != null)
             avatarButton.onClick.AddListener(ToggleUI);
 
@@ -53,8 +60,15 @@ public class HUDToggleController : MonoBehaviour
             avatarButton.onClick.RemoveListener(ToggleUI);
     }
 
+    private void ApplyHUDSettings()
+    {
+        _appliedDistance = hudDistance; _appliedWidth = hudWorldWidth;
+        VRMenuCanvas.PrepareHUD(GetComponent<Canvas>(), hudDistance, hudWorldWidth);
+    }
+
     private void Update()
     {
+        if (_appliedDistance != hudDistance || _appliedWidth != hudWorldWidth) ApplyHUDSettings();
         bool pressed = false;
 
 #if ENABLE_LEGACY_INPUT_MANAGER

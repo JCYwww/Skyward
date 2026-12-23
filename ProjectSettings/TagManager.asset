@@ -34,8 +34,8 @@ TagManager:
   - 
   - 
   - 
-  - 
-  - 
+  - SkywardResultUI
+  - SkywardHUD
   - 
   m_SortingLayers:
   - name: Default

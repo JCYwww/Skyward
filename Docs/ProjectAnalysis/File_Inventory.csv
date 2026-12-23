@@ -1,0 +1,1519 @@
+﻿Path,Bytes
+Assets/BirdData/PigeonData.asset,722
+Assets/BirdData/PigeonData.asset.meta,197
+Assets/BirdData/SparrowData.asset,724
+Assets/BirdData/SparrowData.asset.meta,197
+Assets/BirdData.meta,180
+Assets/Food/EarthWarm_10.obj,163091
+Assets/Food/EarthWarm_10.obj.meta,3090
+Assets/Food/EarthWarm_10.prefab,4913
+Assets/Food/EarthWarm_10.prefab.meta,161
+Assets/Food/Water.prefab,3735
+Assets/Food/Water.prefab.meta,161
+Assets/Food/食物.prefab,3701
+Assets/Food/食物.prefab.meta,161
+Assets/Food.meta,180
+Assets/Meterial/Yellow.mat,2309
+Assets/Meterial/Yellow.mat.meta,196
+Assets/Meterial.meta,180
+Assets/New Lighting Settings.lighting,1831
+Assets/New Lighting Settings.lighting.meta,208
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/1.FBX,25792
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/1.FBX.meta,2220
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/10.FBX,42080
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/10.FBX.meta,2221
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/11.FBX,31232
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/11.FBX.meta,2221
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/12.FBX,47568
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/12.FBX.meta,2213
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/13.FBX,63600
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/13.FBX.meta,2265
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/14.FBX,53072
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/14.FBX.meta,2315
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/15.FBX,65104
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/15.FBX.meta,2315
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/16.FBX,35648
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/16.FBX.meta,2275
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/2.FBX,70128
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/2.FBX.meta,2220
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/3.FBX,76752
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/3.FBX.meta,2244
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/4.FBX,42016
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/4.FBX.meta,2212
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/5.FBX,57504
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/5.FBX.meta,2220
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/6.FBX,52048
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/6.FBX.meta,2220
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/7.FBX,64112
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/7.FBX.meta,2220
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/8.FBX,30192
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/8.FBX.meta,2212
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/9.FBX,35648
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/9.FBX.meta,2220
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/Fast_food_sign.FBX,50752
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/Fast_food_sign.FBX.meta,2233
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/Gas_station_sign.FBX,24800
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/Gas_station_sign.FBX.meta,2235
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/Materials/02 - Default.mat.meta,427
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Buildings.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Asphalt.FBX,17344
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Asphalt.FBX.meta,2225
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Baloon.FBX,35376
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Baloon.FBX.meta,2223
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Bridge.FBX,23984
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Bridge.FBX.meta,2223
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Bridge_piece.FBX,19200
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Bridge_piece.FBX.meta,2265
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Channel_wall01.FBX,17648
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Channel_wall01.FBX.meta,2239
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Cloud01.FBX,22464
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Cloud01.FBX.meta,2225
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Cloud02.FBX,24368
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Cloud02.FBX.meta,2225
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Cloud03.FBX,25552
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Cloud03.FBX.meta,2225
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Cloud04.FBX,23056
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Cloud04.FBX.meta,2225
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Cloud05.FBX,20432
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Cloud05.FBX.meta,2226
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Corner.FBX,42288
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Corner.FBX.meta,2270
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Cross_section.FBX,41520
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Cross_section.FBX.meta,2375
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Dumpster01.FBX,20864
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Dumpster01.FBX.meta,2231
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Dumpster_02.FBX,20320
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Dumpster_02.FBX.meta,2256
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Fence02.FBX,21024
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Fence02.FBX.meta,2225
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Grass.FBX,17424
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Grass.FBX.meta,2221
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Manhole.FBX,19616
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Manhole.FBX.meta,2225
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Materials/02 - Default.mat.meta,428
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Materials/512.mat,2291
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Materials/512.mat.meta,419
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Mountain01.FBX,21472
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Mountain01.FBX.meta,2230
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Mountain02.FBX,21456
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Mountain02.FBX.meta,2230
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Mountain03.FBX,23040
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Mountain03.FBX.meta,2230
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Pole.FBX,19936
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Pole.FBX.meta,2243
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Road.FBX,39936
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Road.FBX.meta,2219
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Rock01.FBX,20768
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Rock01.FBX.meta,2223
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Rock02.FBX,20720
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Rock02.FBX.meta,2223
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Rock03.FBX,20896
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Rock03.FBX.meta,2223
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Rock04.FBX,18352
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Rock04.FBX.meta,2223
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Rock05.FBX,18272
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Rock05.FBX.meta,2223
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Sewer.FBX,20480
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Sewer.FBX.meta,2223
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/T-section.FBX,41344
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/T-section.FBX.meta,2632
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Trash_can.FBX,20544
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Trash_can.FBX.meta,2229
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Tree02.FBX,20736
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Tree02.FBX.meta,2222
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Tree03.FBX,19808
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Tree03.FBX.meta,2222
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Tree1.FBX,19808
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Tree1.FBX.meta,2221
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Water.FBX,17424
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment/Water.FBX.meta,2221
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Enviroment.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car1/car1.FBX,167360
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car1/car1.FBX.meta,4911
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car1.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car10/car10.FBX,176768
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car10/car10.FBX.meta,4812
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car10/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car10/Materials/02 - Default.mat.meta,446
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car10/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car10.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car11/car11.FBX,138272
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car11/car11.FBX.meta,4642
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car11/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car11/Materials/02 - Default.mat.meta,446
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car11/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car11.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car12/car12.FBX,212752
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car12/car12.FBX.meta,5008
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car12/Materials/512.mat,2291
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car12/Materials/512.mat.meta,432
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car12/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car12.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car13/car13.FBX,159728
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car13/car13.FBX.meta,4255
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car13/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car13/Materials/02 - Default.mat.meta,446
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car13/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car13.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car14/car14.FBX,143296
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car14/car14.FBX.meta,3685
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car14/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car14/Materials/02 - Default.mat.meta,446
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car14/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car14.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car15/car15.FBX,152512
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car15/car15.FBX.meta,4393
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car15/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car15/Materials/02 - Default.mat.meta,446
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car15/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car15.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car16/car16.FBX,149200
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car16/car16.FBX.meta,4205
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car16/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car16/Materials/02 - Default.mat.meta,446
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car16/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car16.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car19/car19.FBX,231440
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car19/car19.FBX.meta,3552
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car19/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car19/Materials/02 - Default.mat.meta,446
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car19/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car19.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car2/car2.FBX,155792
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car2/car2.FBX.meta,4684
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car2/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car2/Materials/02 - Default.mat.meta,445
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car2/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car2.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car20/car20.FBX,147312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car20/car20.FBX.meta,4183
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car20/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car20/Materials/02 - Default.mat.meta,446
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car20/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car20.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car21/car21.FBX,149712
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car21/car21.FBX.meta,4215
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car21/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car21/Materials/02 - Default.mat.meta,446
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car21/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car21.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car22/car22.FBX,148592
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car22/car22.FBX.meta,3891
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car22/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car22/Materials/02 - Default.mat.meta,446
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car22/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car22.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car23/car23.FBX,221456
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car23/car23.FBX.meta,4626
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car23/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car23/Materials/02 - Default.mat.meta,446
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car23/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car23.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car24/car24.FBX,148736
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car24/car24.FBX.meta,4054
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car24/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car24/Materials/02 - Default.mat.meta,446
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car24/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car24.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car25/car25.FBX,149248
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car25/car25.FBX.meta,3936
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car25/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car25/Materials/02 - Default.mat.meta,446
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car25/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car25.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car26/car26.FBX,184688
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car26/car26.FBX.meta,3936
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car26/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car26/Materials/02 - Default.mat.meta,446
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car26/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car26.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car27/car27.FBX,209392
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car27/car27.FBX.meta,4293
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car27/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car27/Materials/02 - Default.mat.meta,446
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car27/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car27.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car3/car3.FBX,122544
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car3/car3.FBX.meta,4436
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car3/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car3/Materials/02 - Default.mat.meta,445
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car3/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car3.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car32/car32.FBX,84240
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car32/car32.FBX.meta,3068
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car32/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car32/Materials/02 - Default.mat.meta,446
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car32/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car32.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car37/car37.FBX,64336
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car37/car37.FBX.meta,3123
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car37/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car37/Materials/02 - Default.mat.meta,446
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car37/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car37.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car39/car39.FBX,49024
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car39/car39.FBX.meta,2890
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car39/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car39/Materials/02 - Default.mat.meta,446
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car39/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car39.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car4/car4.FBX,150048
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car4/car4.FBX.meta,4165
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car4/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car4/Materials/02 - Default.mat.meta,445
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car4/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car4.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car40/car40.FBX,73904
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car40/car40.FBX.meta,2992
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car40/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car40/Materials/02 - Default.mat.meta,446
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car40/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car40.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car5/car5.FBX,138464
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car5/car5.FBX.meta,3939
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car5/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car5/Materials/02 - Default.mat.meta,445
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car5/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car5.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car6/car6.FBX,213120
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car6/car6.FBX.meta,4541
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car6/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car6/Materials/02 - Default.mat.meta,445
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car6/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car6.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car7/car7.FBX,137936
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car7/car7.FBX.meta,4210
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car7/Materials/512.mat,2291
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car7/Materials/512.mat.meta,431
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car7/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car7.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car8/car8.FBX,116784
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car8/car8.FBX.meta,4276
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car8/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car8/Materials/02 - Default.mat.meta,445
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car8/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car8.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car9/car9.FBX,138192
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car9/car9.FBX.meta,3839
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car9/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car9/Materials/02 - Default.mat.meta,445
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car9/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior/car9.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/interior.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/no_interior/car38/car38.FBX,64384
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/no_interior/car38/car38.FBX.meta,2551
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/no_interior/car38/Materials/02 - Default.mat,2312
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/no_interior/car38/Materials/02 - Default.mat.meta,449
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/no_interior/car38/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/no_interior/car38.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles/no_interior.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes/Vehicles.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Meshes.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/ash.png,10813
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/ash.png.meta,1748
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/blue.png,10718
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/blue.png.meta,1749
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/charcoal.png,10717
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/charcoal.png.meta,1753
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/green.png,10718
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/green.png.meta,1750
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/Materials/Environment.mat,2356
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/Materials/Environment.mat.meta,411
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/Materials/Vehicles/1.mat,2346
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/Materials/Vehicles/1.mat.meta,410
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/Materials/Vehicles/2.mat,2346
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/Materials/Vehicles/2.mat.meta,410
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/Materials/Vehicles/3.mat,2346
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/Materials/Vehicles/3.mat.meta,410
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/Materials/Vehicles/4.mat,2346
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/Materials/Vehicles/4.mat.meta,410
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/Materials/Vehicles/5.mat,2346
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/Materials/Vehicles/5.mat.meta,410
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/Materials/Vehicles/Transparency.mat,2607
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/Materials/Vehicles/Transparency.mat.meta,421
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/Materials/Vehicles.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/Materials.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/orange.png,10716
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/orange.png.meta,1751
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/transparency.png,2790
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/transparency.png.meta,2376
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/yellow2.png,10717
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures/yellow2.png.meta,1752
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/Textures.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-任務清單-01.png,67917
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-任務清單-01.png.meta,3075
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-位置-01.png,73130
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-位置-01.png.meta,3075
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-按鈕-紅-01.png,78952
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-按鈕-紅-01.png.meta,3075
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-按鈕-綠-01.png,77767
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-按鈕-綠-01.png.meta,3075
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-按鈕-藍-01.png,77432
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-按鈕-藍-01.png.meta,3075
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-按鈕-黃-01.png,77979
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-按鈕-黃-01.png.meta,3075
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-準心-01.png,77301
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-準心-01.png.meta,3075
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-箭頭-01.png,86017
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-箭頭-01.png.meta,3075
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-血條-01.png,62755
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-血條-01.png.meta,3075
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-鎖頭-01.png,110957
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-鎖頭-01.png.meta,3075
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-飽食-01.png,61685
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-飽食-01.png.meta,3075
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-體力-01.png,62960
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI/UI-體力-01.png.meta,3075
+Assets/Others/MyScene/Flat_Style_Vehicles/Art/UI.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Art.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_1.prefab,3210
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_1.prefab.meta,408
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_10.prefab,3205
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_10.prefab.meta,409
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_11.prefab,3218
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_11.prefab.meta,409
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_12.prefab,3214
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_12.prefab.meta,409
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_13.prefab,3612
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_13.prefab.meta,409
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_14.prefab,4138
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_14.prefab.meta,409
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_15.prefab,4145
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_15.prefab.meta,409
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_16.prefab,4163
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_16.prefab.meta,409
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_2.prefab,3206
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_2.prefab.meta,408
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_3.prefab,3213
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_3.prefab.meta,408
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_4.prefab,3213
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_4.prefab.meta,408
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_5.prefab,3187
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_5.prefab.meta,408
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_6.prefab,3203
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_6.prefab.meta,408
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_7.prefab,3213
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_7.prefab.meta,408
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_8.prefab,3219
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_8.prefab.meta,408
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_9.prefab,3213
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Building_9.prefab.meta,408
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Fast_food_sign.prefab,3226
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Fast_food_sign.prefab.meta,412
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Gas_station_sign.prefab,3227
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings/Gas_station_sign.prefab.meta,414
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Buildings.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Asphalt.prefab,3215
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Asphalt.prefab.meta,406
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Baloon.prefab,3212
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Baloon.prefab.meta,405
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Bridge.prefab,3209
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Bridge.prefab.meta,405
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Bridge_piece.prefab,3215
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Bridge_piece.prefab.meta,411
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Channel_wall01.prefab,3213
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Channel_wall01.prefab.meta,413
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Cloud1.prefab,2566
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Cloud1.prefab.meta,405
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Cloud2.prefab,2569
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Cloud2.prefab.meta,405
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Cloud3.prefab,2566
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Cloud3.prefab.meta,405
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Cloud4.prefab,2569
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Cloud4.prefab.meta,405
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Cloud5.prefab,2569
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Cloud5.prefab.meta,405
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Corner.prefab,3603
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Corner.prefab.meta,405
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Cross_section.prefab,3220
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Cross_section.prefab.meta,412
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Dumpster1.prefab,3869
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Dumpster1.prefab.meta,408
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Dumpster_02.prefab,3190
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Dumpster_02.prefab.meta,410
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Fence2.prefab,3220
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Fence2.prefab.meta,405
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Grass.prefab,3213
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Grass.prefab.meta,404
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Manhole.prefab,3213
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Manhole.prefab.meta,406
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Mountain1.prefab,3186
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Mountain1.prefab.meta,408
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Mountain2.prefab,3218
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Mountain2.prefab.meta,408
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Mountain3.prefab,3187
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Mountain3.prefab.meta,408
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Pole.prefab,3207
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Pole.prefab.meta,403
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Road.prefab,3211
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Road.prefab.meta,403
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Rock1.prefab,3217
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Rock1.prefab.meta,404
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Rock2.prefab,3218
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Rock2.prefab.meta,404
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Rock3.prefab,3216
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Rock3.prefab.meta,404
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Rock4.prefab,3186
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Rock4.prefab.meta,404
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Rock5.prefab,3222
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Rock5.prefab.meta,404
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Sewer.prefab,3212
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Sewer.prefab.meta,404
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/T-section.prefab,3216
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/T-section.prefab.meta,408
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Trash_can.prefab,3222
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Trash_can.prefab.meta,408
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Tree1.prefab,3186
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Tree1.prefab.meta,404
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Tree2.prefab,3220
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Tree2.prefab.meta,404
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Tree3.prefab,3186
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Tree3.prefab.meta,404
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Water.prefab,3689
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment/Water.prefab.meta,404
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Enviroment.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle10_interior_1.prefab,38214
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle10_interior_1.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle10_interior_2.prefab,38211
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle10_interior_2.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle11_interior_2.prefab,43497
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle11_interior_2.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle12_interior_2.prefab,53912
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle12_interior_2.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle13_interior_1.prefab,43524
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle13_interior_1.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle13_interior_2.prefab,43524
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle13_interior_2.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle13_interior_5.prefab,43524
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle13_interior_5.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle14_interior_5.prefab,32955
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle14_interior_5.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle15_interior_1.prefab,43453
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle15_interior_1.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle16_interior_1.prefab,40811
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle16_interior_1.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle19_interior_5.prefab,30335
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle19_interior_5.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle1_interior_2.prefab,17230
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle1_interior_2.prefab.meta,425
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle1_interior_3.prefab,17230
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle1_interior_3.prefab.meta,425
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle20_interior_2.prefab,43465
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle20_interior_2.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle20_interior_3.prefab,43465
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle20_interior_3.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle20_interior_4.prefab,43465
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle20_interior_4.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle20_interior_5.prefab,43465
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle20_interior_5.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle21_interior_1.prefab,40823
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle21_interior_1.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle22_interior_2.prefab,35575
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle22_interior_2.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle22_interior_4.prefab,35575
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle22_interior_4.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle22_interior_5.prefab,35575
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle22_interior_5.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle23_interior_1.prefab,51410
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle23_interior_1.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle24_interior_1.prefab,40891
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle24_interior_1.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle25_interior_1.prefab,38259
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle25_interior_1.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle26_interior_1.prefab,38199
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle26_interior_1.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle27_interior_1.prefab,46170
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle27_interior_1.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle27_interior_2.prefab,46170
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle27_interior_2.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle27_interior_4.prefab,46170
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle27_interior_4.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle2_interior_2.prefab,38228
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle2_interior_2.prefab.meta,425
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle32_interior_5.prefab,22451
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle32_interior_5.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle37_interior_1.prefab,22459
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle37_interior_1.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle37_interior_3.prefab,22459
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle37_interior_3.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle37_interior_4.prefab,22459
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle37_interior_4.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle37_interior_5.prefab,22462
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle37_interior_5.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle39_interior_1.prefab,19797
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle39_interior_1.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle3_interior_4.prefab,33024
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle3_interior_4.prefab.meta,425
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle40_interior_5.prefab,17321
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle40_interior_5.prefab.meta,426
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle4_interior_1.prefab,40818
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle4_interior_1.prefab.meta,425
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle4_interior_2.prefab,40818
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle4_interior_2.prefab.meta,425
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle5_interior_5.prefab,38283
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle5_interior_5.prefab.meta,425
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle6_interior_2.prefab,48838
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle6_interior_2.prefab.meta,425
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle7_interior_2.prefab,43519
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle7_interior_2.prefab.meta,425
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle7_interior_3.prefab,43519
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle7_interior_3.prefab.meta,425
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle8_interior_4.prefab,38250
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle8_interior_4.prefab.meta,425
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle8_interior_5.prefab,38250
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle8_interior_5.prefab.meta,425
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle9_interior_1.prefab,35661
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle9_interior_1.prefab.meta,425
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle9_interior_5.prefab,35661
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior/vehicle9_interior_5.prefab.meta,425
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_interior.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_no_interior/vehicle38_1.prefab,9382
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_no_interior/vehicle38_1.prefab.meta,420
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_no_interior/vehicle38_5.prefab,9382
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_no_interior/vehicle38_5.prefab.meta,420
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs/Vehicles_no_interior.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Prefabs.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles/Skyboxes/Skybox1.mat,2715
+Assets/Others/MyScene/Flat_Style_Vehicles/Skyboxes/Skybox1.mat.meta,393
+Assets/Others/MyScene/Flat_Style_Vehicles/Skyboxes.meta,180
+Assets/Others/MyScene/Flat_Style_Vehicles.meta,180
+Assets/Others/MyScene/Playground Low Poly/Materials/T_Generic_colors.mat,2347
+Assets/Others/MyScene/Playground Low Poly/Materials/T_Generic_colors.mat.meta,400
+Assets/Others/MyScene/Playground Low Poly/Materials.meta,180
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Archway_01.fbx,99088
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Archway_01.fbx.meta,2728
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Bench_02.fbx,38080
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Bench_02.fbx.meta,2726
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Grass_02.fbx,47152
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Grass_02.fbx.meta,2788
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Grass_03.fbx,35552
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Grass_03.fbx.meta,2788
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Lamp_01.fbx,36016
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Lamp_01.fbx.meta,2725
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Playground_01.fbx,82320
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Playground_01.fbx.meta,2731
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Playground_03.fbx,61600
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Playground_03.fbx.meta,2731
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Rings_Crossbar_01.fbx,51664
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Rings_Crossbar_01.fbx.meta,2735
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Sandbox_01.fbx,36704
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Sandbox_01.fbx.meta,2728
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Swings_01.fbx,49872
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Swings_01.fbx.meta,2727
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Swings_02.fbx,85856
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Swings_02.fbx.meta,2727
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Swings_03.fbx,59760
+Assets/Others/MyScene/Playground Low Poly/Meshes/SM_Swings_03.fbx.meta,2727
+Assets/Others/MyScene/Playground Low Poly/Meshes.meta,180
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Archway_01.prefab,4311
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Archway_01.prefab.meta,369
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Bench_02.prefab,3353
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Bench_02.prefab.meta,367
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Grass_02.prefab,2437
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Grass_02.prefab.meta,367
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Grass_03.prefab,2436
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Grass_03.prefab.meta,367
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Lamp_01.prefab,3364
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Lamp_01.prefab.meta,366
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Playground_01.prefab,5241
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Playground_01.prefab.meta,372
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Playground_03.prefab,5262
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Playground_03.prefab.meta,372
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Rings_Crossbar_01.prefab,3863
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Rings_Crossbar_01.prefab.meta,376
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Sandbox_01.prefab,2893
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Sandbox_01.prefab.meta,369
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Swings_01.prefab,2885
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Swings_01.prefab.meta,368
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Swings_02.prefab,2902
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Swings_02.prefab.meta,368
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Swings_03.prefab,2896
+Assets/Others/MyScene/Playground Low Poly/Prefabs/SM_Swings_03.prefab.meta,368
+Assets/Others/MyScene/Playground Low Poly/Prefabs.meta,180
+Assets/Others/MyScene/Playground Low Poly/Textures/T_Generic_colors.psd,433082
+Assets/Others/MyScene/Playground Low Poly/Textures/T_Generic_colors.psd.meta,2354
+Assets/Others/MyScene/Playground Low Poly/Textures.meta,180
+Assets/Others/MyScene/Playground Low Poly.meta,180
+Assets/Others/MyScene/Scene/CityMap/LightingData.asset,224561
+Assets/Others/MyScene/Scene/CityMap/LightingData.asset.meta,198
+Assets/Others/MyScene/Scene/CityMap/Lightmap-0_comp_dir.png,123112
+Assets/Others/MyScene/Scene/CityMap/Lightmap-0_comp_dir.png.meta,3076
+Assets/Others/MyScene/Scene/CityMap/Lightmap-0_comp_light.exr,5789379
+Assets/Others/MyScene/Scene/CityMap/Lightmap-0_comp_light.exr.meta,3075
+Assets/Others/MyScene/Scene/CityMap/Lightmap-1_comp_dir.png,295704
+Assets/Others/MyScene/Scene/CityMap/Lightmap-1_comp_dir.png.meta,3076
+Assets/Others/MyScene/Scene/CityMap/Lightmap-1_comp_light.exr,6741798
+Assets/Others/MyScene/Scene/CityMap/Lightmap-1_comp_light.exr.meta,3075
+Assets/Others/MyScene/Scene/CityMap/Lightmap-2_comp_dir.png,278227
+Assets/Others/MyScene/Scene/CityMap/Lightmap-2_comp_dir.png.meta,3076
+Assets/Others/MyScene/Scene/CityMap/Lightmap-2_comp_light.exr,5295081
+Assets/Others/MyScene/Scene/CityMap/Lightmap-2_comp_light.exr.meta,3075
+Assets/Others/MyScene/Scene/CityMap/Lightmap-3_comp_dir.png,444367
+Assets/Others/MyScene/Scene/CityMap/Lightmap-3_comp_dir.png.meta,3076
+Assets/Others/MyScene/Scene/CityMap/Lightmap-3_comp_light.exr,7509028
+Assets/Others/MyScene/Scene/CityMap/Lightmap-3_comp_light.exr.meta,3075
+Assets/Others/MyScene/Scene/CityMap/Lightmap-4_comp_dir.png,742555
+Assets/Others/MyScene/Scene/CityMap/Lightmap-4_comp_dir.png.meta,3076
+Assets/Others/MyScene/Scene/CityMap/Lightmap-4_comp_light.exr,10151436
+Assets/Others/MyScene/Scene/CityMap/Lightmap-4_comp_light.exr.meta,3075
+Assets/Others/MyScene/Scene/CityMap/Lightmap-5_comp_dir.png,653494
+Assets/Others/MyScene/Scene/CityMap/Lightmap-5_comp_dir.png.meta,3076
+Assets/Others/MyScene/Scene/CityMap/Lightmap-5_comp_light.exr,9049486
+Assets/Others/MyScene/Scene/CityMap/Lightmap-5_comp_light.exr.meta,3075
+Assets/Others/MyScene/Scene/CityMap/Lightmap-6_comp_dir.png,78516
+Assets/Others/MyScene/Scene/CityMap/Lightmap-6_comp_dir.png.meta,3076
+Assets/Others/MyScene/Scene/CityMap/Lightmap-6_comp_light.exr,1075932
+Assets/Others/MyScene/Scene/CityMap/Lightmap-6_comp_light.exr.meta,3075
+Assets/Others/MyScene/Scene/CityMap/Lightmap-7_comp_dir.png,154349
+Assets/Others/MyScene/Scene/CityMap/Lightmap-7_comp_dir.png.meta,3076
+Assets/Others/MyScene/Scene/CityMap/Lightmap-7_comp_light.exr,1197270
+Assets/Others/MyScene/Scene/CityMap/Lightmap-7_comp_light.exr.meta,3075
+Assets/Others/MyScene/Scene/CityMap/Lightmap-8_comp_dir.png,327582
+Assets/Others/MyScene/Scene/CityMap/Lightmap-8_comp_dir.png.meta,3076
+Assets/Others/MyScene/Scene/CityMap/Lightmap-8_comp_light.exr,2404311
+Assets/Others/MyScene/Scene/CityMap/Lightmap-8_comp_light.exr.meta,3075
+Assets/Others/MyScene/Scene/CityMap/ReflectionProbe-0.exr,173076
+Assets/Others/MyScene/Scene/CityMap/ReflectionProbe-0.exr.meta,3076
+Assets/Others/MyScene/Scene/CityMap.meta,180
+Assets/Others/MyScene/Scene/CityMap.unity,3869
+Assets/Others/MyScene/Scene/CityMap.unity.meta,162
+Assets/Others/MyScene/Scene.meta,180
+Assets/Others/MyScene.meta,180
+Assets/Others/TextMesh Pro/Documentation/TextMesh Pro User Guide 2016.pdf,694398
+Assets/Others/TextMesh Pro/Documentation/TextMesh Pro User Guide 2016.pdf.meta,162
+Assets/Others/TextMesh Pro/Documentation.meta,180
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Anton OFL.txt,4487
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Anton OFL.txt.meta,185
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Anton.ttf,42376
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Anton.ttf.meta,433
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Bangers - OFL.txt,4491
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Bangers - OFL.txt.meta,185
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Bangers.ttf,39676
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Bangers.ttf.meta,433
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Electronic Highway Sign.TTF,73060
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Electronic Highway Sign.TTF.meta,546
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Oswald-Bold - OFL.txt,4494
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Oswald-Bold - OFL.txt.meta,185
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Oswald-Bold.ttf,53056
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Oswald-Bold.ttf.meta,433
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Roboto-Bold - AFL.txt,11558
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Roboto-Bold - AFL.txt.meta,185
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Roboto-Bold - License.txt,157
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Roboto-Bold - License.txt.meta,185
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Roboto-Bold.ttf,170760
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Roboto-Bold.ttf.meta,512
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Unity - OFL.txt,4458
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Unity - OFL.txt.meta,185
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Unity.ttf,1644
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts/Unity.ttf.meta,491
+Assets/Others/TextMesh Pro/Examples & Extras/Fonts.meta,180
+Assets/Others/TextMesh Pro/Examples & Extras/Materials/Crate - Surface Shader Scene.mat,2548
+Assets/Others/TextMesh Pro/Examples & Extras/Materials/Crate - Surface Shader Scene.mat.meta,144
+Assets/Others/TextMesh Pro/Examples & Extras/Materials/Ground - Logo Scene.mat,4901
+Assets/Others/TextMesh Pro/Examples & Extras/Materials/Ground - Logo Scene.mat.meta,144
+Assets/Others/TextMesh Pro/Examples & Extras/Materials/Ground - Surface Shader Scene.mat,3262
+Assets/Others/TextMesh Pro/Examples & Extras/Materials/Ground - Surface Shader Scene.mat.meta,144
+Assets/Others/TextMesh Pro/Examples & Extras/Materials/Small Crate_diffuse.mat,3102
+Assets/Others/TextMesh Pro/Examples & Extras/Materials/Small Crate_diffuse.mat.meta,187
+Assets/Others/TextMesh Pro/Examples & Extras/Materials.meta,200
+Assets/Others/TextMesh Pro/Examples & Extras/Prefabs/Text Popup.prefab,7863
+Assets/Others/TextMesh Pro/Examples & Extras/Prefabs/Text Popup.prefab.meta,189
+Assets/Others/TextMesh Pro/Examples & Extras/Prefabs/TextMeshPro - Prefab 1.prefab,6016
+Assets/Others/TextMesh Pro/Examples & Extras/Prefabs/TextMeshPro - Prefab 1.prefab.meta,144
+Assets/Others/TextMesh Pro/Examples & Extras/Prefabs/TextMeshPro - Prefab 2.prefab,6012
+Assets/Others/TextMesh Pro/Examples & Extras/Prefabs/TextMeshPro - Prefab 2.prefab.meta,144
+Assets/Others/TextMesh Pro/Examples & Extras/Prefabs.meta,200
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Color Gradient Presets/Blue to Purple - Vertical.asset,605
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Color Gradient Presets/Blue to Purple - Vertical.asset.meta,187
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Color Gradient Presets/Dark to Light Green - Vertical.asset,626
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Color Gradient Presets/Dark to Light Green - Vertical.asset.meta,187
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Color Gradient Presets/Light to Dark Green - Vertical.asset,602
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Color Gradient Presets/Light to Dark Green - Vertical.asset.meta,187
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Color Gradient Presets/Yellow to Orange - Vertical.asset,561
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Color Gradient Presets/Yellow to Orange - Vertical.asset.meta,187
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Color Gradient Presets.meta,180
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Anton SDF - Drop Shadow.mat,3010
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Anton SDF - Drop Shadow.mat.meta,187
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Anton SDF - Outline.mat,2992
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Anton SDF - Outline.mat.meta,187
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Anton SDF - Sunny Days.mat,3173
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Anton SDF - Sunny Days.mat.meta,196
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Anton SDF.asset,8393
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Anton SDF.asset.meta,187
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Bangers SDF - Drop Shadow - 2 Pass.mat,3248
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Bangers SDF - Drop Shadow - 2 Pass.mat.meta,196
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Bangers SDF - Drop Shadow.mat,3191
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Bangers SDF - Drop Shadow.mat.meta,189
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Bangers SDF - Outline.mat,3163
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Bangers SDF - Outline.mat.meta,189
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Bangers SDF Glow.mat,3326
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Bangers SDF Glow.mat.meta,189
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Bangers SDF Logo.mat,3145
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Bangers SDF Logo.mat.meta,144
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Bangers SDF.asset,289649
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Bangers SDF.asset.meta,144
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Electronic Highway Sign SDF.asset,8509
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Electronic Highway Sign SDF.asset.meta,187
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/LiberationSans SDF - Metalic Green.mat,3186
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/LiberationSans SDF - Metalic Green.mat.meta,187
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/LiberationSans SDF - Overlay.mat,1752
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/LiberationSans SDF - Overlay.mat.meta,187
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/LiberationSans SDF - Soft Mask.mat,3300
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/LiberationSans SDF - Soft Mask.mat.meta,187
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Oswald Bold SDF.asset,126985
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Oswald Bold SDF.asset.meta,187
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Roboto-Bold SDF - Drop Shadow.mat,3013
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Roboto-Bold SDF - Drop Shadow.mat.meta,187
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Roboto-Bold SDF - HDRP Unlit.mat,5936
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Roboto-Bold SDF - HDRP Unlit.mat.meta,196
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Roboto-Bold SDF - Surface.mat,3118
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Roboto-Bold SDF - Surface.mat.meta,187
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Roboto-Bold SDF.asset,999864
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Roboto-Bold SDF.asset.meta,187
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Unity SDF - HDRP LIT - Bloom.mat,6174
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Unity SDF - HDRP LIT - Bloom.mat.meta,196
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Unity SDF - HDRP LIT - Outline.mat,4704
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Unity SDF - HDRP LIT - Outline.mat.meta,196
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Unity SDF.asset,2107877
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Unity SDF.asset.meta,197
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials.meta,200
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Sprite Assets/Default Sprite Asset.asset,8213
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Sprite Assets/Default Sprite Asset.asset.meta,187
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Sprite Assets/DropCap Numbers.asset,10209
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Sprite Assets/DropCap Numbers.asset.meta,187
+Assets/Others/TextMesh Pro/Examples & Extras/Resources/Sprite Assets.meta,200
+Assets/Others/TextMesh Pro/Examples & Extras/Resources.meta,200
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/01-  Single Line TextMesh Pro.unity,10755
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/01-  Single Line TextMesh Pro.unity.meta,316
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/02 - Multi-line TextMesh Pro.unity,10829
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/02 - Multi-line TextMesh Pro.unity.meta,316
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/03 - Line Justification.unity,25492
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/03 - Line Justification.unity.meta,316
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/04 - Word Wrapping.unity,10768
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/04 - Word Wrapping.unity.meta,316
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/05 - Style Tags.unity,29565
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/05 - Style Tags.unity.meta,316
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/06 - Extra Rich Text Examples.unity,19873
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/06 - Extra Rich Text Examples.unity.meta,139
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/07 - Superscript & Subscript Example.unity,10916
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/07 - Superscript & Subscript Example.unity.meta,316
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/08 - Improved Text Alignment.unity,16434
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/08 - Improved Text Alignment.unity.meta,139
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/09 - Margin Tag Example.unity,27575
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/09 - Margin Tag Example.unity.meta,184
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/10 - Bullets & Numbered List Example.unity,19831
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/10 - Bullets & Numbered List Example.unity.meta,182
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/11 - The Style Tag.unity,15881
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/11 - The Style Tag.unity.meta,182
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/12 - Link Example.unity,22877
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/12 - Link Example.unity.meta,184
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/12a - Text Interactions.unity,23043
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/12a - Text Interactions.unity.meta,182
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/13 - Soft Hyphenation.unity,14446
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/13 - Soft Hyphenation.unity.meta,182
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/14 - Multi Font & Sprites.unity,15456
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/14 - Multi Font & Sprites.unity.meta,182
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/15 - Inline Graphics & Sprites.unity,17422
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/15 - Inline Graphics & Sprites.unity.meta,139
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/16 - Linked text overflow mode example.unity,31338
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/16 - Linked text overflow mode example.unity.meta,182
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/17 - Old Computer Terminal.unity,20339
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/17 - Old Computer Terminal.unity.meta,184
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/18 - ScrollRect & Masking & Layout.unity,286057
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/18 - ScrollRect & Masking & Layout.unity.meta,182
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/19 - Masking Texture & Soft Mask.unity,17200
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/19 - Masking Texture & Soft Mask.unity.meta,182
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/20 - Input Field with Scrollbar.unity,65140
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/20 - Input Field with Scrollbar.unity.meta,182
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/21 - Script Example.unity,6586
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/21 - Script Example.unity.meta,316
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/22 - Basic Scripting Example.unity,12522
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/22 - Basic Scripting Example.unity.meta,182
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/23 - Animating Vertex Attributes.unity,14737
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/23 - Animating Vertex Attributes.unity.meta,182
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/24 - Surface Shader Example.unity,73353
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/24 - Surface Shader Example.unity.meta,316
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/25 - Sunny Days Example.unity,17450
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/25 - Sunny Days Example.unity.meta,183
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/26 - Dropdown Placeholder Example.unity,100427
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/26 - Dropdown Placeholder Example.unity.meta,162
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/27 - Double Pass Shader Example.unity,15498
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/27 - Double Pass Shader Example.unity.meta,162
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/28 - HDRP Shader Example.unity,56655
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/28 - HDRP Shader Example.unity.meta,162
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/Benchmark (Floating Text).unity,11809
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes/Benchmark (Floating Text).unity.meta,316
+Assets/Others/TextMesh Pro/Examples & Extras/Scenes.meta,200
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/Benchmark01.cs,4439
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/Benchmark01.cs.meta,231
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/Benchmark01_UGUI.cs,4708
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/Benchmark01_UGUI.cs.meta,231
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/Benchmark02.cs,3707
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/Benchmark02.cs.meta,258
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/Benchmark03.cs,3788
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/Benchmark03.cs.meta,258
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/Benchmark04.cs,3153
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/Benchmark04.cs.meta,258
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/CameraController.cs,10928
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/CameraController.cs.meta,231
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/ChatController.cs,1383
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/ChatController.cs.meta,274
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/DropdownSample.cs,526
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/DropdownSample.cs.meta,254
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/EnvMapAnimator.cs,1160
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/EnvMapAnimator.cs.meta,274
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/ObjectSpin.cs,2410
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/ObjectSpin.cs.meta,231
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/ShaderPropAnimator.cs,1404
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/ShaderPropAnimator.cs.meta,231
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/SimpleScript.cs,1873
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/SimpleScript.cs.meta,231
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/SkewTextExample.cs,6995
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/SkewTextExample.cs.meta,274
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TeleType.cs,2916
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TeleType.cs.meta,231
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TextConsoleSimulator.cs,3902
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TextConsoleSimulator.cs.meta,276
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TextMeshProFloatingText.cs,9345
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TextMeshProFloatingText.cs.meta,258
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TextMeshSpawner.cs,2859
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TextMeshSpawner.cs.meta,258
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_DigitValidator.cs,753
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_DigitValidator.cs.meta,274
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_ExampleScript_01.cs,2186
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_ExampleScript_01.cs.meta,274
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_FrameRateCounter.cs,5297
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_FrameRateCounter.cs.meta,231
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_PhoneNumberValidator.cs,3626
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_PhoneNumberValidator.cs.meta,274
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_TextEventCheck.cs,2737
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_TextEventCheck.cs.meta,274
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_TextEventHandler.cs,9931
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_TextEventHandler.cs.meta,274
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_TextInfoDebugTool.cs,31463
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_TextInfoDebugTool.cs.meta,276
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_TextSelector_A.cs,6982
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_TextSelector_A.cs.meta,274
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_TextSelector_B.cs,25137
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_TextSelector_B.cs.meta,374
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_UiFrameRateCounter.cs,5018
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMP_UiFrameRateCounter.cs.meta,274
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMPro_InstructionOverlay.cs,3413
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/TMPro_InstructionOverlay.cs.meta,231
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/VertexColorCycler.cs,3211
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/VertexColorCycler.cs.meta,274
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/VertexJitter.cs,7287
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/VertexJitter.cs.meta,274
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/VertexShakeA.cs,7006
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/VertexShakeA.cs.meta,274
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/VertexShakeB.cs,8908
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/VertexShakeB.cs.meta,274
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/VertexZoom.cs,8724
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/VertexZoom.cs.meta,274
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/WarpTextExample.cs,6143
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts/WarpTextExample.cs.meta,274
+Assets/Others/TextMesh Pro/Examples & Extras/Scripts.meta,200
+Assets/Others/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png,178491
+Assets/Others/TextMesh Pro/Examples & Extras/Sprites/Default Sprites.png.meta,10741
+Assets/Others/TextMesh Pro/Examples & Extras/Sprites/DropCap Numbers.psd,482546
+Assets/Others/TextMesh Pro/Examples & Extras/Sprites/DropCap Numbers.psd.meta,3599
+Assets/Others/TextMesh Pro/Examples & Extras/Sprites.meta,200
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Brushed Metal 3.jpg,28175
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Brushed Metal 3.jpg.meta,1174
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Floor Cement.jpg,71537
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Floor Cement.jpg.meta,1174
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Floor Tiles 1 - diffuse.jpg,155648
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Floor Tiles 1 - diffuse.jpg.meta,1174
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Fruit Jelly (B&W).jpg,150089
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Fruit Jelly (B&W).jpg.meta,1174
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Gradient Diagonal (Color).jpg,11688
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Gradient Diagonal (Color).jpg.meta,1264
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Gradient Horizontal (Color).jpg,11341
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Gradient Horizontal (Color).jpg.meta,1174
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Gradient Vertical (Color).jpg,11336
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Gradient Vertical (Color).jpg.meta,1174
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Mask Zig-n-Zag.psd,38488
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Mask Zig-n-Zag.psd.meta,1240
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Small Crate_diffuse.jpg,95326
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Small Crate_diffuse.jpg.meta,3195
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Small Crate_normal.jpg,126976
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Small Crate_normal.jpg.meta,3195
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Sunny Days - Seamless.jpg,273488
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Sunny Days - Seamless.jpg.meta,3196
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Text Overflow - Linked Text Image 1.png,26169
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Text Overflow - Linked Text Image 1.png.meta,1320
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Text Overflow - Linked Text UI Screenshot.png,49290
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Text Overflow - Linked Text UI Screenshot.png.meta,1319
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Wipe Pattern - Circle.psd,32696
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Wipe Pattern - Circle.psd.meta,1317
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Wipe Pattern - Diagonal.psd,33064
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Wipe Pattern - Diagonal.psd.meta,1286
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Wipe Pattern - Radial Double.psd,33155
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Wipe Pattern - Radial Double.psd.meta,1286
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Wipe Pattern - Radial Quad.psd,34433
+Assets/Others/TextMesh Pro/Examples & Extras/Textures/Wipe Pattern - Radial Quad.psd.meta,1316
+Assets/Others/TextMesh Pro/Examples & Extras/Textures.meta,200
+Assets/Others/TextMesh Pro/Examples & Extras.meta,180
+Assets/Others/TextMesh Pro/Fonts/LiberationSans - OFL.txt,4514
+Assets/Others/TextMesh Pro/Fonts/LiberationSans - OFL.txt.meta,185
+Assets/Others/TextMesh Pro/Fonts/LiberationSans.ttf,350200
+Assets/Others/TextMesh Pro/Fonts/LiberationSans.ttf.meta,433
+Assets/Others/TextMesh Pro/Fonts.meta,180
+Assets/Others/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat,3081
+Assets/Others/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat.meta,187
+Assets/Others/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset,40310
+Assets/Others/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset.meta,187
+Assets/Others/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat,3182
+Assets/Others/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat.meta,187
+Assets/Others/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset,2264683
+Assets/Others/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset.meta,187
+Assets/Others/TextMesh Pro/Resources/Fonts & Materials.meta,200
+Assets/Others/TextMesh Pro/Resources/LineBreaking Following Characters.txt,269
+Assets/Others/TextMesh Pro/Resources/LineBreaking Following Characters.txt.meta,187
+Assets/Others/TextMesh Pro/Resources/LineBreaking Leading Characters.txt,95
+Assets/Others/TextMesh Pro/Resources/LineBreaking Leading Characters.txt.meta,187
+Assets/Others/TextMesh Pro/Resources/Sprite Assets/EmojiOne.asset,14100
+Assets/Others/TextMesh Pro/Resources/Sprite Assets/EmojiOne.asset.meta,187
+Assets/Others/TextMesh Pro/Resources/Sprite Assets.meta,200
+Assets/Others/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset,5620
+Assets/Others/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset.meta,189
+Assets/Others/TextMesh Pro/Resources/Style Sheets.meta,200
+Assets/Others/TextMesh Pro/Resources/TMP Settings.asset,1904
+Assets/Others/TextMesh Pro/Resources/TMP Settings.asset.meta,187
+Assets/Others/TextMesh Pro/Resources.meta,180
+Assets/Others/TextMesh Pro/Shaders/SDFFunctions.hlsl,6199
+Assets/Others/TextMesh Pro/Shaders/SDFFunctions.hlsl.meta,240
+Assets/Others/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader,3981
+Assets/Others/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader.meta,213
+Assets/Others/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader,4226
+Assets/Others/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader.meta,213
+Assets/Others/TextMesh Pro/Shaders/TMP_Bitmap.shader,3984
+Assets/Others/TextMesh Pro/Shaders/TMP_Bitmap.shader.meta,213
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF Overlay.shader,11380
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF Overlay.shader.meta,213
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF SSD.shader,12759
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF SSD.shader.meta,213
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-HDRP LIT.shadergraph,299501
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-HDRP LIT.shadergraph.meta,295
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-HDRP UNLIT.shadergraph,291668
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-HDRP UNLIT.shadergraph.meta,295
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader,8531
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader.meta,213
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader,8333
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader.meta,213
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader,3170
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader.meta,213
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader,12184
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader.meta,213
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader,8324
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader.meta,213
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader,3662
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader.meta,213
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-Surface.shader,4512
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-Surface.shader.meta,213
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-URP Lit.shadergraph,295798
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-URP Lit.shadergraph.meta,295
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-URP Unlit.shadergraph,288641
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF-URP Unlit.shadergraph.meta,295
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF.shader,11353
+Assets/Others/TextMesh Pro/Shaders/TMP_SDF.shader.meta,213
+Assets/Others/TextMesh Pro/Shaders/TMP_Sprite.shader,3577
+Assets/Others/TextMesh Pro/Shaders/TMP_Sprite.shader.meta,213
+Assets/Others/TextMesh Pro/Shaders/TMPro.cginc,2361
+Assets/Others/TextMesh Pro/Shaders/TMPro.cginc.meta,224
+Assets/Others/TextMesh Pro/Shaders/TMPro_Mobile.cginc,5618
+Assets/Others/TextMesh Pro/Shaders/TMPro_Mobile.cginc.meta,213
+Assets/Others/TextMesh Pro/Shaders/TMPro_Properties.cginc,2787
+Assets/Others/TextMesh Pro/Shaders/TMPro_Properties.cginc.meta,213
+Assets/Others/TextMesh Pro/Shaders/TMPro_Surface.cginc,3614
+Assets/Others/TextMesh Pro/Shaders/TMPro_Surface.cginc.meta,213
+Assets/Others/TextMesh Pro/Shaders.meta,180
+Assets/Others/TextMesh Pro/Sprites/EmojiOne Attribution.txt,187
+Assets/Others/TextMesh Pro/Sprites/EmojiOne Attribution.txt.meta,165
+Assets/Others/TextMesh Pro/Sprites/EmojiOne.json,4122
+Assets/Others/TextMesh Pro/Sprites/EmojiOne.json.meta,185
+Assets/Others/TextMesh Pro/Sprites/EmojiOne.png,112319
+Assets/Others/TextMesh Pro/Sprites/EmojiOne.png.meta,10215
+Assets/Others/TextMesh Pro/Sprites.meta,180
+Assets/Others/TextMesh Pro.meta,180
+Assets/Others.meta,180
+Assets/PigeonData.asset,720
+Assets/PigeonData.asset.meta,197
+Assets/Scenes/CharacterSelect.unity,198782
+Assets/Scenes/CharacterSelect.unity.meta,162
+Assets/Scenes/FlightTutorial.unity,47945
+Assets/Scenes/FlightTutorial.unity.meta,162
+Assets/Scenes/Gameplay.unity,6331269
+Assets/Scenes/Gameplay.unity.meta,162
+Assets/Scenes/MainMenu.unity,6196782
+Assets/Scenes/MainMenu.unity.meta,162
+Assets/Scenes/Result.unity,69775
+Assets/Scenes/Result.unity.meta,162
+Assets/Scenes/SampleScene.unity,6028879
+Assets/Scenes/SampleScene.unity.meta,162
+Assets/Scenes.meta,180
+Assets/Scripts/Bird/BirdSpeciesData.cs,1246
+Assets/Scripts/Bird/BirdSpeciesData.cs.meta,60
+Assets/Scripts/Bird/BirdSpeciesLoader.cs,1338
+Assets/Scripts/Bird/BirdSpeciesLoader.cs.meta,60
+Assets/Scripts/Bird/CharacterSelectionManager.cs,2077
+Assets/Scripts/Bird/CharacterSelectionManager.cs.meta,60
+Assets/Scripts/Bird.meta,180
+Assets/Scripts/Core/GameStartMenu.cs,390
+Assets/Scripts/Core/GameStartMenu.cs.meta,60
+Assets/Scripts/Core/SceneLoader.cs,768
+Assets/Scripts/Core/SceneLoader.cs.meta,60
+Assets/Scripts/Core.meta,180
+Assets/Scripts/Gameplay/Food/Food.cs,1353
+Assets/Scripts/Gameplay/Food/Food.cs.meta,60
+Assets/Scripts/Gameplay/Food/FoodSpawner.cs,2146
+Assets/Scripts/Gameplay/Food/FoodSpawner.cs.meta,60
+Assets/Scripts/Gameplay/Food.meta,180
+Assets/Scripts/Gameplay/Mission/MissionManager.cs,6523
+Assets/Scripts/Gameplay/Mission/MissionManager.cs.meta,60
+Assets/Scripts/Gameplay/Mission/MissionTrigger.cs,1568
+Assets/Scripts/Gameplay/Mission/MissionTrigger.cs.meta,60
+Assets/Scripts/Gameplay/Mission.meta,180
+Assets/Scripts/Gameplay/Survival/BirdEat.cs,7867
+Assets/Scripts/Gameplay/Survival/BirdEat.cs.meta,60
+Assets/Scripts/Gameplay/Survival/BuildingDamage.cs,1627
+Assets/Scripts/Gameplay/Survival/BuildingDamage.cs.meta,60
+Assets/Scripts/Gameplay/Survival/SurvivalManager.cs,5456
+Assets/Scripts/Gameplay/Survival/SurvivalManager.cs.meta,60
+Assets/Scripts/Gameplay/Survival/WaterSource.cs,422
+Assets/Scripts/Gameplay/Survival/WaterSource.cs.meta,60
+Assets/Scripts/Gameplay/Survival.meta,180
+Assets/Scripts/Gameplay.meta,180
+Assets/Scripts/Movement/BirdController.cs,5570
+Assets/Scripts/Movement/BirdController.cs.meta,60
+Assets/Scripts/Movement/FlightController.cs,3048
+Assets/Scripts/Movement/FlightController.cs.meta,60
+Assets/Scripts/Movement/FlightMotionDetector.cs,2461
+Assets/Scripts/Movement/FlightMotionDetector.cs.meta,60
+Assets/Scripts/Movement/GroundMovementController.cs,3317
+Assets/Scripts/Movement/GroundMovementController.cs.meta,60
+Assets/Scripts/Movement.meta,180
+Assets/Scripts/UI/EatPromptUI.cs,3282
+Assets/Scripts/UI/EatPromptUI.cs.meta,60
+Assets/Scripts/UI/HUDAvatarController.cs,1068
+Assets/Scripts/UI/HUDAvatarController.cs.meta,60
+Assets/Scripts/UI/HUDToggleController.cs,2693
+Assets/Scripts/UI/HUDToggleController.cs.meta,60
+Assets/Scripts/UI/ResultOverlayController.cs,3443
+Assets/Scripts/UI/ResultOverlayController.cs.meta,60
+Assets/Scripts/UI/ResultRestartButton.cs,1840
+Assets/Scripts/UI/ResultRestartButton.cs.meta,60
+Assets/Scripts/UI/ResultUIController.cs,2036
+Assets/Scripts/UI/ResultUIController.cs.meta,60
+Assets/Scripts/UI/SurvivalHUD.cs,3282
+Assets/Scripts/UI/SurvivalHUD.cs.meta,60
+Assets/Scripts/UI.meta,180
+Assets/Scripts.meta,180
+Assets/Sounds/door_close.ogg,16970
+Assets/Sounds/door_close.ogg.meta,508
+Assets/Sounds/door_open.ogg,18039
+Assets/Sounds/door_open.ogg.meta,508
+Assets/Sounds/lever_move.wav,123632
+Assets/Sounds/lever_move.wav.meta,508
+Assets/Sounds.meta,180
+Assets/UI/CityMap.png,711838
+Assets/UI/CityMap.png.meta,3107
+Assets/UI/medal-icon.obj,377728
+Assets/UI/medal-icon.obj.meta,3078
+Assets/UI/UI-fail-01.png,159268
+Assets/UI/UI-fail-01.png.meta,3107
+Assets/UI/UI-one-01.png,72382
+Assets/UI/UI-one-01.png.meta,3107
+Assets/UI/UI-pass-01.png,168745
+Assets/UI/UI-pass-01.png.meta,3107
+Assets/UI/UI-three-01.png,93979
+Assets/UI/UI-three-01.png.meta,3107
+Assets/UI/UI-two-01.png,84637
+Assets/UI/UI-two-01.png.meta,3107
+Assets/UI/UI-任務清單-01.png,67917
+Assets/UI/UI-任務清單-01.png.meta,3107
+Assets/UI/UI-位置-01.png,73130
+Assets/UI/UI-位置-01.png.meta,3107
+Assets/UI/UI-按鈕-紅-01.png,78952
+Assets/UI/UI-按鈕-紅-01.png.meta,3668
+Assets/UI/UI-按鈕-綠-01.png,77767
+Assets/UI/UI-按鈕-綠-01.png.meta,3677
+Assets/UI/UI-按鈕-藍-01.png,77432
+Assets/UI/UI-按鈕-藍-01.png.meta,3668
+Assets/UI/UI-按鈕-黃-01.png,77979
+Assets/UI/UI-按鈕-黃-01.png.meta,3668
+Assets/UI/UI-準心-01.png,77301
+Assets/UI/UI-準心-01.png.meta,3107
+Assets/UI/UI-箭頭-01.png,86017
+Assets/UI/UI-箭頭-01.png.meta,3107
+Assets/UI/UI-血條-01.png,62755
+Assets/UI/UI-血條-01.png.meta,3107
+Assets/UI/UI-鎖頭-01.png,110957
+Assets/UI/UI-鎖頭-01.png.meta,3107
+Assets/UI/UI-飽食-01.png,61685
+Assets/UI/UI-飽食-01.png.meta,3107
+Assets/UI/UI-體力-01.png,62960
+Assets/UI/UI-體力-01.png.meta,3107
+Assets/UI/台灣藍鵲.png,394495
+Assets/UI/台灣藍鵲.png.meta,3107
+Assets/UI/蜂鳥.png,237063
+Assets/UI/蜂鳥.png.meta,3107
+Assets/UI/鴿子.png,361717
+Assets/UI/鴿子.png.meta,3107
+Assets/UI/麻雀.png,320062
+Assets/UI/麻雀.png.meta,3107
+Assets/UI/黑冠麻鷺.png,365897
+Assets/UI/黑冠麻鷺.png.meta,3107
+Assets/UI.meta,180
+Assets/XR/Loaders/OpenXRLoader.asset,415
+Assets/XR/Loaders/OpenXRLoader.asset.meta,197
+Assets/XR/Loaders.meta,180
+Assets/XR/Settings/OpenXR Editor Settings.asset,487
+Assets/XR/Settings/OpenXR Editor Settings.asset.meta,197
+Assets/XR/Settings/OpenXR Package Settings.asset,23292
+Assets/XR/Settings/OpenXR Package Settings.asset.meta,197
+Assets/XR/Settings.meta,180
+Assets/XR/XRGeneralSettingsPerBuildTarget.asset,2607
+Assets/XR/XRGeneralSettingsPerBuildTarget.asset.meta,197
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/.sample.json,230
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoScene.unity,318092
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoScene.unity.meta,162
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/AffordanceThemes/InteractionColorAffordanceTheme.asset,2706
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/AffordanceThemes/InteractionColorAffordanceTheme.asset.meta,197
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/AffordanceThemes.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Audio/Button Pop.wav,51580
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Audio/Button Pop.wav.meta,480
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Audio.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Models/Primitive_Pyramid.fbx,21632
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Models/Primitive_Pyramid.fbx.meta,2842
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Models/Primitive_Torus.fbx,33056
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Models/Primitive_Torus.fbx.meta,2842
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Models/PushButton.fbx,47120
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Models/PushButton.fbx.meta,2842
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Models.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Climb/Climb Sample.prefab,10379
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Climb/Climb Sample.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Climb/Climbing Wall.prefab,261815
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Climb/Climbing Wall.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Climb/Ladder.prefab,105738
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Climb/Ladder.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Climb.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Interactables/Interactable Instant Pyramid.prefab,11470
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Interactables/Interactable Instant Pyramid.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Interactables/Interactable Kinematic Torus.prefab,11467
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Interactables/Interactable Kinematic Torus.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Interactables/Interactable Simple Cube.prefab,9670
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Interactables/Interactable Simple Cube.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Interactables/Interactable Velocity Tracked Wedge.prefab,11476
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Interactables/Interactable Velocity Tracked Wedge.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Interactables/Interaction Affordance.prefab,6405
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Interactables/Interaction Affordance.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Interactables/Push Button.prefab,15681
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Interactables/Push Button.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Interactables Sample.prefab,9502
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Interactables Sample.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Interactables.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Teleport/Snapping Teleport Anchor.prefab,5427
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Teleport/Snapping Teleport Anchor.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Teleport/Teleport Anchor.prefab,7713
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Teleport/Teleport Anchor.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Teleport/Teleport Area.prefab,6655
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Teleport/Teleport Area.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Teleport.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Teleportation Environment.prefab,17940
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/Teleportation Environment.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI/Dropdown.prefab,35858
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI/Dropdown.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI/Icon Button.prefab,11988
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI/Icon Button.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI/Icon Toggle.prefab,13177
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI/Icon Toggle.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI/Interactive Controls.prefab,50363
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI/Interactive Controls.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI/MinMaxSlider.prefab,13746
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI/MinMaxSlider.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI/ModalSingleButton.prefab,15033
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI/ModalSingleButton.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI/Scroll UI Sample.prefab,43012
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI/Scroll UI Sample.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI/Text Toggle.prefab,15583
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI/Text Toggle.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI/TextButton.prefab,12619
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI/TextButton.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI Sample.prefab,32860
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI Sample.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs/UI.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Prefabs.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Scripts/IncrementUIText.cs,1421
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Scripts/IncrementUIText.cs.meta,254
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Scripts.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Sprites/Asset.png,1419
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Sprites/Asset.png.meta,3344
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Sprites/Checkmark.png,690
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Sprites/Checkmark.png.meta,3344
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Sprites/Circle_60x60_Horizontal.png,3286
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Sprites/Circle_60x60_Horizontal.png.meta,3348
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Sprites/Forward.png,589
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Sprites/Forward.png.meta,3344
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Sprites/Round Radius 4 Outline.png,908
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Sprites/Round Radius 4 Outline.png.meta,3695
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Sprites/Round Radius 4.png,829
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Sprites/Round Radius 4.png.meta,3695
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets/Sprites.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/DemoSceneAssets.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Editor/Scripts/StarterAssetsSampleProjectValidation.cs,3934
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Editor/Scripts/StarterAssetsSampleProjectValidation.cs.meta,254
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Editor/Scripts.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Editor/Unity.XR.Interaction.Toolkit.Samples.StarterAssets.Editor.asmdef,590
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Editor/Unity.XR.Interaction.Toolkit.Samples.StarterAssets.Editor.asmdef.meta,173
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Editor.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Models/Primitive_Cylinder.fbx,24656
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Models/Primitive_Cylinder.fbx.meta,2842
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Models/Primitive_Wedge.fbx,21728
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Models/Primitive_Wedge.fbx.meta,2842
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Models/Reticle_Torus.fbx,33056
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Models/Reticle_Torus.fbx.meta,2842
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Models/XRControllerLeft.fbx,214016
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Models/XRControllerLeft.fbx.meta,2842
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Models/XRControllerRight.fbx,422656
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Models/XRControllerRight.fbx.meta,2842
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Models.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Controllers/XR Controller Left.prefab,25322
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Controllers/XR Controller Left.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Controllers/XR Controller Right.prefab,25154
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Controllers/XR Controller Right.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Controllers.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Interactors/Direct Interactor.prefab,4143
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Interactors/Direct Interactor.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Interactors/Gaze Interactor.prefab,12052
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Interactors/Gaze Interactor.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Interactors/Poke Interactor.prefab,7862
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Interactors/Poke Interactor.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Interactors/Ray Interactor.prefab,11695
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Interactors/Ray Interactor.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Interactors/Teleport Interactor.prefab,11852
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Interactors/Teleport Interactor.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Interactors.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Teleport/Blocking Teleport Reticle.prefab,8605
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Teleport/Blocking Teleport Reticle.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Teleport/Directional Teleport Reticle.prefab,7833
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Teleport/Directional Teleport Reticle.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/Teleport.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Interaction Setup.prefab,25034
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Interaction Setup.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab,106094
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs/XR Origin (XR Rig).prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Prefabs.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Continuous Move.preset,4474
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Continuous Move.preset.meta,190
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Continuous Turn.preset,3935
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Continuous Turn.preset.meta,190
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Gaze Controller.preset,25630
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Gaze Controller.preset.meta,208
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Left ActionBasedControllerManager.preset,2784
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Left ActionBasedControllerManager.preset.meta,208
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Left Controller.preset,26541
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Left Controller.preset.meta,190
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Left Grab Move.preset,3212
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Left Grab Move.preset.meta,208
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Right ActionBasedControllerManager.preset,2790
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Right ActionBasedControllerManager.preset.meta,208
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Right Controller.preset,26178
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Right Controller.preset.meta,190
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Right Grab Move.preset,3210
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Right Grab Move.preset.meta,208
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Snap Turn.preset,4459
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default Snap Turn.preset.meta,190
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default XR Screen Space Controller.preset,15608
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default XR Screen Space Controller.preset.meta,208
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default XR UI Input Module.preset,4387
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets/XRI Default XR UI Input Module.preset.meta,208
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Presets.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Scripts/ActionBasedControllerManager.cs,18800
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Scripts/ActionBasedControllerManager.cs.meta,254
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Scripts/DestroySelf.cs,887
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Scripts/DestroySelf.cs.meta,254
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Scripts/DynamicMoveProvider.cs,8013
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Scripts/DynamicMoveProvider.cs.meta,254
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Scripts/GazeInputManager.cs,3554
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Scripts/GazeInputManager.cs.meta,254
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Scripts/ObjectSpawner.cs,9799
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Scripts/ObjectSpawner.cs.meta,254
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Scripts/XRPokeFollowAffordance.cs,8304
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Scripts/XRPokeFollowAffordance.cs.meta,254
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Scripts.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Tunneling Vignette/TunnelingVignette.mat,4966
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Tunneling Vignette/TunnelingVignette.mat.meta,190
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Tunneling Vignette/TunnelingVignette.prefab,3974
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Tunneling Vignette/TunnelingVignette.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Tunneling Vignette/TunnelingVignette.shader,2261
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Tunneling Vignette/TunnelingVignette.shader.meta,240
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Tunneling Vignette/TunnelingVignetteHemisphere.fbx,55932
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Tunneling Vignette/TunnelingVignetteHemisphere.fbx.meta,2842
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Tunneling Vignette/TunnelingVignetteSG.shadergraph,75958
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Tunneling Vignette/TunnelingVignetteSG.shadergraph.meta,295
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Tunneling Vignette.meta,180
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Unity.XR.Interaction.Toolkit.Samples.StarterAssets.asmdef,533
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/Unity.XR.Interaction.Toolkit.Samples.StarterAssets.asmdef.meta,173
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/XRI Default Input Actions.inputactions,111470
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets/XRI Default Input Actions.inputactions.meta,390
+Assets/XR Interaction Toolkit/2.5.4/Starter Assets.meta,180
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/.sample.json,128
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Hand Expression Captures/Fist Expression Capture.asset,6704
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Hand Expression Captures/Fist Expression Capture.asset.meta,197
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Hand Expression Captures/Grab Expression Capture.asset,7427
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Hand Expression Captures/Grab Expression Capture.asset.meta,197
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Hand Expression Captures/Open Expression Capture.asset,7498
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Hand Expression Captures/Open Expression Capture.asset.meta,197
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Hand Expression Captures/Pinch Expression Capture.asset,7383
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Hand Expression Captures/Pinch Expression Capture.asset.meta,197
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Hand Expression Captures/Poke Expression Capture.asset,7530
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Hand Expression Captures/Poke Expression Capture.asset.meta,197
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Hand Expression Captures/Resting Expression Capture.asset,6706
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Hand Expression Captures/Resting Expression Capture.asset.meta,197
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Hand Expression Captures/Thumb Expression Capture.asset,7426
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Hand Expression Captures/Thumb Expression Capture.asset.meta,197
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Hand Expression Captures.meta,180
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Scripts/XRDeviceSimulatorControllerUI.cs,9810
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Scripts/XRDeviceSimulatorControllerUI.cs.meta,254
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Scripts/XRDeviceSimulatorHandsUI.cs,6623
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Scripts/XRDeviceSimulatorHandsUI.cs.meta,254
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Scripts/XRDeviceSimulatorUI.cs,44124
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Scripts/XRDeviceSimulatorUI.cs.meta,254
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Scripts.meta,180
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/ControllerDevice/ControllerLeft.png,25129
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/ControllerDevice/ControllerLeft.png.meta,4021
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/ControllerDevice/ControllerOverlayLinesLeft.png,10158
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/ControllerDevice/ControllerOverlayLinesLeft.png.meta,4021
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/ControllerDevice/ControllerOverlayLinesRight.png,10696
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/ControllerDevice/ControllerOverlayLinesRight.png.meta,4021
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/ControllerDevice/ControllerRight.png,25056
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/ControllerDevice/ControllerRight.png.meta,4021
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/ControllerDevice/xr_ctlr.png,17982
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/ControllerDevice/xr_ctlr.png.meta,3683
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/ControllerDevice.meta,180
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/btn_bgbottom.png,569
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/btn_bgbottom.png.meta,3685
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/CloseWindow.png,7147
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/CloseWindow.png.meta,4021
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/CycleXRDevices.png,7983
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/CycleXRDevices.png.meta,4021
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/DeviceSimUI_bg.png,1945
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/DeviceSimUI_bg.png.meta,4034
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/Gripper.png,3154
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/Gripper.png.meta,3700
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/KeyboardIcon.png,5866
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/KeyboardIcon.png.meta,4021
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/Locked.png,5673
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/Locked.png.meta,4021
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/Look.png,6733
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/Look.png.meta,4021
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/OpenWindow.png,5680
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/OpenWindow.png.meta,4021
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/Unlocked.png,4359
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General/Unlocked.png.meta,4021
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/General.meta,180
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Hands/hand.png,11255
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Hands/hand.png.meta,3683
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Hands/Hand_Default.png,9881
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Hands/Hand_Default.png.meta,4284
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Hands/Hand_Fist.png,12933
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Hands/Hand_Fist.png.meta,4275
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Hands/Hand_Grab.png,15126
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Hands/Hand_Grab.png.meta,4275
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Hands/Hand_Open.png,9927
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Hands/Hand_Open.png.meta,4275
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Hands/Hand_Pinch.png,12073
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Hands/Hand_Pinch.png.meta,4278
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Hands/Hand_Poke.png,7376
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Hands/Hand_Poke.png.meta,4275
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Hands/Hand_Thumb.png,6530
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Hands/Hand_Thumb.png.meta,4279
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Hands.meta,180
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/HeadDevice/HMD.png,9918
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/HeadDevice/HMD.png.meta,3344
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/HeadDevice/HMD_d.png,11463
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/HeadDevice/HMD_d.png.meta,3344
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/HeadDevice/HMDOverlay.png,14953
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/HeadDevice/HMDOverlay.png.meta,4021
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/HeadDevice/Movement.png,8801
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/HeadDevice/Movement.png.meta,3700
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/HeadDevice/MoveRotateTool.png,15421
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/HeadDevice/MoveRotateTool.png.meta,3700
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/HeadDevice/XR.png,8084
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/HeadDevice/XR.png.meta,3700
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/HeadDevice/xr_hmd.png,13063
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/HeadDevice/xr_hmd.png.meta,3683
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/HeadDevice.meta,180
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Mouse/Cursor.png,7340
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Mouse/Cursor.png.meta,3700
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Mouse/Mouse.png,8314
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Mouse/Mouse.png.meta,3700
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Mouse/MouseMoveAround.png,10824
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Mouse/MouseMoveAround.png.meta,3683
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Mouse/MouseR.png,13952
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Mouse/MouseR.png.meta,3344
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Mouse/MouseR_d.png,8840
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Mouse/MouseR_d.png.meta,3700
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/Mouse.meta,180
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/XR Device Simulator UI.prefab,441823
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI/XR Device Simulator UI.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/UI.meta,180
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Unity.XR.Interaction.Toolkit.Samples.DeviceSimulator.asmdef,757
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/Unity.XR.Interaction.Toolkit.Samples.DeviceSimulator.asmdef.meta,173
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/XR Device Controller Controls.inputactions,16675
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/XR Device Controller Controls.inputactions.meta,390
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/XR Device Hand Controls.inputactions,5048
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/XR Device Hand Controls.inputactions.meta,390
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/XR Device Simulator Controls.inputactions,23579
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/XR Device Simulator Controls.inputactions.meta,390
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/XR Device Simulator.prefab,8108
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator/XR Device Simulator.prefab.meta,161
+Assets/XR Interaction Toolkit/2.5.4/XR Device Simulator.meta,180
+Assets/XR Interaction Toolkit/2.5.4.meta,180
+Assets/XR Interaction Toolkit.meta,180
+Assets/XR.meta,180
+Assets/XRI/New Material.mat,2315
+Assets/XRI/New Material.mat.meta,196
+Assets/XRI/red.mat,882
+Assets/XRI/red.mat.meta,196
+Assets/XRI/Settings/Resources/InteractionLayerSettings.asset,651
+Assets/XRI/Settings/Resources/InteractionLayerSettings.asset.meta,197
+Assets/XRI/Settings/Resources/XRDeviceSimulatorSettings.asset,555
+Assets/XRI/Settings/Resources/XRDeviceSimulatorSettings.asset.meta,197
+Assets/XRI/Settings/Resources.meta,180
+Assets/XRI/Settings/XRInteractionEditorSettings.asset,514
+Assets/XRI/Settings/XRInteractionEditorSettings.asset.meta,197
+Assets/XRI/Settings.meta,180
+Assets/XRI.meta,180
+Packages/manifest.json,1790
+Packages/packages-lock.json,12646
+ProjectSettings/AudioManager.asset,435
+ProjectSettings/ClusterInputManager.asset,120
+ProjectSettings/DynamicsManager.asset,1224
+ProjectSettings/EditorBuildSettings.asset,893
+ProjectSettings/EditorSettings.asset,1000
+ProjectSettings/GraphicsSettings.asset,2293
+ProjectSettings/InputManager.asset,6088
+ProjectSettings/MemorySettings.asset,1227
+ProjectSettings/MultiplayerManager.asset,170
+ProjectSettings/NavMeshAreas.asset,1399
+ProjectSettings/PackageManagerSettings.asset,963
+ProjectSettings/Packages/com.unity.testtools.codecoverage/Settings.json,64
+ProjectSettings/Physics2DSettings.asset,2084
+ProjectSettings/PresetManager.asset,153
+ProjectSettings/ProjectSettings.asset,26182
+ProjectSettings/ProjectVersion.txt,87
+ProjectSettings/QualitySettings.asset,6731
+ProjectSettings/SceneTemplateSettings.json,3654
+ProjectSettings/TagManager.asset,421
+ProjectSettings/TimeManager.asset,211
+ProjectSettings/UnityConnectSettings.asset,979
+ProjectSettings/VersionControlSettings.asset,196
+ProjectSettings/VFXManager.asset,320
+ProjectSettings/XRPackageSettings.asset,77
+ProjectSettings/XRSettings.asset,167

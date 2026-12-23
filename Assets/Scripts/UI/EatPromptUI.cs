@@ -42,22 +42,16 @@ public class EatPromptUI : MonoBehaviour
         birdEat.OnCooldownEnded -= RefreshPrompt;
     }
 
-    private void Update()
-    {
-        if (birdEat == null || promptPanel == null) return;
+    private void Update() => RefreshPrompt();
 
-        if (!promptPanel.activeSelf && (birdEat.CanEatNow || birdEat.CanDrinkNow))
-        {
-            RefreshPrompt();
-        }
-    }
+    private void OnDestroy() => SetVisible(false);
 
     private void HandleTargetFoodChanged(Food targetFood) => RefreshPrompt();
     private void HandleTargetWaterChanged(WaterSource targetWater) => RefreshPrompt();
 
     private void RefreshPrompt()
     {
-        if (birdEat == null)
+        if (birdEat == null || !birdEat.enabled)
         {
             SetVisible(false);
             return;

@@ -10158,10 +10158,10 @@ MonoBehaviour:
   currentHealth: 100
   maxHydration: 100
   currentHydration: 100
-  hydrationDrainPerSecond: 0.555555556
+  hydrationDrainPerSecond: 0.5555556
   maxHunger: 100
   currentHunger: 100
-  hungerDrainPerSecond: 0.555555556
+  hungerDrainPerSecond: 0.5555556
   starvationDamagePerSecond: 5
   dehydrationDamagePerSecond: 5
   speciesData: {fileID: 0}
@@ -10199,6 +10199,34 @@ MonoBehaviour:
   - {fileID: 11400000, guid: af407e491bd591e4e8e3769c6a0893ed, type: 2}
   - {fileID: 11400000, guid: bcc0c5b179c86134cb026743143ece82, type: 2}
   survivalManager: {fileID: 141630507}
+--- !u!114 &141630510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 141630497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 701e41b0d73246739c12bf4efbbca19a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  flapClips:
+  - {fileID: 8300000, guid: 726cbf1ba1164c7e915a78fcd0d02bea, type: 3}
+  - {fileID: 8300000, guid: 9910481a46474d8baf5a6adb44516339, type: 3}
+  - {fileID: 8300000, guid: 16d26e73826a4b499fe000cb3092739e, type: 3}
+  eatClip: {fileID: 8300000, guid: 5438aae6056345e28c2d533569effc7d, type: 3}
+  drinkClip: {fileID: 8300000, guid: 7c226895309f414ebac951f1ee4ac6ad, type: 3}
+  hitBuildingClip: {fileID: 8300000, guid: 78d9ddca56c546f48a94b847e8273f80, type: 3}
+  landClip: {fileID: 8300000, guid: ee6a7cdc9be745e5bccb3a6e86b3a39a, type: 3}
+  windClip: {fileID: 8300000, guid: 36352feaf05c42878f027be230a096ac, type: 3}
+  masterVolume: 1
+  flapVolume: 0.7
+  eatVolume: 0.8
+  drinkVolume: 0.8
+  hitBuildingVolume: 0.8
+  landVolume: 0.7
+  windVolume: 0.35
 --- !u!1001 &141762872
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48200,7 +48228,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!223 &670425005
 Canvas:
   m_ObjectHideFlags: 0
@@ -56599,6 +56627,38 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 802484878}
   m_CullTransparentMesh: 1
+--- !u!114 &802484882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 802484878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0318e8f298fa47d1a2d85cfc5ac08516, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 141630508}
+  goal: {fileID: 1218965204}
+  overviewAnchors:
+  - {fileID: 1445970762}
+  - {fileID: 820034537}
+  - {fileID: 884578179}
+  - {fileID: 1468087469}
+  - {fileID: 1005278773}
+  - {fileID: 1102420345}
+  - {fileID: 540719524}
+  - {fileID: 1671323374}
+  legacyMarkers:
+  - {fileID: 993445068}
+  - {fileID: 1051163443}
+  - {fileID: 518292929}
+  - {fileID: 1093303929}
+  worldPadding: 20
+  textureResolution: 512
+  foodDiscoveryInterval: 0.5
+  legendFontSource: {fileID: 868631306}
 --- !u!1001 &803752235
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -72967,6 +73027,22 @@ MonoBehaviour:
   hudDistance: 1.2
   hudWorldWidth: 1.8
   startVisible: 1
+--- !u!114 &1039475249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1039475243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2717fe99f6df4310877ef4ca77277ebc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  missionManager: {fileID: 1888256055}
+  foodTaskText: {fileID: 868631306}
+  avoidBuildingsTaskText: {fileID: 1968444346}
+  reachGoalTaskText: {fileID: 1623193874}
 --- !u!1001 &1041853790
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -149193,82 +149269,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 78d0969892873a5478f0224e454ae7ac, type: 3}
---- !u!114 &802484882
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 802484878}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0318e8f298fa47d1a2d85cfc5ac08516, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  player: {fileID: 141630508}
-  goal: {fileID: 1218965204}
-  overviewAnchors:
-  - {fileID: 1445970762}
-  - {fileID: 820034537}
-  - {fileID: 884578179}
-  - {fileID: 1468087469}
-  - {fileID: 1005278773}
-  - {fileID: 1102420345}
-  - {fileID: 540719524}
-  - {fileID: 1671323374}
-  legacyMarkers:
-  - {fileID: 993445068}
-  - {fileID: 1051163443}
-  - {fileID: 518292929}
-  - {fileID: 1093303929}
-  worldPadding: 20
-  textureResolution: 512
-  foodDiscoveryInterval: 0.5
-  legendFontSource: {fileID: 868631306}
---- !u!114 &1039475249
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1039475243}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2717fe99f6df4310877ef4ca77277ebc, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  missionManager: {fileID: 1888256055}
-  foodTaskText: {fileID: 868631306}
-  avoidBuildingsTaskText: {fileID: 1968444346}
-  reachGoalTaskText: {fileID: 1623193874}
---- !u!114 &141630510
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 141630497}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 701e41b0d73246739c12bf4efbbca19a, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  flapClips:
-  - {fileID: 8300000, guid: 726cbf1ba1164c7e915a78fcd0d02bea, type: 3}
-  - {fileID: 8300000, guid: 9910481a46474d8baf5a6adb44516339, type: 3}
-  - {fileID: 8300000, guid: 16d26e73826a4b499fe000cb3092739e, type: 3}
-  eatClip: {fileID: 8300000, guid: 5438aae6056345e28c2d533569effc7d, type: 3}
-  drinkClip: {fileID: 8300000, guid: 7c226895309f414ebac951f1ee4ac6ad, type: 3}
-  hitBuildingClip: {fileID: 8300000, guid: 78d9ddca56c546f48a94b847e8273f80, type: 3}
-  landClip: {fileID: 8300000, guid: ee6a7cdc9be745e5bccb3a6e86b3a39a, type: 3}
-  windClip: {fileID: 8300000, guid: 36352feaf05c42878f027be230a096ac, type: 3}
-  masterVolume: 1
-  flapVolume: 0.7
-  eatVolume: 0.8
-  drinkVolume: 0.8
-  hitBuildingVolume: 0.8
-  landVolume: 0.7
-  windVolume: 0.35
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

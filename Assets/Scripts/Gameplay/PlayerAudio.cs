@@ -11,6 +11,7 @@ public class PlayerAudio : MonoBehaviour
     [SerializeField] private AudioClip hitBuildingClip;
     [SerializeField] private AudioClip landClip;
     [SerializeField] private AudioClip windClip;
+    [SerializeField] private AudioClip footstepClip;
 
     [Header("音量（0 靜音，1 原始音量；可在 Play Mode 調整）")]
     [SerializeField, Range(0f, 1f)] private float masterVolume = 1f;
@@ -20,10 +21,15 @@ public class PlayerAudio : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float hitBuildingVolume = 0.8f;
     [SerializeField, Range(0f, 1f)] private float landVolume = 0.7f;
     [SerializeField, Range(0f, 1f)] private float windVolume = 0.35f;
+    [SerializeField, Range(0f, 1f)] private float footstepVolume = 0.5f;
+    [SerializeField, Min(0.01f)] private float footstepSpeedThreshold = 0.15f;
 
     private BirdController _bird;
     private BirdEat _eat;
     private AudioSource _effects, _wind;
+    private AudioSource _footsteps;
+    private Rigidbody _body;
+    private GroundMovementController _ground;
     private bool _airborne;
 
     private void Awake()
@@ -33,6 +39,10 @@ public class PlayerAudio : MonoBehaviour
         _effects = CreateSource(false);
         _wind = CreateSource(true);
         _wind.clip = windClip;
+        _footsteps = CreateSource(true);
+        _footsteps.clip = footstepClip;
+        _body = GetComponent<Rigidbody>();
+        _ground = GetComponent<GroundMovementController>();
         ApplyVolumes();
     }
 
@@ -64,6 +74,7 @@ public class PlayerAudio : MonoBehaviour
         _eat.OnWaterDrunk -= PlayDrink;
         _wind.Stop();
         _effects.Stop();
+        _footsteps.Stop();
         _airborne = false;
     }
 
@@ -71,12 +82,23 @@ public class PlayerAudio : MonoBehaviour
     {
         ApplyVolumes();
         if (_airborne && (!_bird.enabled || !_bird.IsAirborne)) SetAirborne(false);
+        bool grounded = _ground != null ? _ground.IsGrounded : !_bird.IsAirborne;
+        Vector3 velocity = _body != null ? _body.velocity : Vector3.zero;
+        velocity.y = 0f;
+        bool walking = _bird.enabled && !_bird.IsAirborne && grounded && _body != null && !_body.isKinematic
+            && velocity.sqrMagnitude > footstepSpeedThreshold * footstepSpeedThreshold;
+        if (walking && footstepClip != null)
+        {
+            if (!_footsteps.isPlaying) _footsteps.Play();
+        }
+        else if (_footsteps.isPlaying) _footsteps.Stop();
     }
 
     private void ApplyVolumes()
     {
         _effects.volume = masterVolume;
         _wind.volume = masterVolume * windVolume;
+        _footsteps.volume = masterVolume * footstepVolume;
     }
 
     private void SetAirborne(bool airborne)
